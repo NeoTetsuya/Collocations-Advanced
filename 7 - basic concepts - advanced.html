@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Concepts Collocations | Self-Study</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .input-correct { 
+      border-color: #10b981 !important; 
+      background-color: #ecfdf5 !important; 
+      color: #047857 !important; 
+      pointer-events: none;
+      box-shadow: 0 0 0 1px #10b981;
+    }
+    .input-incorrect { 
+      border-color: #ef4444 !important; 
+      background-color: #fef2f2 !important; 
+      color: #991b1b !important; 
+    }
+    .input-empty-error { 
+      border-color: #fca5a5 !important; 
+      background-color: #fff1f2 !important; 
+    }
+    
+    select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.1rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; }
+
+    .answer-tooltip {
+      background-color: #ef4444;
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3), 0 2px 4px -1px rgba(239, 68, 68, 0.2);
+    }
+    .answer-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: transparent transparent #ef4444 transparent;
+    }
+
+    .exercise-tab-content, .theory-tab-content {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans selection:bg-brand-200 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-brand-900 text-white p-4 shadow-md sticky top-0 z-30 flex-shrink-0">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-brand-800 p-2 rounded-lg border border-brand-700 shadow-sm">
+          <i class="fa-solid fa-shapes text-xl text-brand-300"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">Basic Concepts <span class="font-light opacity-80 text-lg hidden sm:inline">| Self-Study</span></h1>
+      </div>
+      <nav class="flex bg-brand-800 rounded-lg p-1 overflow-x-auto w-full md:w-auto shadow-inner custom-scrollbar" id="tab-nav">
+        <!-- Tabs generated here via JS -->
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:py-8 flex-grow w-full flex flex-col">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      
+      <!-- LEFT PANE: Theory -->
+      <section class="lg:w-2/5 flex-shrink-0 flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm h-auto lg:sticky lg:top-24">
+        <div class="bg-gray-100 p-4 border-b border-gray-200 flex items-center justify-between z-10 rounded-t-xl">
+          <h2 class="font-bold text-gray-700 uppercase tracking-wider text-sm flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-brand-600"></i> Reference & Rules
+          </h2>
+        </div>
+
+        <div id="theory-tabs-container" class="flex overflow-x-auto bg-gray-50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar"></div>
+        <div class="p-5 sm:p-6 flex-grow overflow-y-auto max-h-[60vh] lg:max-h-[calc(100vh-16rem)]" id="theory-container"></div>
+      </section>
+
+      <!-- RIGHT PANE: Exercises -->
+      <section class="lg:w-3/5 flex flex-col bg-white rounded-xl shadow-md border border-gray-200 relative w-full">
+        <div class="bg-brand-50 p-4 border-b border-brand-100 flex items-center justify-between flex-shrink-0 shadow-sm rounded-t-xl">
+          <h2 class="font-bold text-brand-900 text-lg flex items-center gap-2" id="exercise-title">
+            <i class="fa-solid fa-pen-nib text-brand-600"></i> Unit 46: Space and Time
+          </h2>
+        </div>
+        
+        <div id="sub-tabs-container" class="flex overflow-x-auto bg-brand-50/50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar"></div>
+        <div class="p-4 sm:p-6 lg:p-8 flex-grow" id="exercises-container" style="padding-bottom: 6rem;"></div>
+
+        <!-- Global Exercise Controls -->
+        <div class="absolute bottom-0 w-full bg-white/95 backdrop-blur border-t p-4 flex justify-center items-center gap-4 rounded-b-xl shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)] z-20">
+          <button id="btn-reset" class="flex items-center gap-2 text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 font-medium px-6 py-2 rounded-lg transition-all shadow-sm">
+            <i class="fa-solid fa-rotate-right"></i> Reset All Progress
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // --- CONTENT DATA ---
+    const contentData = {
+      unit46: {
+        title: "Unit 46: Space and Time",
+        theory: [
+          {
+            tabLabel: "Talking about Space",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">confined space</strong>: a very small area</p>
+                <p>• <strong class="text-brand-800">cramped conditions</strong>: situations where there is very little room</p>
+                <p>• <strong class="text-brand-800">short of space / room</strong>: not having enough space</p>
+                <p>• <strong class="text-brand-800">take up a lot of room / space</strong>: occupy a large area</p>
+                <p>• <strong class="text-brand-800">ample room</strong>: more than enough room</p>
+                <p>• <strong class="text-brand-800">vast expanse</strong>: a very large, wide area</p>
+                <p>• <strong class="text-brand-800">waste of space</strong>: bad use of space when there is a limited amount of it</p>
+                <p>• <strong class="text-brand-800">vacant parking spaces</strong>: empty or available spaces to park</p>
+              </div>`
+          },
+          {
+            tabLabel: "Talking about Time",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">over the course of time</strong>: as time passes</p>
+                <p>• <strong class="text-brand-800">time elapsed</strong>: (formal) time passed</p>
+                <p>• <strong class="text-brand-800">time flies by</strong>: time passes very quickly</p>
+                <p>• <strong class="text-brand-800">go down in history</strong>: be remembered forever</p>
+                <p>• <strong class="text-brand-800">a golden era</strong>: a very successful, happy period</p>
+                <p>• <strong class="text-brand-800">memorable era</strong>: a time that will not be forgotten</p>
+                <p>• <strong class="text-brand-800">make time for</strong>: intentionally find time to do something</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "46.1 Complete the Email",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the text using space collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>How anyone could live in such a ${generateInput({correct: ['confined']})} space, I don't know. I know you have to expect ${generateInput({correct: ['cramped']})} conditions in the city centre but this was ridiculous. We're ${generateInput({correct: ['short']})} of space already where we are now. Kids ${generateInput({correct: ['take']})} up a lot of room, don't they?</p>
+                  <p>A friend is selling her house. It's not huge, but there's ${generateInput({correct: ['ample']})} room for a family. The garden isn't a vast ${generateInput({correct: ['expanse']})}, but it's pleasant. The old shed is a bit of a ${generateInput({correct: ['waste']})} of space. There's no garage, but there are always plenty of ${generateInput({correct: ['vacant']})} parking spaces.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "46.2 Match Time",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Select the correct time-related word.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. It is believed that over the ${generateSelect({options: ['passage', 'course', 'route'], correct: 'course'})} of time, the monument will decay.</p>
+                  <p>2. A considerable amount of time ${generateSelect({options: ['passed', 'elapsed', 'ran'], correct: 'elapsed'})} before the rescue team arrived.</p>
+                  <p>3. Her achievement will surely go ${generateSelect({options: ['down', 'up', 'over'], correct: 'down'})} in history.</p>
+                  <p>4. The 1920s were seen as a ${generateSelect({options: ['silver', 'golden', 'bright'], correct: 'golden'})} era for the film industry.</p>
+                  <p>5. Time just ${generateSelect({options: ['flies', 'runs', 'walks'], correct: 'flies'})} by when you're having fun.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit47: {
+        title: "Unit 47: Sound",
+        theory: [
+          {
+            tabLabel: "Loud & Constant",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">incessant noise</strong>: noise that never stops</p>
+                <p>• <strong class="text-brand-800">deafening noise</strong>: extremely loud noise</p>
+                <p>• <strong class="text-brand-800">ear-splitting noise</strong>: a painfully loud noise</p>
+                <p>• <strong class="text-brand-800">raucous laughter</strong>: loud, harsh, and rather wild laughter</p>
+                <p>• <strong class="text-brand-800">heavy crash</strong>: a loud noise made by a heavy object falling</p>
+                <p>• <strong class="text-brand-800">rumbling sound</strong>: a continuous low sound</p>
+              </div>`
+          },
+          {
+            tabLabel: "Silence & Soft",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">absolute / dead silence</strong>: complete silence</p>
+                <p>• <strong class="text-brand-800">muffled sound</strong>: a sound made quieter/less clear</p>
+                <p>• <strong class="text-brand-800">background noise</strong>: sounds happening in the environment</p>
+                <p>• <strong class="text-brand-800">shrill voice / laugh</strong>: high-pitched and unpleasant</p>
+                <p>• <strong class="text-brand-800">dull thud</strong>: a heavy, unclear sound of an impact</p>
+                <p>• <strong class="text-brand-800">rustling leaves</strong>: soft sound of leaves rubbing together</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "47.1 Match",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Choose the best adjective to complete the sound collocation.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The machine makes an ${generateSelect({options: ['incessant', 'absolute', 'dead'], correct: 'incessant'})} noise that drives everyone crazy.</p>
+                  <p>2. We sat in the empty church in ${generateSelect({options: ['dead', 'dull', 'heavy'], correct: 'dead'})} silence.</p>
+                  <p>3. From the next room, we could hear a ${generateSelect({options: ['shrill', 'muffled', 'deafening'], correct: 'muffled'})} sound of voices.</p>
+                  <p>4. He dropped the sack of potatoes with a ${generateSelect({options: ['dull', 'shrill', 'rustling'], correct: 'dull'})} thud.</p>
+                  <p>5. The jet engine produced an ${generateSelect({options: ['ear-splitting', 'absolute', 'incessant'], correct: 'ear-splitting'})} roar as it took off.</p>
+                  <p>6. The children responded to the clown's joke with ${generateSelect({options: ['raucous', 'muffled', 'heavy'], correct: 'raucous'})} laughter.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "47.2 Flashcards",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center gap-3 border-b pb-3">Test your knowledge of sound vocabulary.</h3>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                  ${generateFlashcard("1. A noise that is so loud it could damage your hearing is ____.", "deafening")}
+                  ${generateFlashcard("2. A high-pitched, unpleasant laugh is a ____ laugh.", "shrill")}
+                  ${generateFlashcard("3. The soft sound made by leaves moving in the wind is ____.", "rustling")}
+                  ${generateFlashcard("4. Complete lack of sound is known as ____ silence.", "absolute / dead")}
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit48: {
+        title: "Unit 48: Making things easier",
+        theory: [
+          {
+            tabLabel: "Smoothing the Way",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">pave the way</strong>: make it possible for something to happen</p>
+                <p>• <strong class="text-brand-800">smooth the way</strong>: make something easier by removing obstacles</p>
+                <p>• <strong class="text-brand-800">clear the way</strong>: remove things that are stopping progress</p>
+                <p>• <strong class="text-brand-800">simplify matters</strong>: make a situation less complicated</p>
+                <p>• <strong class="text-brand-800">straightforward process</strong>: an easy-to-understand procedure</p>
+                <p>• <strong class="text-brand-800">make amends</strong>: do something good to show you are sorry</p>
+              </div>`
+          },
+          {
+            tabLabel: "Assistance & Solutions",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">facilitate growth</strong>: make growth easier or more likely</p>
+                <p>• <strong class="text-brand-800">ease the burden</strong>: reduce the amount of work or worry</p>
+                <p>• <strong class="text-brand-800">alleviate the problem</strong>: make a problem less severe</p>
+                <p>• <strong class="text-brand-800">resolve a dispute</strong>: find an acceptable solution to a disagreement</p>
+                <p>• <strong class="text-brand-800">overcome an obstacle</strong>: successfully deal with a problem</p>
+                <p>• <strong class="text-brand-800">find a way around</strong>: discover an alternative solution</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "48.1 Select",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Select the correct verb to complete the phrase.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The new agreement will ${generateSelect({options: ['pave', 'ease', 'make'], correct: 'pave'})} the way for better international relations.</p>
+                  <p>2. We hope this donation will help to ${generateSelect({options: ['ease', 'smooth', 'clear'], correct: 'ease'})} the burden on the charity.</p>
+                  <p>3. Let's try to ${generateSelect({options: ['simplify', 'facilitate', 'overcome'], correct: 'simplify'})} matters by breaking down the instructions.</p>
+                  <p>4. He bought her flowers to ${generateSelect({options: ['make', 'do', 'clear'], correct: 'make'})} amends for being late.</p>
+                  <p>5. The negotiations helped ${generateSelect({options: ['resolve', 'alleviate', 'pave'], correct: 'resolve'})} the dispute between the two companies.</p>
+                  <p>6. They successfully managed to ${generateSelect({options: ['overcome', 'alleviate', 'facilitate'], correct: 'overcome'})} the obstacle and finish the project.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit49: {
+        title: "Unit 49: Difficulty",
+        theory: [
+          {
+            tabLabel: "Challenges",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">fraught with difficulty</strong>: full of problems</p>
+                <p>• <strong class="text-brand-800">teething troubles</strong>: minor problems a new company or project has</p>
+                <p>• <strong class="text-brand-800">steep learning curve</strong>: a period of learning something very difficult quickly</p>
+                <p>• <strong class="text-brand-800">severe / serious difficulties</strong>: extremely hard problems</p>
+                <p>• <strong class="text-brand-800">overcome a difficulty</strong>: beat or solve a problem</p>
+              </div>`
+          },
+          {
+            tabLabel: "Threats & Tasks",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">insurmountable obstacle</strong>: a problem that cannot be overcome</p>
+                <p>• <strong class="text-brand-800">face a challenge</strong>: deal with a difficult task</p>
+                <p>• <strong class="text-brand-800">pose a threat</strong>: create a dangerous situation</p>
+                <p>• <strong class="text-brand-800">daunting task</strong>: a task that is intimidatingly hard</p>
+                <p>• <strong class="text-brand-800">hard slog</strong>: (informal) hard work</p>
+                <p>• <strong class="text-brand-800">bear the brunt of</strong>: suffer the worst part of an unpleasant situation</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "49.1 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the incorrect collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The project was <span class="line-through text-red-500">full</span> ${generateInput({correct: ['fraught']})} with difficulty from the very beginning.</p>
+                  <p>2. We experienced a few <span class="line-through text-red-500">tooth</span> ${generateInput({correct: ['teething']})} troubles when the software was launched.</p>
+                  <p>3. The team had to climb a very <span class="line-through text-red-500">high</span> ${generateInput({correct: ['steep']})} learning curve.</p>
+                  <p>4. The lack of funding proved to be an <span class="line-through text-red-500">unbeatable</span> ${generateInput({correct: ['insurmountable']})} obstacle.</p>
+                  <p>5. Cleaning up the entire facility was a truly <span class="line-through text-red-500">frightening</span> ${generateInput({correct: ['daunting']})} task.</p>
+                  <p>6. The pollution will <span class="line-through text-red-500">make</span> ${generateInput({correct: ['pose']})} a serious threat to local wildlife.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit50: {
+        title: "Unit 50: Quantity and Size",
+        theory: [
+          {
+            tabLabel: "Small Amounts",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">a drop in the ocean</strong>: a very small amount compared to what is needed</p>
+                <p>• <strong class="text-brand-800">finite number</strong>: a limited amount</p>
+                <p>• <strong class="text-brand-800">modest increase</strong>: a small rise</p>
+                <p>• <strong class="text-brand-800">limited amount</strong>: a restricted quantity</p>
+                <p>• <strong class="text-brand-800">a fair few / a good few</strong>: (informal) a reasonable number</p>
+              </div>`
+          },
+          {
+            tabLabel: "Large Amounts",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">epic proportions</strong>: huge, vast proportions</p>
+                <p>• <strong class="text-brand-800">astronomical fees</strong>: incredibly high fees</p>
+                <p>• <strong class="text-brand-800">bumper crop</strong>: an unusually large harvest</p>
+                <p>• <strong class="text-brand-800">vast majority</strong>: almost everyone/everything</p>
+                <p>• <strong class="text-brand-800">overwhelming majority</strong>: completely dominant majority</p>
+                <p>• <strong class="text-brand-800">substantial amount</strong>: a large quantity</p>
+                <p>• <strong class="text-brand-800">monumental proportion</strong>: gigantic scale</p>
+                <p>• <strong class="text-brand-800">sheer volume</strong>: the pure, massive size or quantity</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "50.1 Flashcards",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center gap-3 border-b pb-3">Test your knowledge of quantity phrases.</h3>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                  ${generateFlashcard("1. A tiny amount compared to what is needed is a ____ in the ocean.", "drop")}
+                  ${generateFlashcard("2. A harvest that is much larger than usual is called a ____ crop.", "bumper")}
+                  ${generateFlashcard("3. Costs that are shockingly high are often described as ____ fees.", "astronomical")}
+                  ${generateFlashcard("4. When almost everyone agrees, they form an ____ majority.", "overwhelming / vast")}
+                  ${generateFlashcard("5. A disaster of huge scale is often said to be of ____ proportions.", "epic / monumental")}
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit51: {
+        title: "Unit 51: Change",
+        theory: [
+          {
+            tabLabel: "Describing Change",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">sweeping changes</strong>: large, wide-ranging changes</p>
+                <p>• <strong class="text-brand-800">shift in public attitudes</strong>: a change in how people think</p>
+                <p>• <strong class="text-brand-800">change beyond recognition</strong>: change so much you can't recognize it</p>
+                <p>• <strong class="text-brand-800">turned upside-down</strong>: changed completely, usually causing disruption</p>
+                <p>• <strong class="text-brand-800">came about / took place</strong>: happened / occurred (used for changes)</p>
+                <p>• <strong class="text-brand-800">changed for the better</strong>: improved (also: changed her tune)</p>
+              </div>`
+          },
+          {
+            tabLabel: "Types of Change",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">move with the times</strong>: adapt to modern ways</p>
+                <p>• <strong class="text-brand-800">enjoying a revival</strong>: becoming popular again</p>
+                <p>• <strong class="text-brand-800">fluctuate wildly</strong>: vary heavily (e.g. temperatures or prices)</p>
+                <p>• <strong class="text-brand-800">room for improvement</strong>: space/potential to get better</p>
+                <p>• <strong class="text-brand-800">implement changes</strong>: put changes into effect</p>
+                <p>• <strong class="text-brand-800">for a change</strong>: to do something different from the usual routine</p>
+                <p>• <strong class="text-brand-800">modest increase</strong>: a small rise</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "51.1 Fill-in",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the sentences with the correct words.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. She has a new smartphone - she has no problem moving with the ${generateInput({correct:['times']})}.</p>
+                  <p>2. I can't face moving house again - I don't want to have my life turned ${generateInput({correct:['upside-down', 'upside down']})} another time.</p>
+                  <p>3. The pop music of the 1980s seems to be enjoying a bit of a ${generateInput({correct:['revival']})}.</p>
+                  <p>4. The weather's been odd this month - temperatures have fluctuated ${generateInput({correct:['wildly']})}.</p>
+                  <p>5. We have experienced a ${generateInput({correct:['modest']})} increase in profits this year.</p>
+                  <p>6. I ${generateInput({correct:['made']})} some changes to the document but forgot to save them!</p>
+                  <p>7. I think you'll find that the school has changed beyond ${generateInput({correct:['recognition']})}.</p>
+                  <p>8. The new leader promised that things would change for the ${generateInput({correct:['better']})}.</p>
+                  <p>9. When are they planning to ${generateInput({correct:['implement']})} the changes to the school curriculum?</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "51.3 Rewrite",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Rewrite each sentence using the word in brackets.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. Your coursework assignment is still not quite as good as it should be. (ROOM)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> There is still ${generateInput({correct:['room for improvement']})}.</p>
+                  <p>2. Public attitudes towards the issue of capital punishment suddenly changed. (SHIFT)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> There was a sudden ${generateInput({correct:['shift in public attitudes']})}.</p>
+                  <p>3. There were several changes in our management structure last year. (PLACE)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> Several changes ${generateInput({correct:['took place']})} in our management structure.</p>
+                  <p>4. The school programme has changed a lot since I was a pupil here. (SWEEPING)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> There have been ${generateInput({correct:['sweeping changes']})} to the school programme.</p>
+                  <p>5. Some quite significant changes took place last year. (CAME)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> Some quite significant changes ${generateInput({correct:['came about']})}.</p>
+                  <p>6. Penny has been much nicer since she got the job she wanted. (CHANGED)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> Penny has ${generateInput({correct:['changed for the better', 'changed her tune']})}.</p>
+                  <p>7. It'd be nice to do something different and stay in a hotel rather than go camping this summer. (CHANGE)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> Let's stay in a hotel ${generateInput({correct:['for a change']})}.</p>
+                </div>
+              </div>`
+          }
+        ]
+      }
+    };
+
+    // --- HTML GENERATORS ---
+    
+    function generateInput({ correct, placeholder = "type here" }) {
+      const correctStr = JSON.stringify(correct).replace(/"/g, '&quot;');
+      const firstAnswer = correct[0];
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <input type="text" class="exercise-input border-b-2 outline-none px-2 py-1 transition-all duration-200 w-36 sm:w-48 text-center font-bold text-brand-900 border-gray-300 focus:border-brand-500 focus:bg-brand-50 bg-transparent rounded-t-sm" data-correct="${correctStr}" placeholder="${placeholder}" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <span class="feedback-icon absolute -right-6 top-1.5 text-lg drop-shadow-sm flex items-center justify-center"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${firstAnswer}</div>
+        </div>
+      `;
+    }
+
+    function generateSelect({ options, correct }) {
+      const optionsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <select class="exercise-select border-b-2 outline-none px-2 py-1 appearance-none bg-transparent font-bold text-brand-900 text-center pr-6 cursor-pointer transition-all duration-200 border-gray-300 focus:border-brand-500 focus:bg-brand-50 rounded-t-sm max-w-[200px] text-ellipsis" data-correct="${correct}">
+            <option value="" disabled selected>select...</option>
+            ${optionsHtml}
+          </select>
+          <span class="feedback-icon absolute -right-2 top-1.5 text-lg drop-shadow-sm flex items-center justify-center pointer-events-none"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${correct}</div>
+        </div>
+      `;
+    }
+
+    function generateFlashcard(question, answer) {
+      return `
+        <div class="flashcard p-4 border rounded-xl cursor-pointer transition-all duration-300 bg-white border-gray-200 hover:border-brand-300 hover:shadow-md select-none group relative overflow-hidden">
+          <div class="flex justify-between items-start pointer-events-none relative z-10">
+            <p class="font-medium text-gray-800 leading-snug group-hover:text-brand-900 transition-colors text-sm pr-12">${question}</p>
+            <span class="status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors">Reveal</span>
+          </div>
+          <div class="answer-content hidden mt-3 pt-3 border-t border-brand-200 text-brand-700 font-bold flex items-center gap-2 pointer-events-none relative z-10 text-sm">
+            <i class="fa-solid fa-check-circle text-brand-500"></i> ${answer}
+          </div>
+          <div class="absolute inset-0 bg-brand-50 transform scale-y-0 origin-bottom transition-transform duration-300 ease-out z-0 bg-highlight"></div>
+        </div>
+      `;
+    }
+
+    // --- STATE AND LOGIC ---
+    let currentUnit = 'unit46';
+
+    // Elements
+    const tabNav = document.getElementById('tab-nav');
+    const theoryContainer = document.getElementById('theory-container');
+    const theoryTabsContainer = document.getElementById('theory-tabs-container');
+    const exercisesContainer = document.getElementById('exercises-container');
+    const subTabsContainer = document.getElementById('sub-tabs-container');
+    const exerciseTitle = document.getElementById('exercise-title');
+    const btnReset = document.getElementById('btn-reset');
+
+    // Generate Main Tabs dynamically
+    Object.keys(contentData).forEach(unitId => {
+      const btn = document.createElement('button');
+      btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+      btn.dataset.target = unitId;
+      btn.textContent = `Unit ${unitId.replace('unit', '')}`;
+      tabNav.appendChild(btn);
+    });
+    
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    function loadUnit(unitId) {
+      currentUnit = unitId;
+      
+      tabButtons.forEach(btn => {
+        if (btn.dataset.target === unitId) {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all bg-white text-brand-900 shadow border-b-2 border-brand-500";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+        }
+      });
+
+      const data = contentData[unitId];
+      exerciseTitle.innerHTML = `<i class="fa-solid fa-pen-nib text-brand-600"></i> ${data.title}`;
+      
+      theoryTabsContainer.innerHTML = '';
+      theoryContainer.innerHTML = '';
+      subTabsContainer.innerHTML = '';
+      exercisesContainer.innerHTML = '';
+
+      data.theory.forEach((th, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap";
+        tabBtn.textContent = th.tabLabel;
+        tabBtn.onclick = () => switchTheoryTab(index);
+        theoryTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "theory-tab-content hidden"; 
+        wrapper.innerHTML = th.html;
+        theoryContainer.appendChild(wrapper);
+      });
+
+      data.exercises.forEach((ex, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap flex items-center gap-2";
+        tabBtn.innerHTML = `${ex.tabLabel} <span class="hidden tab-score-badge bg-brand-100 text-brand-700 text-[10px] px-1.5 py-0.5 rounded-full"></span>`;
+        tabBtn.onclick = () => switchSubTab(index);
+        subTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "exercise-tab-content hidden"; 
+        wrapper.innerHTML = ex.html;
+        wrapper.dataset.tabIndex = index;
+        exercisesContainer.appendChild(wrapper);
+      });
+
+      const blocks = exercisesContainer.querySelectorAll('.exercise-block');
+      blocks.forEach(block => {
+        if (block.querySelectorAll('.exercise-input, .exercise-select').length > 0) {
+          const controlDiv = document.createElement('div');
+          controlDiv.className = "mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100 pt-4 bg-gray-50/50 -mx-5 -mb-5 px-5 py-4 rounded-b-xl";
+          
+          const scoreDisplay = document.createElement('div');
+          scoreDisplay.className = "score-display font-bold text-lg text-brand-700 opacity-0 transition-opacity flex items-center gap-2";
+          scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text"></span>`;
+
+          const rightControls = document.createElement('div');
+          rightControls.className = "flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto";
+
+          const warningSpan = document.createElement('span');
+          warningSpan.className = "text-red-500 text-sm font-bold hidden flex items-center gap-1 warning-msg drop-shadow-sm";
+          warningSpan.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Fill all blanks!';
+          
+          const checkBtn = document.createElement('button');
+          checkBtn.className = "w-full sm:w-auto flex items-center justify-center gap-2 font-bold px-6 py-2.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-all shadow-md hover:shadow-lg active:scale-95";
+          checkBtn.innerHTML = '<i class="fa-solid fa-clipboard-check"></i> Check Answers';
+          checkBtn.onclick = () => validateExerciseBlock(block, warningSpan, scoreDisplay);
+          
+          rightControls.appendChild(warningSpan);
+          rightControls.appendChild(checkBtn);
+          
+          controlDiv.appendChild(scoreDisplay);
+          controlDiv.appendChild(rightControls);
+          block.appendChild(controlDiv);
+        }
+      });
+
+      setupFlashcards();
+
+      if (data.theory.length > 0) switchTheoryTab(0);
+      if (data.exercises.length > 0) switchSubTab(0);
+    }
+
+    function switchTheoryTab(activeIndex) {
+      const btns = document.querySelectorAll('.theory-tab-btn');
+      const contents = document.querySelectorAll('.theory-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap";
+        } else {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function switchSubTab(activeIndex) {
+      const btns = document.querySelectorAll('.sub-tab-btn');
+      const contents = document.querySelectorAll('.exercise-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap flex items-center gap-2";
+        } else {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap flex items-center gap-2";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function validateExerciseBlock(block, warningSpan, scoreDisplay) {
+      const inputs = block.querySelectorAll('.exercise-input');
+      const selects = block.querySelectorAll('.exercise-select');
+      const elements = [...inputs, ...selects];
+      
+      if (elements.length === 0) return;
+
+      let allFilled = true;
+      elements.forEach(el => {
+        if(el.value.trim() === '') {
+          allFilled = false;
+          el.classList.add('input-empty-error');
+        } else {
+          el.classList.remove('input-empty-error');
+        }
+      });
+
+      if (!allFilled) {
+        warningSpan.classList.remove('hidden', 'shake');
+        void warningSpan.offsetWidth;
+        warningSpan.classList.add('shake');
+        return;
+      }
+
+      warningSpan.classList.add('hidden');
+      let correctCount = 0;
+
+      const processElement = (el, isSelect) => {
+        const val = el.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const parent = el.closest('.exercise-component');
+        const iconContainer = parent.querySelector('.feedback-icon');
+        const tooltip = parent.querySelector('.answer-tooltip');
+        
+        el.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        iconContainer.innerHTML = '';
+        tooltip.classList.add('hidden');
+
+        let isCorrect = false;
+
+        if (isSelect) {
+          isCorrect = (val === el.dataset.correct.toLowerCase());
+        } else {
+          const correctAnswersArray = JSON.parse(el.dataset.correct.replace(/&quot;/g, '"'));
+          isCorrect = correctAnswersArray.some(ans => ans.toLowerCase() === val);
+        }
+
+        if (isCorrect) {
+          el.classList.add('input-correct');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-check text-brand-500 bg-white rounded-full leading-none"></i>';
+          correctCount++;
+        } else {
+          el.classList.add('input-incorrect');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500 bg-white rounded-full leading-none"></i>';
+          tooltip.classList.remove('hidden'); 
+        }
+      };
+
+      inputs.forEach(el => processElement(el, false));
+      selects.forEach(el => processElement(el, true));
+
+      const total = elements.length;
+      scoreDisplay.querySelector('.score-text').textContent = `${correctCount} / ${total} Correct`;
+      scoreDisplay.classList.remove('opacity-0');
+      
+      if (correctCount === total) {
+        scoreDisplay.classList.remove('text-brand-700');
+        scoreDisplay.classList.add('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-crown text-amber-500"></i> <span class="score-text text-brand-600">Perfect! ${correctCount}/${total}</span>`;
+      } else {
+        scoreDisplay.classList.add('text-brand-700');
+        scoreDisplay.classList.remove('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text">${correctCount} / ${total} Correct</span>`;
+      }
+
+      const parentTabContent = block.closest('.exercise-tab-content');
+      if (parentTabContent) {
+        const tabIndex = parentTabContent.dataset.tabIndex;
+        const badge = subTabsContainer.querySelectorAll('.tab-score-badge')[tabIndex];
+        if (badge) {
+          badge.textContent = `${correctCount}/${total}`;
+          badge.classList.remove('hidden');
+          if (correctCount === total) {
+             badge.classList.replace('bg-brand-100', 'bg-brand-500');
+             badge.classList.replace('text-brand-700', 'text-white');
+          } else {
+             badge.classList.replace('bg-brand-500', 'bg-brand-100');
+             badge.classList.replace('text-white', 'text-brand-700');
+          }
+        }
+      }
+    }
+
+    function setupFlashcards() {
+      const flashcards = exercisesContainer.querySelectorAll('.flashcard');
+      flashcards.forEach(card => {
+        card.addEventListener('click', function() {
+          const content = this.querySelector('.answer-content');
+          const badge = this.querySelector('.status-badge');
+          const bgHighlight = this.querySelector('.bg-highlight');
+          
+          if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            this.classList.replace('border-gray-200', 'border-brand-300');
+            bgHighlight.classList.replace('scale-y-0', 'scale-y-100');
+            badge.textContent = 'Hide';
+            badge.className = "status-badge absolute top-0 right-0 text-[10px] text-brand-700 uppercase tracking-wider font-bold bg-brand-200 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+          } else {
+            content.classList.add('hidden');
+            this.classList.replace('border-brand-300', 'border-gray-200');
+            bgHighlight.classList.replace('scale-y-100', 'scale-y-0');
+            badge.textContent = 'Reveal';
+            badge.className = "status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+          }
+        });
+      });
+    }
+
+    function resetAllExercises() {
+      if(confirm("Clear all your progress for this unit?")) {
+        const inputs = exercisesContainer.querySelectorAll('.exercise-input');
+        const selects = exercisesContainer.querySelectorAll('.exercise-select');
+        const components = exercisesContainer.querySelectorAll('.exercise-component');
+        const warnings = exercisesContainer.querySelectorAll('.warning-msg');
+        const scores = exercisesContainer.querySelectorAll('.score-display');
+        const badges = subTabsContainer.querySelectorAll('.tab-score-badge');
+        
+        inputs.forEach(input => {
+          input.value = '';
+          input.disabled = false;
+          input.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+        
+        selects.forEach(select => {
+          select.value = '';
+          select.disabled = false;
+          select.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+
+        components.forEach(parent => {
+          parent.querySelector('.feedback-icon').innerHTML = '';
+          parent.querySelector('.answer-tooltip').classList.add('hidden');
+        });
+
+        warnings.forEach(w => w.classList.add('hidden'));
+        scores.forEach(s => s.classList.add('opacity-0'));
+        badges.forEach(b => {
+          b.classList.add('hidden');
+          b.textContent = '';
+        });
+
+        const flashcards = exercisesContainer.querySelectorAll('.flashcard');
+        flashcards.forEach(card => {
+          const content = card.querySelector('.answer-content');
+          const badge = card.querySelector('.status-badge');
+          const bgHighlight = card.querySelector('.bg-highlight');
+          
+          content.classList.add('hidden');
+          card.classList.replace('border-brand-300', 'border-gray-200');
+          if(bgHighlight) bgHighlight.classList.replace('scale-y-100', 'scale-y-0');
+          badge.textContent = 'Reveal';
+          badge.className = "status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+        });
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => loadUnit(btn.dataset.target));
+    });
+
+    btnReset.addEventListener('click', resetAllExercises);
+
+    exercisesContainer.addEventListener('input', (e) => {
+      if (e.target.classList.contains('exercise-input') || e.target.classList.contains('exercise-select')) {
+        e.target.classList.remove('input-empty-error', 'input-incorrect');
+        const parent = e.target.closest('.exercise-component');
+        parent.querySelector('.feedback-icon').innerHTML = '';
+        parent.querySelector('.answer-tooltip').classList.add('hidden');
+        
+        const block = e.target.closest('.exercise-block');
+        if (block) {
+          const warning = block.querySelector('.warning-msg');
+          if (warning) warning.classList.add('hidden');
+        }
+      }
+    });
+
+    loadUnit('unit46');
+  </script>
+</body>
+</html>

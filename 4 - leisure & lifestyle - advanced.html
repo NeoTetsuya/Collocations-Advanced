@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leisure & Lifestyle Collocations | Self-Study</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .input-correct { 
+      border-color: #10b981 !important; 
+      background-color: #ecfdf5 !important; 
+      color: #047857 !important; 
+      pointer-events: none;
+      box-shadow: 0 0 0 1px #10b981;
+    }
+    .input-incorrect { 
+      border-color: #ef4444 !important; 
+      background-color: #fef2f2 !important; 
+      color: #991b1b !important; 
+    }
+    .input-empty-error { 
+      border-color: #fca5a5 !important; 
+      background-color: #fff1f2 !important; 
+    }
+    
+    select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.1rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; }
+
+    .answer-tooltip {
+      background-color: #ef4444;
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3), 0 2px 4px -1px rgba(239, 68, 68, 0.2);
+    }
+    .answer-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: transparent transparent #ef4444 transparent;
+    }
+
+    .exercise-tab-content, .theory-tab-content {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans selection:bg-brand-200 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-brand-900 text-white p-4 shadow-md sticky top-0 z-30 flex-shrink-0">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-brand-800 p-2 rounded-lg border border-brand-700 shadow-sm">
+          <i class="fa-solid fa-camera-retro text-xl text-brand-300"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">Leisure & Lifestyle <span class="font-light opacity-80 text-lg hidden sm:inline">| Self-Study</span></h1>
+      </div>
+      <nav class="flex bg-brand-800 rounded-lg p-1 overflow-x-auto w-full md:w-auto shadow-inner custom-scrollbar" id="tab-nav">
+        <button data-target="unit19" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all bg-white text-brand-900 shadow border-b-2 border-brand-500">Unit 19</button>
+        <button data-target="unit20" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 20</button>
+        <button data-target="unit21" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 21</button>
+        <button data-target="unit22" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 22</button>
+        <button data-target="unit23" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 23</button>
+        <button data-target="unit24" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 24</button>
+        <button data-target="unit25" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 25</button>
+        <button data-target="unit26" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 26</button>
+        <button data-target="unit27" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 27</button>
+        <button data-target="unit28" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 28</button>
+        <button data-target="unit29" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 29</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:py-8 flex-grow w-full flex flex-col">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      
+      <!-- LEFT PANE: Theory -->
+      <section class="lg:w-2/5 flex-shrink-0 flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm h-auto lg:sticky lg:top-24">
+        <div class="bg-gray-100 p-4 border-b border-gray-200 flex items-center justify-between z-10 rounded-t-xl">
+          <h2 class="font-bold text-gray-700 uppercase tracking-wider text-sm flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-brand-600"></i> Reference & Rules
+          </h2>
+        </div>
+
+        <div id="theory-tabs-container" class="flex overflow-x-auto bg-gray-50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar"></div>
+        <div class="p-5 sm:p-6 flex-grow overflow-y-auto max-h-[60vh] lg:max-h-[calc(100vh-16rem)]" id="theory-container"></div>
+      </section>
+
+      <!-- RIGHT PANE: Exercises -->
+      <section class="lg:w-3/5 flex flex-col bg-white rounded-xl shadow-md border border-gray-200 relative w-full">
+        <div class="bg-brand-50 p-4 border-b border-brand-100 flex items-center justify-between flex-shrink-0 shadow-sm rounded-t-xl">
+          <h2 class="font-bold text-brand-900 text-lg flex items-center gap-2" id="exercise-title">
+            <i class="fa-solid fa-pen-nib text-brand-600"></i> Unit 19: Social Life
+          </h2>
+        </div>
+        
+        <div id="sub-tabs-container" class="flex overflow-x-auto bg-brand-50/50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar"></div>
+        <div class="p-4 sm:p-6 lg:p-8 flex-grow" id="exercises-container" style="padding-bottom: 6rem;"></div>
+
+        <!-- Global Exercise Controls -->
+        <div class="absolute bottom-0 w-full bg-white/95 backdrop-blur border-t p-4 flex justify-center items-center gap-4 rounded-b-xl shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)] z-20">
+          <button id="btn-reset" class="flex items-center gap-2 text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 font-medium px-6 py-2 rounded-lg transition-all shadow-sm">
+            <i class="fa-solid fa-rotate-right"></i> Reset All Progress
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // --- CONTENT DATA ---
+    const contentData = {
+      unit19: {
+        title: "Unit 19: Social Life",
+        theory: [
+          {
+            tabLabel: "Organising",
+            html: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">flying visit / whirlwind visit</strong>: a brief, busy visit</p>
+                <p>• <strong class="text-brand-800">girls' night out</strong>: an evening out for women</p>
+                <p>• <strong class="text-brand-800">spring a surprise on</strong>: surprise someone</p>
+                <p>• <strong class="text-brand-800">calls for a celebration</strong>: means a celebration is appropriate</p>
+                <p>• <strong class="text-brand-800">throw a party</strong>: organise a party</p>
+                <p>• <strong class="text-brand-800">put in an appearance</strong>: come just for a short time</p>
+                <p>• <strong class="text-brand-800">quality time</strong>: time giving complete attention to each other</p>
+                <p>• <strong class="text-brand-800">social whirl</strong>: non-stop set of social events</p>
+              </div>`
+          },
+          {
+            tabLabel: "Entertaining",
+            html: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">playing host to</strong>: providing facilities for</p>
+                <p>• <strong class="text-brand-800">making us welcome</strong>: welcoming us</p>
+                <p>• <strong class="text-brand-800">find time to pay us a visit</strong>: visit us</p>
+                <p>• <strong class="text-brand-800">join the festivities</strong>: join the fun/celebrations</p>
+                <p>• <strong class="text-brand-800">attend a formal function</strong>: go to a formal event</p>
+                <p>• <strong class="text-brand-800">family gathering</strong>: social event for family</p>
+                <p>• <strong class="text-brand-800">wine and dine</strong>: take out for dinner and drinks</p>
+                <p>• <strong class="text-brand-800">convivial atmosphere</strong>: very friendly atmosphere</p>
+                <p>• <strong class="text-brand-800">perfect venue</strong>: place where a public event happens</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "19.1 Conversation",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the conversation.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>Marta: How was Will's ${generateInput({correct: ['retirement']})} party?</p>
+                  <p>Dave: Great. It was a really nice gesture for the company to ${generateInput({correct: ['throw']})} a party for him like that. They really wined and ${generateInput({correct: ['dined']})} us. And even the MD put in an ${generateInput({correct: ['appearance']})}.</p>
+                  <p>Marta: I was planning to come, but my friends ${generateInput({correct: ['sprung', 'spring']})} a surprise on me.</p>
+                  <p>Dave: Was it a ${generateInput({correct: ['special']})} occasion?</p>
+                  <p>Marta: Yes, my birthday. My friends had arranged a girls' ${generateInput({correct: ['night']})} out.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "19.2 Choices",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Choose the correct collocation.</h3>
+                <div class="space-y-3 text-sm">
+                  <p>1. My parents always ${generateSelect({options: ['gave','made','had'], correct: 'made'})} my friends feel welcome.</p>
+                  <p>2. My aunt came on a ${generateSelect({options: ['quality','whirling','flying'], correct: 'flying'})} visit.</p>
+                  <p>3. It's difficult to ${generateSelect({options: ['hold on','keep with','stick to'], correct: 'stick to'})} a diet.</p>
+                  <p>4. Passing your exam ${generateSelect({options: ['takes','gives','calls'], correct: 'calls'})} for a celebration!</p>
+                  <p>5. Hope you will ${generateSelect({options: ['give','find','spend'], correct: 'find'})} time to visit our exhibition.</p>
+                  <p>6. Spend plenty of ${generateSelect({options: ['welcome','convivial','quality'], correct: 'quality'})} time with family.</p>
+                  <p>7. My sister's life is a constant ${generateSelect({options: ['special','active','social'], correct: 'social'})} whirl.</p>
+                  <p>8. I recommend you ${generateSelect({options: ['pay','spend','go'], correct: 'pay'})} a visit to the folk museum.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit20: {
+        title: "Unit 20: Talking",
+        theory: [
+          {
+            tabLabel: "Types of Talk",
+            html: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">idle chatter</strong>: not serious conversation</p>
+                <p>• <strong class="text-brand-800">exchange pleasantries</strong>: make polite conversation</p>
+                <p>• <strong class="text-brand-800">share juicy gossip</strong>: interesting/shocking personal news</p>
+                <p>• <strong class="text-brand-800">spread rumours</strong>: circulate unverified stories</p>
+                <p>• <strong class="text-brand-800">engage someone in conversation</strong>: start a conversation with someone</p>
+                <p>• <strong class="text-brand-800">open your heart</strong>: share your deepest feelings</p>
+                <p>• <strong class="text-brand-800">drawn into an argument</strong>: pulled into a disagreement</p>
+              </div>`
+          },
+          {
+            tabLabel: "Topics & Phrases",
+            html: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">broach the subject</strong>: begin discussion of a difficult topic</p>
+                <p>• <strong class="text-brand-800">drop the subject</strong>: stop talking about it</p>
+                <p>• <strong class="text-brand-800">overstate my case</strong>: give too much importance to a point</p>
+                <p>• <strong class="text-brand-800">bombard me with questions</strong>: ask lots of questions</p>
+                <p>• <strong class="text-brand-800">broad generalisations</strong>: sweeping statements</p>
+                <p>• <strong class="text-brand-800">bad/strong/foul language</strong>: swear words</p>
+                <p>• <strong class="text-brand-800">opening gambit</strong>: a remark made to start a conversation</p>
+                <p>• <strong class="text-brand-800">rash/empty promise</strong>: made without thinking / no intention of keeping</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "20.1 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the collocation errors.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. Hard to <span class="line-through text-red-500">carry out</span> ${generateInput({correct: ['carry on']})} a serious conversation.</p>
+                  <p>2. Difficult to <span class="line-through text-red-500">open his head</span> ${generateInput({correct: ['open his heart']})} to anyone.</p>
+                  <p>3. People who always want to <span class="line-through text-red-500">gain</span> ${generateInput({correct: ['win']})} every argument.</p>
+                  <p>4. Don't <span class="line-through text-red-500">spill</span> ${generateInput({correct: ['spread']})} unkind rumours.</p>
+                  <p>5. Try not to get <span class="line-through text-red-500">driven into</span> ${generateInput({correct: ['drawn into']})} an argument.</p>
+                  <p>6. Enjoying some <span class="line-through text-red-500">idling</span> ${generateInput({correct: ['idle']})} chatter.</p>
+                  <p>7. Engage me <span class="line-through text-red-500">into</span> ${generateInput({correct: ['in']})} conversation.</p>
+                  <p>8. We've done no more than <span class="line-through text-red-500">change</span> ${generateInput({correct: ['exchange']})} pleasantries.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit21: {
+        title: "Unit 21: In the news",
+        theory: [
+          {
+            tabLabel: "Headlines",
+            html: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">calls an election</strong>: officially announces it will take place</p>
+                <p>• <strong class="text-brand-800">resigns from office</strong>: steps down</p>
+                <p>• <strong class="text-brand-800">secures slim majority</strong>: wins a small majority</p>
+                <p>• <strong class="text-brand-800">declare independence</strong>: announce freedom from rule</p>
+                <p>• <strong class="text-brand-800">humiliating defeat</strong>: very bad loss</p>
+                <p>• <strong class="text-brand-800">presents show of unity</strong>: publicly appears united</p>
+                <p>• <strong class="text-brand-800">regime toppled</strong>: made to fall</p>
+                <p>• <strong class="text-brand-800">proclaims victory</strong>: makes official announcement of win</p>
+                <p>• <strong class="text-brand-800">seizes power</strong>: takes control</p>
+                <p>• <strong class="text-brand-800">delivers a speech</strong>: makes a speech</p>
+              </div>`
+          },
+          {
+            tabLabel: "TV News",
+            html: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">nationwide search</strong>: looking everywhere in the country</p>
+                <p>• <strong class="text-brand-800">trouble broke out</strong>: started</p>
+                <p>• <strong class="text-brand-800">vital clues</strong>: very important clues</p>
+                <p>• <strong class="text-brand-800">call off the search</strong>: stop searching</p>
+                <p>• <strong class="text-brand-800">substantial reward</strong>: a large amount of money</p>
+                <p>• <strong class="text-brand-800">enter into talks</strong>: have formal discussions</p>
+                <p>• <strong class="text-brand-800">reach agreement</strong>: come to an agreement</p>
+                <p>• <strong class="text-brand-800">dispute arose</strong>: argument started</p>
+                <p>• <strong class="text-brand-800">held demonstrations</strong>: protested</p>
+                <p>• <strong class="text-brand-800">negotiate a settlement</strong>: formally agree to solve dispute</p>
+                <p>• <strong class="text-brand-800">acted as a go-between</strong>: delivered messages between sides</p>
+                <p>• <strong class="text-brand-800">brokering an agreement</strong>: arranging an agreement</p>
+                <p>• <strong class="text-brand-800">bowed to public pressure</strong>: given in to</p>
+                <p>• <strong class="text-brand-800">prime-time television</strong>: most popular time to watch TV</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "21.3 Rewrite",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Rewrite using the capitalized word.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The President agreed to the public's demand to hold a referendum. (BOWED)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> The President ${generateInput({correct: ['bowed to public pressure']})} to hold a referendum.</p>
+                  <p>2. Early this morning the Party announced it had won. (VICTORY)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> Early this morning the Party ${generateInput({correct: ['proclaimed victory']})}.</p>
+                  <p>3. The police will not stop searching until the child has been found. (CALL)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> The police will not ${generateInput({correct: ['call off the search']})} until the child has been found.</p>
+                  <p>4. We were on holiday when the recent political troubles started. (BROKE)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> We were on holiday when the recent political trouble ${generateInput({correct: ['broke out']})}.</p>
+                  <p>5. The two parties will try to come to an agreement today. (SETTLEMENT)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> The two parties will try to ${generateInput({correct: ['negotiate a settlement']})} today.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit22: {
+        title: "Unit 22: Current affairs",
+        theory: [
+          {
+            tabLabel: "Press",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">abject apology</strong>: humble apology</p>
+                <p>• <strong class="text-brand-800">disorderly conduct</strong>: bad behavior</p>
+                <p>• <strong class="text-brand-800">refused point-blank</strong>: completely refused</p>
+                <p>• <strong class="text-brand-800">damaging disclosures</strong>: sensitive, private info revealed</p>
+                <p>• <strong class="text-brand-800">misleading the electorate</strong>: deceiving voters</p>
+                <p>• <strong class="text-brand-800">public pronouncements</strong>: public statements</p>
+                <p>• <strong class="text-brand-800">clarify his position</strong>: explain where he stands</p>
+                <p>• <strong class="text-brand-800">declined to comment</strong>: refused to speak</p>
+                <p>• <strong class="text-brand-800">critically ill</strong>: very sick</p>
+                <p>• <strong class="text-brand-800">regular updates</strong>: frequent reports</p>
+                <p>• <strong class="text-brand-800">seek permission</strong>: ask for permission</p>
+                <p>• <strong class="text-brand-800">detailed account</strong>: full story</p>
+                <p>• <strong class="text-brand-800">leave to stay</strong>: permission to stay</p>
+                <p>• <strong class="text-brand-800">re-open the debate</strong>: start discussing again</p>
+                <p>• <strong class="text-brand-800">firm stance</strong>: strict position</p>
+                <p>• <strong class="text-brand-800">flatly rejected</strong>: completely denied</p>
+              </div>`
+          },
+          {
+            tabLabel: "Reactions",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">take issue with</strong>: disagree with</p>
+                <p>• <strong class="text-brand-800">gauge reaction</strong>: test the response</p>
+                <p>• <strong class="text-brand-800">excite speculation</strong>: cause rumors to circulate</p>
+                <p>• <strong class="text-brand-800">air a grievance</strong>: complain</p>
+                <p>• <strong class="text-brand-800">dissenting voice</strong>: person who disagrees</p>
+                <p>• <strong class="text-brand-800">vociferous opponent</strong>: someone who opposes loudly/publicly</p>
+                <p>• <strong class="text-brand-800">passionate entreaty</strong>: requests made because of strong beliefs</p>
+                <p>• <strong class="text-brand-800">throwaway comment</strong>: unintentional remark, not to be taken seriously</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "22.1 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the two collocation errors in each sentence.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The committee, with one <span class="line-through text-red-500">disagreeing</span> ${generateInput({correct: ['dissenting']})} voice, voted to take a firm <span class="line-through text-red-500">post</span> ${generateInput({correct: ['stance']})} on the issue.</p>
+                  <p>2. It was only a <span class="line-through text-red-500">throwoff</span> ${generateInput({correct: ['throwaway']})} comment but it has <span class="line-through text-red-500">thrilled</span> ${generateInput({correct: ['excited']})} a lot of speculation.</p>
+                  <p>3. As new evidence <span class="line-through text-red-500">submerges</span> ${generateInput({correct: ['emerges']})}, people are questioning the Prime Minister's public <span class="line-through text-red-500">pronunciations</span> ${generateInput({correct: ['pronouncements']})}.</p>
+                  <p>4. The prince refused <span class="line-through text-red-500">blink-point</span> ${generateInput({correct: ['point-blank']})} to provide a <span class="line-through text-red-500">detailing</span> ${generateInput({correct: ['detailed']})} account.</p>
+                  <p>5. The minister was accused of <span class="line-through text-red-500">mislaying</span> ${generateInput({correct: ['misleading']})} the electorate when he said few workers had been <span class="line-through text-red-500">handed</span> ${generateInput({correct: ['given']})} leave to stay.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit23: {
+        title: "Unit 23: Festivals and celebrations",
+        theory: [
+          {
+            tabLabel: "Festivals",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">falls on</strong>: date it occurs</p>
+                <p>• <strong class="text-brand-800">uphold the annual tradition</strong>: also keep up</p>
+                <p>• <strong class="text-brand-800">dates back to</strong>: originated in</p>
+                <p>• <strong class="text-brand-800">join in the festivities</strong>: participate in celebrations</p>
+                <p>• <strong class="text-brand-800">festive mood</strong>: happy feeling appropriate for a celebration</p>
+                <p>• <strong class="text-brand-800">wearing traditional dress</strong>: clothes of a specific culture/period</p>
+                <p>• <strong class="text-brand-800">keep up the age-old tradition</strong>: very old tradition</p>
+                <p>• <strong class="text-brand-800">event marks</strong>: festival signifies</p>
+                <p>• <strong class="text-brand-800">festive season</strong>: usually around Christmas and New Year</p>
+                <p>• <strong class="text-brand-800">movable feasts</strong>: date changes (e.g. Easter)</p>
+                <p>• <strong class="text-brand-800">cultural heritage</strong>: traditions of a culture</p>
+                <p>• <strong class="text-brand-800">puts on a display</strong>: organizes an exhibition/show</p>
+                <p>• <strong class="text-brand-800">proud tradition</strong>: a tradition people are proud of</p>
+                <p>• <strong class="text-brand-800">observing the festival</strong>: celebrating</p>
+                <p>• <strong class="text-brand-800">break with tradition</strong>: doing something differently</p>
+              </div>`
+          },
+          {
+            tabLabel: "Weddings",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">long-standing tradition</strong>: existed for a long time</p>
+                <p>• <strong class="text-brand-800">get hitched / tie the knot</strong>: (informal) get married</p>
+                <p>• <strong class="text-brand-800">pre-wedding nerves</strong>: nervousness before marrying</p>
+                <p>• <strong class="text-brand-800">joined in matrimony</strong>: (formal) married</p>
+                <p>• <strong class="text-brand-800">propose a toast / make a toast</strong>: suggest drinking to someone</p>
+                <p>• <strong class="text-brand-800">raise your glasses</strong>: lift glasses to toast</p>
+                <p>• <strong class="text-brand-800">wedded bliss</strong>: happiness through marriage</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "23.2 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the collocation errors.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. Men wore traditional <span class="line-through text-red-500">dresses</span> ${generateInput({correct: ['dress']})} consisting of green jackets.</p>
+                  <p>2. The festival <span class="line-through text-red-500">makes</span> ${generateInput({correct: ['marks']})} the beginning of summer.</p>
+                  <p>3. The festival is part of the region's cultural <span class="line-through text-red-500">inherit</span> ${generateInput({correct: ['heritage']})}.</p>
+                  <p>4. Hundreds of people join <span class="line-through text-red-500">on</span> ${generateInput({correct: ['in']})} the festivities.</p>
+                  <p>5. The annual 'Day of the Horse' <span class="line-through text-red-500">drops</span> ${generateInput({correct: ['falls']})} on 30 March.</p>
+                  <p>6. Everyone was in <span class="line-through text-red-500">feast</span> ${generateInput({correct: ['festive']})} mood.</p>
+                  <p>7. The average age at which couples tie the <span class="line-through text-red-500">strings</span> ${generateInput({correct: ['knot']})} is rising.</p>
+                  <p>8. This region has a <span class="line-through text-red-500">ripe</span> ${generateInput({correct: ['rich', 'proud']})} tradition of folk singing.</p>
+                  <p>9. Getting joined <span class="line-through text-red-500">to</span> ${generateInput({correct: ['in']})} matrimony.</p>
+                  <p>10. Observing <span class="line-through text-red-500">age-standing</span> ${generateInput({correct: ['long-standing', 'age-old']})} traditions.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit24: {
+        title: "Unit 24: Cosmetics and fashion",
+        theory: [
+          {
+            tabLabel: "Beauty Products",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">sun-damaged hair</strong>: hair harmed by sun</p>
+                <p>• <strong class="text-brand-800">anti-aging properties</strong>: ingredients that fight aging</p>
+                <p>• <strong class="text-brand-800">clinically proven</strong>: scientifically tested</p>
+                <p>• <strong class="text-brand-800">banish wrinkles</strong>: get rid of lines</p>
+                <p>• <strong class="text-brand-800">luxury cream</strong>: expensive, high quality cream</p>
+                <p>• <strong class="text-brand-800">fine lines</strong>: small wrinkles</p>
+                <p>• <strong class="text-brand-800">flawless complexion</strong>: perfect skin</p>
+                <p>• <strong class="text-brand-800">feeling peckish</strong>: (informal) feeling hungry</p>
+                <p>• <strong class="text-brand-800">unrivalled service</strong>: the best service</p>
+                <p>• <strong class="text-brand-800">exclusive beauty salon</strong>: high-end salon</p>
+                <p>• <strong class="text-brand-800">natural highlights</strong>: light tones in hair</p>
+              </div>`
+          },
+          {
+            tabLabel: "Fashion",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">glossy magazines</strong>: high quality fashion magazines</p>
+                <p>• <strong class="text-brand-800">what's in fashion</strong>: what's popular now</p>
+                <p>• <strong class="text-brand-800">designer label clothes</strong>: clothes from famous designers</p>
+                <p>• <strong class="text-brand-800">high-street fashion</strong>: ordinary shop fashion</p>
+                <p>• <strong class="text-brand-800">launched their new collections</strong>: revealed new clothes</p>
+                <p>• <strong class="text-brand-800">new season's look</strong>: the new fashion style</p>
+                <p>• <strong class="text-brand-800">setting the trend</strong>: starting the fashion</p>
+                <p>• <strong class="text-brand-800">stunning range</strong>: beautiful selection</p>
+                <p>• <strong class="text-brand-800">hit the high street</strong>: become available in chain stores</p>
+                <p>• <strong class="text-brand-800">hugely popular look</strong>: very common style</p>
+                <p>• <strong class="text-brand-800">fashion victim</strong>: someone who wears fashion even if it looks bad</p>
+                <p>• <strong class="text-brand-800">excruciatingly uncomfortable</strong>: very painful</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "24.2 Match",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Match the beginning of each sentence with its ending.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. I don't believe those ads that claim their creams have anti-aging ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'properties'})}.</p>
+                  <p>2. While working in France, Amy launched her new summer ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'collection'})}.</p>
+                  <p>3. Why not have a banana if you're feeling a bit ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'peckish'})}.</p>
+                  <p>4. You will see instant results with our luxury hand ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'cream'})}.</p>
+                  <p>5. You should use this shampoo to revive your sun-damaged ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'hair'})}.</p>
+                  <p>6. Sometimes I wish it were really possible to banish ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'wrinkles'})}.</p>
+                  <p>7. This five-star hotel offers its guests unrivalled ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'service'})}.</p>
+                  <p>8. The designer's new range of shoes has just hit the ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'high street'})}.</p>
+                  <p>9. At the airport she bought herself a couple of glossy ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'magazines'})}.</p>
+                  <p>10. This part of town is famous for exclusive ${generateSelect({options: ['peckish','hair','wrinkles','magazines','high street','cream','salons','properties','collection','service'], correct: 'salons'})}.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit25: {
+        title: "Unit 25: Commuting",
+        theory: [
+          {
+            tabLabel: "Commute",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">commuter route</strong>: regular journey to work</p>
+                <p>• <strong class="text-brand-800">stuck in traffic</strong>: slowed down by heavy traffic</p>
+                <p>• <strong class="text-brand-800">toll road</strong>: road you have to pay to use</p>
+                <p>• <strong class="text-brand-800">commuter train</strong>: train for people going to work</p>
+                <p>• <strong class="text-brand-800">season ticket</strong>: ticket valid for a certain period</p>
+                <p>• <strong class="text-brand-800">peak time</strong>: rush hour</p>
+                <p>• <strong class="text-brand-800">engineering works</strong>: repair/maintenance work</p>
+                <p>• <strong class="text-brand-800">replacement bus service</strong>: bus replacing a train service</p>
+                <p>• <strong class="text-brand-800">cycle network / cycle lanes</strong>: paths for bicycles</p>
+                <p>• <strong class="text-brand-800">traffic gridlock</strong>: roads so blocked nothing is moving</p>
+                <p>• <strong class="text-brand-800">commuter town</strong>: town where commuters live</p>
+              </div>`
+          },
+          {
+            tabLabel: "Problems & Solutions",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">packed trains</strong>: very crowded trains</p>
+                <p>• <strong class="text-brand-800">fare rises</strong>: tickets becoming more expensive</p>
+                <p>• <strong class="text-brand-800">train strikes</strong>: train drivers refusing to work</p>
+                <p>• <strong class="text-brand-800">invest in infrastructure</strong>: spend money on roads/rails</p>
+                <p>• <strong class="text-brand-800">hike in fares</strong>: quick increase in price</p>
+                <p>• <strong class="text-brand-800">running late</strong>: delayed</p>
+                <p>• <strong class="text-brand-800">ease traffic congestion</strong>: reduce traffic jams</p>
+                <p>• <strong class="text-brand-800">car-sharing programmes</strong>: multiple people using one car</p>
+                <p>• <strong class="text-brand-800">park-and-ride schemes</strong>: park out of town, take bus in</p>
+                <p>• <strong class="text-brand-800">congestion charge</strong>: fee for driving in a specific zone</p>
+                <p>• <strong class="text-brand-800">alleviate bottlenecks</strong>: reduce places where too many cars try to get through</p>
+                <p>• <strong class="text-brand-800">lengthy tailbacks</strong>: long queues of traffic</p>
+                <p>• <strong class="text-brand-800">bring traffic to a standstill</strong>: stop traffic completely</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "25.2 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the collocation errors.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The construction work has caused traffic to a <span class="line-through text-red-500">standstill</span> ${generateInput({correct: ['bring traffic to a standstill', 'brought traffic to a standstill']})}.</p>
+                  <p>2. The town has three <span class="line-through text-red-500">park-and-drive</span> ${generateInput({correct: ['park-and-ride']})} schemes.</p>
+                  <p>3. Campaigners argue widening the motorway will do nothing to <span class="line-through text-red-500">allow</span> ${generateInput({correct: ['alleviate']})} bottlenecks.</p>
+                  <p>4. Rail passengers were protesting today at <span class="line-through text-red-500">train</span> ${generateInput({correct: ['fare']})} rises.</p>
+                  <p>5. The new government has promised to invest <span class="line-through text-red-500">to</span> ${generateInput({correct: ['in']})} infrastructure projects.</p>
+                  <p>6. The summit will mean road <span class="line-through text-red-500">closings</span> ${generateInput({correct: ['closures']})} around the area.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit26: {
+        title: "Unit 26: Travel and adventure",
+        theory: [
+          {
+            tabLabel: "Adventure",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">thirst for adventure</strong>: strong desire for adventure</p>
+                <p>• <strong class="text-brand-800">get itchy feet</strong>: desire to travel</p>
+                <p>• <strong class="text-brand-800">contain my excitement</strong>: hold back excitement</p>
+                <p>• <strong class="text-brand-800">arduous journey</strong>: difficult, tiring, needing effort</p>
+                <p>• <strong class="text-brand-800">break the journey</strong>: stop for a short time</p>
+                <p>• <strong class="text-brand-800">have a stopover</strong>: brief overnight stay during a flight</p>
+                <p>• <strong class="text-brand-800">do the sights</strong>: go sightseeing</p>
+                <p>• <strong class="text-brand-800">put me on standby</strong>: wait to see if a seat becomes available</p>
+                <p>• <strong class="text-brand-800">off the beaten track</strong>: away from tourist areas</p>
+                <p>• <strong class="text-brand-800">intrepid explorer</strong>: brave, no fear</p>
+                <p>• <strong class="text-brand-800">unexplored wilderness</strong>: nature not explored</p>
+                <p>• <strong class="text-brand-800">send out a search party</strong>: group looking for lost people</p>
+              </div>`
+          },
+          {
+            tabLabel: "Conditions",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">sunny spells</strong>: periods of sun</p>
+                <p>• <strong class="text-brand-800">boosted the spirits</strong>: made feel more cheerful</p>
+                <p>• <strong class="text-brand-800">face severe weather conditions</strong>: deal with bad weather</p>
+                <p>• <strong class="text-brand-800">spirits were high</strong>: positive mood</p>
+                <p>• <strong class="text-brand-800">sheer epic grandeur</strong>: scale and beauty</p>
+                <p>• <strong class="text-brand-800">special charm</strong>: unique appeal</p>
+                <p>• <strong class="text-brand-800">keep your eyes peeled</strong>: keep looking carefully</p>
+                <p>• <strong class="text-brand-800">budget doesn't quite stretch to</strong>: can't afford</p>
+                <p>• <strong class="text-brand-800">lull you to sleep</strong>: make you fall asleep peacefully</p>
+                <p>• <strong class="text-brand-800">first leg of the journey</strong>: first part</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "26.2 Choices",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Choose the correct collocations.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>I have always had itchy ${generateSelect({options: ['hands', 'feet', 'fingers'], correct: 'feet'})} and last summer I travelled to the ${generateSelect({options: ['unexplored', 'unplanned', 'unprepared'], correct: 'unexplored'})} territory of the Gobi Desert. My budget wouldn't ${generateSelect({options: ['spread', 'stretch', 'afford'], correct: 'stretch'})} to travelling on a normal flight but I got a ${generateSelect({options: ['stand-up', 'stand-off', 'standby'], correct: 'standby'})} ticket. You wouldn't believe the sheer ${generateSelect({options: ['very', 'mere', 'epic'], correct: 'epic'})} grandeur of the region. If you keep your eyes ${generateSelect({options: ['peeled', 'scaled', 'washed'], correct: 'peeled'})} you can see amazing plants. We had to ${generateSelect({options: ['meet', 'face', 'address'], correct: 'face'})} severe weather ${generateSelect({options: ['circumstances', 'coincidences', 'conditions'], correct: 'conditions'})}. One day we got ${generateSelect({options: ['hopelessly', 'fearlessly', 'carelessly'], correct: 'hopelessly'})} lost and they had to send out a search ${generateSelect({options: ['group', 'party', 'set'], correct: 'party'})} to find us.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit27: {
+        title: "Unit 27: Sport",
+        theory: [
+          {
+            tabLabel: "Training",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">extreme sports</strong>: dangerous sports</p>
+                <p>• <strong class="text-brand-800">acquired a taste for</strong>: begun to enjoy</p>
+                <p>• <strong class="text-brand-800">keep my balance</strong>: stay upright</p>
+                <p>• <strong class="text-brand-800">get the hang of it</strong>: (informal) become able to do it</p>
+                <p>• <strong class="text-brand-800">take up the challenge</strong>: accept a challenge</p>
+                <p>• <strong class="text-brand-800">pretty fit</strong>: (informal) fairly fit</p>
+                <p>• <strong class="text-brand-800">push myself to the limits</strong>: make a considerable effort</p>
+                <p>• <strong class="text-brand-800">having a whale of a time</strong>: (informal) having a fantastic time</p>
+                <p>• <strong class="text-brand-800">jump at the chance</strong>: (informal) really like to do it</p>
+                <p>• <strong class="text-brand-800">summon up the energy</strong>: find the energy</p>
+                <p>• <strong class="text-brand-800">keep in shape</strong>: stay in good physical condition</p>
+              </div>`
+          },
+          {
+            tabLabel: "News",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">reach fever pitch</strong>: became very excited/agitated</p>
+                <p>• <strong class="text-brand-800">secure a convincing victory</strong>: win decisively</p>
+                <p>• <strong class="text-brand-800">took the field</strong>: went on the pitch</p>
+                <p>• <strong class="text-brand-800">put up a determined performance</strong>: play very hard</p>
+                <p>• <strong class="text-brand-800">break through the defence</strong>: pass the defenders</p>
+                <p>• <strong class="text-brand-800">awarded a penalty</strong>: given a penalty</p>
+                <p>• <strong class="text-brand-800">penalty was missed</strong>: did not score from a penalty</p>
+                <p>• <strong class="text-brand-800">given yellow cards</strong>: cautioned</p>
+                <p>• <strong class="text-brand-800">free kicks</strong>: awarded a free kick</p>
+                <p>• <strong class="text-brand-800">scored an own goal</strong>: scored against their own team</p>
+                <p>• <strong class="text-brand-800">went wild</strong>: became crazy with excitement</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "27.1 Choices",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Choose the correct collocation.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. I'm finding it hard to ${generateSelect({options: ['summon up', 'acquire', 'reach'], correct: 'summon up'})} the energy to do anything.</p>
+                  <p>2. Have you ever tried any ${generateSelect({options: ['formidable', 'fever', 'extreme'], correct: 'extreme'})} sports?</p>
+                  <p>3. I didn't realise how difficult it would be when I originally ${generateSelect({options: ['took', 'had', 'got'], correct: 'took'})} up the challenge.</p>
+                  <p>4. I don't think I could ever ${generateSelect({options: ['acquire', 'educate', 'achieve'], correct: 'acquire'})} a taste for bungee jumping.</p>
+                  <p>5. I'd ${generateSelect({options: ['rise', 'jump', 'take'], correct: 'jump'})} at the chance of a trip to Venice!</p>
+                  <p>6. It won't take you long to get the ${generateSelect({options: ['balance', 'taste', 'hang'], correct: 'hang'})} of cross-country skiing.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit28: {
+        title: "Unit 28: Plans and decisions",
+        theory: [
+          {
+            tabLabel: "Solutions",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">toying with the idea</strong>: considering, but not focused</p>
+                <p>• <strong class="text-brand-800">long-term solution</strong>: permanent fix</p>
+                <p>• <strong class="text-brand-800">unveil a plan</strong>: show/make known for the first time</p>
+                <p>• <strong class="text-brand-800">drumming up support</strong>: increasing support</p>
+                <p>• <strong class="text-brand-800">slight change of plan</strong>: small modification</p>
+                <p>• <strong class="text-brand-800">acting on a suggestion</strong>: doing as a result of suggestion</p>
+                <p>• <strong class="text-brand-800">implement a plan</strong>: put into operation</p>
+                <p>• <strong class="text-brand-800">draw up a schedule</strong>: make a timetable</p>
+                <p>• <strong class="text-brand-800">stick to schedule</strong>: keep to</p>
+                <p>• <strong class="text-brand-800">tentative suggestion</strong>: unsure suggestion</p>
+                <p>• <strong class="text-brand-800">launch the scheme</strong>: start</p>
+                <p>• <strong class="text-brand-800">exercise greater control</strong>: have more control</p>
+                <p>• <strong class="text-brand-800">leave to their discretion</strong>: leave to their judgement</p>
+                <p>• <strong class="text-brand-800">cover every eventuality</strong>: consider all possible situations</p>
+                <p>• <strong class="text-brand-800">careful consideration</strong>: thinking carefully</p>
+                <p>• <strong class="text-brand-800">option open to us</strong>: choice available</p>
+                <p>• <strong class="text-brand-800">deciding factor</strong>: the reason for the decision</p>
+              </div>`
+          },
+          {
+            tabLabel: "Making Plans",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">eager anticipation</strong>: feeling of great excitement</p>
+                <p>• <strong class="text-brand-800">came up with the idea</strong>: invented the idea</p>
+                <p>• <strong class="text-brand-800">preparations have been underway</strong>: happening</p>
+                <p>• <strong class="text-brand-800">necessary groundwork</strong>: work done in preparation</p>
+                <p>• <strong class="text-brand-800">reach the decision</strong>: decide</p>
+                <p>• <strong class="text-brand-800">put into practice</strong>: execute</p>
+                <p>• <strong class="text-brand-800">declare outright opposition/hostility</strong>: completely oppose</p>
+                <p>• <strong class="text-brand-800">rejected out of hand</strong>: totally rejected</p>
+                <p>• <strong class="text-brand-800">constructive criticism</strong>: useful criticism</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "28.3 Fill-in",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete each sentence using the correct word.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. After careful ${generateInput({correct: ['consideration']})}, we decided not to sell the business.</p>
+                  <p>2. We'll do the necessary ${generateInput({correct: ['groundwork']})} and then ${generateInput({correct: ['launch']})} the scheme in May.</p>
+                  <p>3. I was very shocked to encounter such ${generateInput({correct: ['outright']})} hostility to my plan.</p>
+                  <p>4. Money is always the deciding ${generateInput({correct: ['factor']})} in business decisions.</p>
+                  <p>5. It was only a tentative ${generateInput({correct: ['suggestion']})}, not a final decision.</p>
+                  <p>6. There's been a slight ${generateInput({correct: ['change']})} of plan, I'm afraid.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit29: {
+        title: "Unit 29: Film and book reviews",
+        theory: [
+          {
+            tabLabel: "Reviews",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">suspense builds up</strong>: gets more exciting</p>
+                <p>• <strong class="text-brand-800">chain of events</strong>: sequence</p>
+                <p>• <strong class="text-brand-800">gripping film</strong>: very exciting film</p>
+                <p>• <strong class="text-brand-800">startling originality</strong>: amazing uniqueness</p>
+                <p>• <strong class="text-brand-800">bold experiment</strong>: brave/risky thing to do</p>
+                <p>• <strong class="text-brand-800">accomplished actor</strong>: very skilled</p>
+                <p>• <strong class="text-brand-800">consummate professional</strong>: complete professional</p>
+                <p>• <strong class="text-brand-800">star-studded cast</strong>: lots of famous actors</p>
+                <p>• <strong class="text-brand-800">dazzling display</strong>: amazing show</p>
+                <p>• <strong class="text-brand-800">spectacularly successful</strong>: huge success</p>
+                <p>• <strong class="text-brand-800">glowing reviews</strong>: very positive reviews</p>
+                <p>• <strong class="text-brand-800">unmitigated disaster</strong>: total disaster</p>
+                <p>• <strong class="text-brand-800">strongly/heavily influenced</strong>: very affected by</p>
+                <p>• <strong class="text-brand-800">highly/thoroughly recommend</strong>: suggest very strongly</p>
+                <p>• <strong class="text-brand-800">bear the suspense</strong>: stand the excitement</p>
+              </div>`
+          },
+          {
+            tabLabel: "Impressions",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">think highly of</strong>: admire</p>
+                <p>• <strong class="text-brand-800">dismal failure</strong>: total failure</p>
+                <p>• <strong class="text-brand-800">all-star cast</strong>: same as star-studded</p>
+                <p>• <strong class="text-brand-800">hold my attention</strong>: keep me interested</p>
+                <p>• <strong class="text-brand-800">lasting/indelible impression</strong>: permanent effect</p>
+                <p>• <strong class="text-brand-800">fired my imagination</strong>: inspired me</p>
+                <p>• <strong class="text-brand-800">awakened my interest</strong>: started my interest</p>
+                <p>• <strong class="text-brand-800">create/evoke the atmosphere</strong>: make the mood</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "29.1 Fill-in",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the review.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>The film does not have a ${generateInput({correct: ['star-studded']})} cast but it will not fail to make a ${generateInput({correct: ['lasting', 'indelible']})} impression with its startling ${generateInput({correct: ['originality']})} and its dazzling ${generateInput({correct: ['display']})} of new talent. Jon Hayden is cast in the ${generateInput({correct: ['role']})} of Alexon. He shows himself as an exceptionally ${generateInput({correct: ['accomplished']})} actor caught up in an intriguing and at times terrifying ${generateInput({correct: ['chain', 'series']})} of events. The use of unknown actors was a bold ${generateInput({correct: ['experiment']})} but it turned out to be ${generateInput({correct: ['spectacularly']})} successful. It will ${generateInput({correct: ['fire']})} the imagination of even the most cynical of viewers.</p>
+                </div>
+              </div>`
+          }
+        ]
+      }
+    };
+
+    // --- HTML GENERATORS ---
+    
+    function generateInput({ correct, placeholder = "type here" }) {
+      const correctStr = JSON.stringify(correct).replace(/"/g, '&quot;');
+      const firstAnswer = correct[0];
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <input type="text" class="exercise-input border-b-2 outline-none px-2 py-1 transition-all duration-200 w-36 sm:w-48 text-center font-bold text-brand-900 border-gray-300 focus:border-brand-500 focus:bg-brand-50 bg-transparent rounded-t-sm" data-correct="${correctStr}" placeholder="${placeholder}" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <span class="feedback-icon absolute -right-6 top-1.5 text-lg drop-shadow-sm flex items-center justify-center"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${firstAnswer}</div>
+        </div>
+      `;
+    }
+
+    function generateSelect({ options, correct }) {
+      const optionsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <select class="exercise-select border-b-2 outline-none px-2 py-1 appearance-none bg-transparent font-bold text-brand-900 text-center pr-6 cursor-pointer transition-all duration-200 border-gray-300 focus:border-brand-500 focus:bg-brand-50 rounded-t-sm max-w-[200px] text-ellipsis" data-correct="${correct}">
+            <option value="" disabled selected>select...</option>
+            ${optionsHtml}
+          </select>
+          <span class="feedback-icon absolute -right-2 top-1.5 text-lg drop-shadow-sm flex items-center justify-center pointer-events-none"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${correct}</div>
+        </div>
+      `;
+    }
+
+    // --- STATE AND LOGIC ---
+    let currentUnit = 'unit19';
+
+    // Elements
+    const theoryContainer = document.getElementById('theory-container');
+    const theoryTabsContainer = document.getElementById('theory-tabs-container');
+    const exercisesContainer = document.getElementById('exercises-container');
+    const subTabsContainer = document.getElementById('sub-tabs-container');
+    const exerciseTitle = document.getElementById('exercise-title');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const btnReset = document.getElementById('btn-reset');
+
+    function loadUnit(unitId) {
+      currentUnit = unitId;
+      
+      tabButtons.forEach(btn => {
+        if (btn.dataset.target === unitId) {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all bg-white text-brand-900 shadow border-b-2 border-brand-500";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+        }
+      });
+
+      const data = contentData[unitId];
+      exerciseTitle.innerHTML = `<i class="fa-solid fa-pen-nib text-brand-600"></i> ${data.title}`;
+      
+      theoryTabsContainer.innerHTML = '';
+      theoryContainer.innerHTML = '';
+      subTabsContainer.innerHTML = '';
+      exercisesContainer.innerHTML = '';
+
+      data.theory.forEach((th, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap";
+        tabBtn.textContent = th.tabLabel;
+        tabBtn.onclick = () => switchTheoryTab(index);
+        theoryTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "theory-tab-content hidden"; 
+        wrapper.innerHTML = th.html;
+        theoryContainer.appendChild(wrapper);
+      });
+
+      data.exercises.forEach((ex, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap flex items-center gap-2";
+        tabBtn.innerHTML = `${ex.tabLabel} <span class="hidden tab-score-badge bg-brand-100 text-brand-700 text-[10px] px-1.5 py-0.5 rounded-full"></span>`;
+        tabBtn.onclick = () => switchSubTab(index);
+        subTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "exercise-tab-content hidden"; 
+        wrapper.innerHTML = ex.html;
+        wrapper.dataset.tabIndex = index;
+        exercisesContainer.appendChild(wrapper);
+      });
+
+      const blocks = exercisesContainer.querySelectorAll('.exercise-block');
+      blocks.forEach(block => {
+        if (block.querySelectorAll('.exercise-input, .exercise-select').length > 0) {
+          const controlDiv = document.createElement('div');
+          controlDiv.className = "mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100 pt-4 bg-gray-50/50 -mx-5 -mb-5 px-5 py-4 rounded-b-xl";
+          
+          const scoreDisplay = document.createElement('div');
+          scoreDisplay.className = "score-display font-bold text-lg text-brand-700 opacity-0 transition-opacity flex items-center gap-2";
+          scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text"></span>`;
+
+          const rightControls = document.createElement('div');
+          rightControls.className = "flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto";
+
+          const warningSpan = document.createElement('span');
+          warningSpan.className = "text-red-500 text-sm font-bold hidden flex items-center gap-1 warning-msg drop-shadow-sm";
+          warningSpan.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Fill all blanks!';
+          
+          const checkBtn = document.createElement('button');
+          checkBtn.className = "w-full sm:w-auto flex items-center justify-center gap-2 font-bold px-6 py-2.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-all shadow-md hover:shadow-lg active:scale-95";
+          checkBtn.innerHTML = '<i class="fa-solid fa-clipboard-check"></i> Check Answers';
+          checkBtn.onclick = () => validateExerciseBlock(block, warningSpan, scoreDisplay);
+          
+          rightControls.appendChild(warningSpan);
+          rightControls.appendChild(checkBtn);
+          
+          controlDiv.appendChild(scoreDisplay);
+          controlDiv.appendChild(rightControls);
+          block.appendChild(controlDiv);
+        }
+      });
+
+      if (data.theory.length > 0) switchTheoryTab(0);
+      if (data.exercises.length > 0) switchSubTab(0);
+    }
+
+    function switchTheoryTab(activeIndex) {
+      const btns = document.querySelectorAll('.theory-tab-btn');
+      const contents = document.querySelectorAll('.theory-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap";
+        } else {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function switchSubTab(activeIndex) {
+      const btns = document.querySelectorAll('.sub-tab-btn');
+      const contents = document.querySelectorAll('.exercise-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap flex items-center gap-2";
+        } else {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap flex items-center gap-2";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function validateExerciseBlock(block, warningSpan, scoreDisplay) {
+      const inputs = block.querySelectorAll('.exercise-input');
+      const selects = block.querySelectorAll('.exercise-select');
+      const elements = [...inputs, ...selects];
+      
+      if (elements.length === 0) return;
+
+      let allFilled = true;
+      elements.forEach(el => {
+        if(el.value.trim() === '') {
+          allFilled = false;
+          el.classList.add('input-empty-error');
+        } else {
+          el.classList.remove('input-empty-error');
+        }
+      });
+
+      if (!allFilled) {
+        warningSpan.classList.remove('hidden', 'shake');
+        void warningSpan.offsetWidth;
+        warningSpan.classList.add('shake');
+        return;
+      }
+
+      warningSpan.classList.add('hidden');
+      let correctCount = 0;
+
+      const processElement = (el, isSelect) => {
+        const val = el.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const parent = el.closest('.exercise-component');
+        const iconContainer = parent.querySelector('.feedback-icon');
+        const tooltip = parent.querySelector('.answer-tooltip');
+        
+        el.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        iconContainer.innerHTML = '';
+        tooltip.classList.add('hidden');
+
+        let isCorrect = false;
+
+        if (isSelect) {
+          isCorrect = (val === el.dataset.correct.toLowerCase());
+        } else {
+          const correctAnswersArray = JSON.parse(el.dataset.correct.replace(/&quot;/g, '"'));
+          isCorrect = correctAnswersArray.some(ans => ans.toLowerCase() === val);
+        }
+
+        if (isCorrect) {
+          el.classList.add('input-correct');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-check text-brand-500 bg-white rounded-full leading-none"></i>';
+          correctCount++;
+        } else {
+          el.classList.add('input-incorrect');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500 bg-white rounded-full leading-none"></i>';
+          tooltip.classList.remove('hidden'); 
+        }
+      };
+
+      inputs.forEach(el => processElement(el, false));
+      selects.forEach(el => processElement(el, true));
+
+      const total = elements.length;
+      scoreDisplay.querySelector('.score-text').textContent = `${correctCount} / ${total} Correct`;
+      scoreDisplay.classList.remove('opacity-0');
+      
+      if (correctCount === total) {
+        scoreDisplay.classList.remove('text-brand-700');
+        scoreDisplay.classList.add('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-crown text-amber-500"></i> <span class="score-text text-brand-600">Perfect! ${correctCount}/${total}</span>`;
+      } else {
+        scoreDisplay.classList.add('text-brand-700');
+        scoreDisplay.classList.remove('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text">${correctCount} / ${total} Correct</span>`;
+      }
+
+      const parentTabContent = block.closest('.exercise-tab-content');
+      if (parentTabContent) {
+        const tabIndex = parentTabContent.dataset.tabIndex;
+        const badge = subTabsContainer.querySelectorAll('.tab-score-badge')[tabIndex];
+        if (badge) {
+          badge.textContent = `${correctCount}/${total}`;
+          badge.classList.remove('hidden');
+          if (correctCount === total) {
+             badge.classList.replace('bg-brand-100', 'bg-brand-500');
+             badge.classList.replace('text-brand-700', 'text-white');
+          } else {
+             badge.classList.replace('bg-brand-500', 'bg-brand-100');
+             badge.classList.replace('text-white', 'text-brand-700');
+          }
+        }
+      }
+    }
+
+    function resetAllExercises() {
+      if(confirm("Clear all your progress for this unit?")) {
+        const inputs = exercisesContainer.querySelectorAll('.exercise-input');
+        const selects = exercisesContainer.querySelectorAll('.exercise-select');
+        const components = exercisesContainer.querySelectorAll('.exercise-component');
+        const warnings = exercisesContainer.querySelectorAll('.warning-msg');
+        const scores = exercisesContainer.querySelectorAll('.score-display');
+        const badges = subTabsContainer.querySelectorAll('.tab-score-badge');
+        
+        inputs.forEach(input => {
+          input.value = '';
+          input.disabled = false;
+          input.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+        
+        selects.forEach(select => {
+          select.value = '';
+          select.disabled = false;
+          select.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+
+        components.forEach(parent => {
+          parent.querySelector('.feedback-icon').innerHTML = '';
+          parent.querySelector('.answer-tooltip').classList.add('hidden');
+        });
+
+        warnings.forEach(w => w.classList.add('hidden'));
+        scores.forEach(s => s.classList.add('opacity-0'));
+        badges.forEach(b => {
+          b.classList.add('hidden');
+          b.textContent = '';
+        });
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => loadUnit(btn.dataset.target));
+    });
+
+    btnReset.addEventListener('click', resetAllExercises);
+
+    exercisesContainer.addEventListener('input', (e) => {
+      if (e.target.classList.contains('exercise-input') || e.target.classList.contains('exercise-select')) {
+        e.target.classList.remove('input-empty-error', 'input-incorrect');
+        const parent = e.target.closest('.exercise-component');
+        parent.querySelector('.feedback-icon').innerHTML = '';
+        parent.querySelector('.answer-tooltip').classList.add('hidden');
+        
+        const block = e.target.closest('.exercise-block');
+        if (block) {
+          const warning = block.querySelector('.warning-msg');
+          if (warning) warning.classList.add('hidden');
+        }
+      }
+    });
+
+    loadUnit('unit19');
+  </script>
+</body>
+</html>

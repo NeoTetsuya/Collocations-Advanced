@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work & Study Collocations | Self-Study</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Utility classes for states */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .input-correct { 
+      border-color: #10b981 !important; 
+      background-color: #ecfdf5 !important; 
+      color: #047857 !important; 
+      pointer-events: none; /* Lock input when correct */
+      box-shadow: 0 0 0 1px #10b981;
+    }
+    .input-incorrect { 
+      border-color: #ef4444 !important; 
+      background-color: #fef2f2 !important; 
+      color: #991b1b !important; 
+    }
+    .input-empty-error { 
+      border-color: #fca5a5 !important; 
+      background-color: #fff1f2 !important; 
+    }
+    
+    select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.1rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+    }
+
+    /* Animation for incomplete exercises */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; }
+
+    /* Enhanced Correction Tooltip */
+    .answer-tooltip {
+      background-color: #ef4444; /* red-500 */
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3), 0 2px 4px -1px rgba(239, 68, 68, 0.2);
+    }
+    .answer-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: transparent transparent #ef4444 transparent;
+    }
+
+    /* Sub-tabs fade animation */
+    .exercise-tab-content, .theory-tab-content {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Custom Scrollbar for tabs */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1; 
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c1c1c1; 
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8; 
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans selection:bg-brand-200 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-brand-900 text-white p-4 shadow-md sticky top-0 z-30 flex-shrink-0">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-brand-800 p-2 rounded-lg border border-brand-700 shadow-sm">
+          <i class="fa-solid fa-briefcase text-xl text-brand-300"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">Work & Study Collocations <span class="font-light opacity-80 text-lg hidden sm:inline">| Self-Study</span></h1>
+      </div>
+      <nav class="flex bg-brand-800 rounded-lg p-1 overflow-x-auto w-full md:w-auto shadow-inner custom-scrollbar" id="tab-nav">
+        <button data-target="unit11" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all bg-white text-brand-900 shadow border-b-2 border-brand-500">Unit 11: Working Life</button>
+        <button data-target="unit12" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 12: New Employment</button>
+        <button data-target="unit13" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 13: Thoughts</button>
+        <button data-target="unit14" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 14: Business</button>
+        <button data-target="unit15" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 15: Marketing</button>
+        <button data-target="unit16" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 16: Customers</button>
+        <button data-target="unit17" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 17: Student Life</button>
+        <button data-target="unit18" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 18: Assignments</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:py-8 flex-grow w-full flex flex-col">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      
+      <!-- LEFT PANE: Theory -->
+      <section class="lg:w-2/5 flex-shrink-0 flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm h-auto lg:sticky lg:top-24">
+        <div class="bg-gray-100 p-4 border-b border-gray-200 flex items-center justify-between z-10 rounded-t-xl">
+          <h2 class="font-bold text-gray-700 uppercase tracking-wider text-sm flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-brand-600"></i> Reference & Rules
+          </h2>
+        </div>
+
+        <!-- THEORY SUB-TABS -->
+        <div id="theory-tabs-container" class="flex overflow-x-auto bg-gray-50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar">
+           <!-- Tabs injected here -->
+        </div>
+
+        <div class="p-5 sm:p-6 flex-grow overflow-y-auto max-h-[60vh] lg:max-h-[calc(100vh-16rem)]" id="theory-container">
+          <!-- Theory Content Injected via JS -->
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: Exercises -->
+      <section class="lg:w-3/5 flex flex-col bg-white rounded-xl shadow-md border border-gray-200 relative w-full">
+        <div class="bg-brand-50 p-4 border-b border-brand-100 flex items-center justify-between flex-shrink-0 shadow-sm rounded-t-xl">
+          <h2 class="font-bold text-brand-900 text-lg flex items-center gap-2" id="exercise-title">
+            <i class="fa-solid fa-pen-nib text-brand-600"></i> Unit 11: Working Life
+          </h2>
+        </div>
+        
+        <!-- EXERCISE SUB-TABS -->
+        <div id="sub-tabs-container" class="flex overflow-x-auto bg-brand-50/50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar">
+           <!-- Tabs injected here -->
+        </div>
+
+        <div class="p-4 sm:p-6 lg:p-8 flex-grow" id="exercises-container" style="padding-bottom: 6rem;">
+          <!-- Exercise Content Injected via JS -->
+        </div>
+
+        <!-- Global Exercise Controls (Reset only) -->
+        <div class="absolute bottom-0 w-full bg-white/95 backdrop-blur border-t p-4 flex justify-center items-center gap-4 rounded-b-xl shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)] z-20">
+          <button id="btn-reset" class="flex items-center gap-2 text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 font-medium px-6 py-2 rounded-lg transition-all shadow-sm">
+            <i class="fa-solid fa-rotate-right"></i> Reset All Progress
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // --- CONTENT DATA ---
+    const contentData = {
+      unit11: {
+        title: "Unit 11: Working Life",
+        theory: [
+          {
+            tabLabel: "Career Paths",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-user-tie mr-2"></i> Emily's & Ben's Paths</h3>
+                  <ul class="divide-y divide-gray-100">
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">make a living</span> <span class="italic text-gray-600 ml-2">(earn enough to live)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">do a job-share</span> <span class="italic text-gray-600 ml-2">(two people share equal parts of one job)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">lay off staff</span> <span class="italic text-gray-600 ml-2">(dismiss staff because there is no work)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">go freelance</span> <span class="italic text-gray-600 ml-2">(work for several diff. organizations)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">network of contacts</span> <span class="italic text-gray-600 ml-2">(people who can help professionally)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">volume of work</span> <span class="italic text-gray-600 ml-2">(amount of work)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">carve a niche for myself</span> <span class="italic text-gray-600 ml-2">(make a special position for myself)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">opposite number</span> <span class="italic text-gray-600 ml-2">(someone doing the same job elsewhere)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">take up the post</span> <span class="italic text-gray-600 ml-2">(started work)</span></li>
+                  </ul>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Moving On",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-arrow-trend-up mr-2"></i> Julia's Priorities</h3>
+                  <div class="p-4 space-y-4 text-sm text-gray-700">
+                    <ul class="divide-y divide-gray-100">
+                      <li class="py-2"><strong class="text-teal-800">put together my CV</strong> (write down qualifications/experience)</li>
+                      <li class="py-2"><strong class="text-teal-800">fast-track scheme</strong> (system for rapid training & promotion)</li>
+                      <li class="py-2"><strong class="text-teal-800">moving up the ladder</strong> (being promoted)</li>
+                      <li class="py-2"><strong class="text-teal-800">have a change of heart</strong> (attitude/mood changed)</li>
+                      <li class="py-2"><strong class="text-teal-800">get my priorities right</strong> (give importance to right aspects)</li>
+                      <li class="py-2"><strong class="text-teal-800">take priority over</strong> (be more important than)</li>
+                      <li class="py-2 border-b"><strong class="text-teal-800">hand in my resignation</strong> (officially resign)</li>
+                    </ul>
+                    <div class="bg-red-50 p-3 rounded-lg border border-red-200 mt-4 text-red-800">
+                      <strong><i class="fa-solid fa-triangle-exclamation"></i> Common Mistakes:</strong> <br>
+                      People usually <em>do work</em>, NOT make work.<br>
+                      We say someone is <em>under a lot of / considerable pressure</em>, NOT under high pressure.
+                    </div>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "11.1 Match",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">11.1</span> Match the beginning of each sentence with its ending.</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                  <div class="flex justify-between items-center bg-gray-50 p-2 rounded border border-gray-100">
+                    <span class="font-semibold text-gray-700">1. My husband and I do</span>
+                    ${generateSelect({ options: ['freelance.', 'a job-share.', 'of contacts.', 'of work this month.', 'off many of our staff.', 'a living as an actor.'], correct: 'a job-share.' })}
+                  </div>
+                  <div class="flex justify-between items-center bg-gray-50 p-2 rounded border border-gray-100">
+                    <span class="font-semibold text-gray-700">2. Jonas is happier since he went</span>
+                    ${generateSelect({ options: ['freelance.', 'a job-share.', 'of contacts.', 'of work this month.', 'off many of our staff.', 'a living as an actor.'], correct: 'freelance.' })}
+                  </div>
+                  <div class="flex justify-between items-center bg-gray-50 p-2 rounded border border-gray-100">
+                    <span class="font-semibold text-gray-700">3. I hope it won't be necessary to lay</span>
+                    ${generateSelect({ options: ['freelance.', 'a job-share.', 'of contacts.', 'of work this month.', 'off many of our staff.', 'a living as an actor.'], correct: 'off many of our staff.' })}
+                  </div>
+                  <div class="flex justify-between items-center bg-gray-50 p-2 rounded border border-gray-100">
+                    <span class="font-semibold text-gray-700">4. Try to build up a good network</span>
+                    ${generateSelect({ options: ['freelance.', 'a job-share.', 'of contacts.', 'of work this month.', 'off many of our staff.', 'a living as an actor.'], correct: 'of contacts.' })}
+                  </div>
+                  <div class="flex justify-between items-center bg-gray-50 p-2 rounded border border-gray-100">
+                    <span class="font-semibold text-gray-700">5. We've had a ridiculous volume</span>
+                    ${generateSelect({ options: ['freelance.', 'a job-share.', 'of contacts.', 'of work this month.', 'off many of our staff.', 'a living as an actor.'], correct: 'of work this month.' })}
+                  </div>
+                  <div class="flex justify-between items-center bg-gray-50 p-2 rounded border border-gray-100">
+                    <span class="font-semibold text-gray-700">6. It's not easy to make</span>
+                    ${generateSelect({ options: ['freelance.', 'a job-share.', 'of contacts.', 'of work this month.', 'off many of our staff.', 'a living as an actor.'], correct: 'a living as an actor.' })}
+                  </div>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "11.3 Rewrite",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">11.3</span> Rewrite the underlined part with the given clue.</h3>
+                <div class="space-y-5 text-sm text-gray-700">
+                  <div class="flex flex-col gap-2 border-b border-gray-50 pb-2">
+                    <div>1. The recession meant the company had to <span class="underline decoration-wavy decoration-brand-400">make some workers redundant</span>. (LAY)</div>
+                    <div class="flex items-center gap-2">
+                      <i class="fa-solid fa-arrow-right text-brand-300"></i>
+                      had to ${generateInput({ correct: ['lay off staff', 'lay staff off'], placeholder: '...' })}
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-2 border-b border-gray-50 pb-2">
+                    <div>2. Your family should really <span class="underline decoration-wavy decoration-brand-400">be more important to you than</span> your work. (PRIORITY)</div>
+                    <div class="flex items-center gap-2">
+                      <i class="fa-solid fa-arrow-right text-brand-300"></i>
+                      should really ${generateInput({ correct: ['take priority over'], placeholder: '...' })} your work.
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-2 border-b border-gray-50 pb-2">
+                    <div>3. Nita soon <span class="underline decoration-wavy decoration-brand-400">gained several promotions</span> at work. (LADDER)</div>
+                    <div class="flex items-center gap-2">
+                      <i class="fa-solid fa-arrow-right text-brand-300"></i>
+                      Nita soon started ${generateInput({ correct: ['moving up the ladder'], placeholder: '...' })}
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-2 border-b border-gray-50 pb-2">
+                    <div>4. Harry hates his new boss so much I think he'll soon <span class="underline decoration-wavy decoration-brand-400">leave</span>. (RESIGNATION)</div>
+                    <div class="flex items-center gap-2">
+                      <i class="fa-solid fa-arrow-right text-brand-300"></i>
+                      he'll soon ${generateInput({ correct: ['hand in his resignation'], placeholder: '...' })}
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-2 border-b border-gray-50 pb-2">
+                    <div>5. Vic <span class="underline decoration-wavy decoration-brand-400">earns good money</span> as a freelance journalist. (LIVING)</div>
+                    <div class="flex items-center gap-2">
+                      <i class="fa-solid fa-arrow-right text-brand-300"></i>
+                      Vic ${generateInput({ correct: ['makes a living', 'earns a living', 'makes a good living', 'earns a good living'], placeholder: '...' })} as a freelance journalist.
+                    </div>
+                  </div>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit12: {
+        title: "Unit 12: New Employment",
+        theory: [
+          {
+            tabLabel: "Discussing Applicants",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-users mr-2"></i> Hiring Process</h3>
+                  <ul class="divide-y divide-gray-100">
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">fit the job description</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">daunting task</span> <span class="italic text-gray-600 ml-2">(alarmingly difficult task)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">taking up references</span> <span class="italic text-gray-600 ml-2">(request statements from referees)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">mastering new skills</span> <span class="italic text-gray-600 ml-2">(becoming skilled)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">taken industrial action</span> <span class="italic text-gray-600 ml-2">(gone on strike)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">relieved of his duties</span> <span class="italic text-gray-600 ml-2">(dismissed)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">wrongfully dismissed</span> <span class="italic text-gray-600 ml-2">(unfairly sacked)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">pencil in a meeting</span> <span class="italic text-gray-600 ml-2">(make a provisional date)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">clear my desk</span> <span class="italic text-gray-600 ml-2">(deal with all papers before leaving)</span></li>
+                  </ul>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Job Conditions",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-clipboard-list mr-2"></i> At Work</h3>
+                  <div class="p-4 space-y-4 text-sm text-gray-700">
+                    <p>He's <strong class="text-teal-800">landed a fantastic new job</strong> (got a new job).</p>
+                    <p>He has a <strong class="text-teal-800">heavy workload</strong> and works <strong class="text-teal-800">unsocial hours</strong>.</p>
+                    <p>He does <strong class="text-teal-800">menial tasks</strong> and is <strong class="text-teal-800">running errands</strong> for his boss.</p>
+                    <p>He barely gets a <strong class="text-teal-800">living wage</strong> and overtime is unpaid.</p>
+                    <p>He might <strong class="text-teal-800">throw a sickie</strong> (take day off pretending to be sick) but fears <strong class="text-teal-800">getting the sack</strong>.</p>
+                    <p>He hopes to <strong class="text-teal-800">realise his potential</strong>, though there is a <strong class="text-teal-800">high turnover of staff</strong>. It's hard to <strong class="text-teal-800">stay the course</strong> (remain there until successful).</p>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "12.1 Flashcards",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">12.1</span> Find the collocation matching the definition.</h3>
+                <p class="text-sm text-gray-500 mb-4 italic">Self-check mode: Think of the answer, then click to reveal.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${generateFlashcard("1. to make a provisional date for a meeting", "pencil in a meeting")}
+                  ${generateFlashcard("2. an alarmingly difficult task", "a daunting task")}
+                  ${generateFlashcard("3. to become skilled at doing new things", "mastering new skills")}
+                  ${generateFlashcard("4. to request statements from referees", "taking up references")}
+                  ${generateFlashcard("5. unfairly sacked", "wrongfully dismissed")}
+                  ${generateFlashcard("6. to be deprived of your source of income", "lose your livelihood")}
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "12.2 Fill-in",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">12.2</span> Complete the paragraph with the correct verbs/nouns.</h3>
+                <div class="space-y-4 text-sm text-gray-700 leading-8">
+                  Charlotte was surprised but happy to ${generateInput({ correct: ['land'], placeholder: 'l...' })} a job on her local newspaper. She didn't feel that she ${generateInput({ correct: ['fit', 'fitted'], placeholder: 'f...' })} the job description, but she was happy. She didn't really mind when she found that she was spending much of her time ${generateInput({ correct: ['running'], placeholder: 'r...' })} errands for the editor. Her brother said she was just being used as ${generateInput({ correct: ['sweated'], placeholder: 's...' })} labour but she felt confident that she would soon have the chance to ${generateInput({ correct: ['take'], placeholder: 't...' })} on more responsibility.
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit17: {
+        title: "Unit 17: Student Life",
+        theory: [
+          {
+            tabLabel: "Courses & Study",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-graduation-cap mr-2"></i> Academic Paths</h3>
+                  <div class="p-4 text-sm text-gray-700 border-b border-gray-100">
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-brand-50 p-3 rounded">
+                      <li><span class="font-semibold text-brand-800">mental agility</span> (think quickly)</li>
+                      <li><span class="font-semibold text-brand-800">gifted children</span></li>
+                      <li><span class="font-semibold text-brand-800">won a scholarship</span></li>
+                      <li><span class="font-semibold text-brand-800">straight-A student</span> (always gets top marks)</li>
+                      <li><span class="font-semibold text-brand-800">secure a place</span></li>
+                      <li><span class="font-semibold text-brand-800">read a subject</span> (study it at uni)</li>
+                      <li><span class="font-semibold text-brand-800">core subjects</span></li>
+                      <li><span class="font-semibold text-brand-800">set texts</span> (specific books to study)</li>
+                      <li><span class="font-semibold text-brand-800">mature students</span> (older than average)</li>
+                    </ul>
+                    <p class="mt-4">You attend school to <strong class="text-brand-800">acquire knowledge</strong>, NOT get knowledge.</p>
+                  </div>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "School Reports",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-lime-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-file-contract mr-2"></i> Performance Phrases</h3>
+                  <div class="p-4 space-y-4 text-sm text-gray-700">
+                    <table class="w-full text-left border-collapse">
+                      <tbody class="divide-y divide-gray-100">
+                        <tr><td class="py-2 font-semibold text-gray-800">marked improvement</td><td class="py-2">clear progress</td></tr>
+                        <tr><td class="py-2 font-semibold text-gray-800">attention wanders</td><td class="py-2">loses focus</td></tr>
+                        <tr><td class="py-2 font-semibold text-gray-800">full marks</td><td class="py-2">100% score</td></tr>
+                        <tr><td class="py-2 font-semibold text-gray-800">room for improvement</td><td class="py-2">needs to be better</td></tr>
+                        <tr><td class="py-2 font-semibold text-gray-800">learn by heart</td><td class="py-2">memorize</td></tr>
+                        <tr><td class="py-2 font-semibold text-gray-800">thirst for knowledge</td><td class="py-2">strong desire to learn</td></tr>
+                        <tr><td class="py-2 font-semibold text-gray-800">concentration wavers</td><td class="py-2">focus is not steady</td></tr>
+                        <tr><td class="py-2 font-semibold text-gray-800">playing truant</td><td class="py-2">absent without permission</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "17.1 Flashcards",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">17.1</span> Answer the definitions.</h3>
+                <div class="grid grid-cols-1 gap-4">
+                  ${generateFlashcard("1. What do you call students who are in their thirties or older?", "mature students")}
+                  ${generateFlashcard("2. What do you call children who are particularly intelligent or have special talents?", "gifted children")}
+                  ${generateFlashcard("3. What do you call students whose marks are always excellent?", "straight-A students")}
+                  ${generateFlashcard("4. What's the phrase for being absent from school without permission?", "playing truant")}
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit13: {
+        title: "Unit 13: Thoughts and Ideas",
+        theory: [
+          {
+            tabLabel: "Talking about Thoughts",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-head-side-virus mr-2"></i> Core Collocations</h3>
+                  <ul class="divide-y divide-gray-100">
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">honestly think</span> <span class="italic text-gray-600 ml-2">(NOT strongly think)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">give it some thought</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">bear in mind</span> <span class="italic text-gray-600 ml-2">(remember)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">common knowledge</span> <span class="italic text-gray-600 ml-2">(everyone knows)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">grasped the importance of</span> <span class="italic text-gray-600 ml-2">(understood how important it is)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">take the view</span> <span class="italic text-gray-600 ml-2">(believe)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">foregone conclusion</span> <span class="italic text-gray-600 ml-2">(absolutely certain)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">rough idea</span> <span class="italic text-gray-600 ml-2">(general idea)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">subscribe to the theory</span> <span class="italic text-gray-600 ml-2">(hold the opinion)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">widespread belief</span> <span class="italic text-gray-600 ml-2">(generally held view)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">opinions are divided</span> <span class="italic text-gray-600 ml-2">(people hold different views)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">firm conviction</span> <span class="italic text-gray-600 ml-2">(totally convinced)</span></li>
+                  </ul>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Judging & Metaphors",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-gavel mr-2"></i> Judging</h3>
+                  <div class="p-4 space-y-2 text-sm text-gray-700">
+                    <p>• <strong class="text-teal-800">judge someone harshly</strong> (be very critical)</p>
+                    <p>• <strong class="text-teal-800">poor judgement</strong></p>
+                    <p>• <strong class="text-teal-800">pass judgement on</strong> (criticise)</p>
+                    <p>• <strong class="text-teal-800">against your better judgement</strong> (despite knowing it's a bad idea)</p>
+                    <p>• <strong class="text-teal-800">a lack of judgement</strong> (inability to judge wisely)</p>
+                    <p>• <strong class="text-teal-800">an error of judgement</strong> (bad decision)</p>
+                  </div>
+                  <h3 class="bg-lime-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-lightbulb mr-2"></i> Metaphors of Thinking</h3>
+                  <div class="p-4 space-y-2 text-sm text-gray-700">
+                    <p>• <strong class="text-lime-800">thinking laterally</strong> (approaching imaginatively)</p>
+                    <p>• <strong class="text-lime-800">fertile imagination</strong> (produces lots of original ideas)</p>
+                    <p>• <strong class="text-lime-800">wrestle with a problem</strong> (struggle to find a solution)</p>
+                    <p>• <strong class="text-lime-800">nagging doubt</strong> (unpleasant feeling of doubt)</p>
+                    <p>• <strong class="text-lime-800">fuelling speculation</strong> (encouraging people to consider it true)</p>
+                    <p>• <strong class="text-lime-800">jump to conclusions</strong> (guess without enough info)</p>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "13.2 Fill-in",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">13.2</span> Complete the paragraph.</h3>
+                <div class="space-y-4 text-sm text-gray-700 leading-8">
+                  People who spend time meditating improve their mental abilities. It enhances our ability to think 'outside the box' or think ${generateInput({ correct: ['laterally'] })}. It may have been an unfortunate ${generateInput({ correct: ['error'] })} of judgement by management to put a stop to the yoga classes. 'It seems managers have not yet ${generateInput({ correct: ['grasped'] })} the importance of these classes,' explained the instructor, 'but it is not my place to ${generateInput({ correct: ['pass'] })} judgement on them. Their judgement may be ${generateInput({ correct: ['poor'] })} at the moment but it is my ${generateInput({ correct: ['firm'] })} conviction that they will see how it benefits the company.'
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "13.3 Rewrite",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">13.3</span> Rewrite using the word in brackets.</h3>
+                <div class="space-y-4 text-sm text-gray-700 leading-8">
+                  <div>1. Everyone knows that Ellie has been taking money from the till. (COMMON)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i>It is ${generateInput({ correct: ['common knowledge'] })} that Ellie has been taking money.</div>
+                  <div>2. I agreed to help him though I knew it was wrong. (AGAINST)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i>I agreed to help him ${generateInput({ correct: ['against my better judgement'] })}.</div>
+                  <div>3. I'm afraid your decisions show you are unable to judge situations well. (LACK)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i>Your decisions show a ${generateInput({ correct: ['lack of judgement'] })}.</div>
+                  <div>4. I think you are being too critical of him. (HARSHLY)<br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i>I think you are judging him too ${generateInput({ correct: ['harshly'] })}.</div>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit14: {
+        title: "Unit 14: Business Reports",
+        theory: [
+          {
+            tabLabel: "Business News",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-chart-line mr-2"></i> News & Meetings</h3>
+                  <ul class="divide-y divide-gray-100">
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">record profits</span> <span class="italic text-gray-600 ml-2">/</span> <span class="font-semibold text-brand-700">decline in demand</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">fierce competition</span> <span class="italic text-gray-600 ml-2">(NOT high competition)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">meeting their targets</span> <span class="italic text-gray-600 ml-2">/</span> <span class="font-semibold text-brand-700">go into production</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">boost sales</span> <span class="italic text-gray-600 ml-2">/</span> <span class="font-semibold text-brand-700">stimulate growth</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">unique selling points</span> <span class="italic text-gray-600 ml-2">/</span> <span class="font-semibold text-brand-700">pay dividends</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">make sound business sense</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">hike in prices</span> <span class="italic text-gray-600 ml-2">(rise in prices)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">affect the bottom line</span> <span class="italic text-gray-600 ml-2">(affect net income)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">narrow profit margins</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">balance the books</span> <span class="italic text-gray-600 ml-2">(make sure spent amount isn't more than earned)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">calling in the receivers</span> <span class="italic text-gray-600 ml-2">(going bankrupt)</span></li>
+                  </ul>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Describing Trends",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-chart-pie mr-2"></i> Trends</h3>
+                  <div class="p-4 space-y-4 text-sm text-gray-700">
+                    <p>sales / profits / the market / exports</p>
+                    <p><strong class="text-teal-800">showed / saw / experienced</strong> (NOT had)</p>
+                    <p>a rise / a fall / a decline / a growth</p>
+                    <div class="bg-red-50 p-3 rounded-lg border border-red-200 mt-4 text-red-800">
+                      <strong><i class="fa-solid fa-triangle-exclamation"></i> Common Mistakes:</strong> <br>
+                      Use <em>slight decrease</em> or <em>substantial decrease</em> (NOT little or strong).<br>
+                      Use <em>five times greater than</em> (NOT larger than) when comparing quantities.
+                    </div>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "14.2 Complete",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">14.2</span> Complete the sentence.</h3>
+                <div class="space-y-5 text-sm text-gray-700 leading-8">
+                  <div>1. It was a sad day for the company when it finally had to call in the ${generateInput({ correct: ['receivers'] })}.</div>
+                  <div>2. Our new mobile phone has a number of unique selling ${generateInput({ correct: ['points'] })}.</div>
+                  <div>3. We use an accountant to help us balance our ${generateInput({ correct: ['books'] })}.</div>
+                  <div>4. The bank agreed that our plans make sound business ${generateInput({ correct: ['sense'] })}.</div>
+                  <div>5. We must ensure the research project does not negatively affect the bottom ${generateInput({ correct: ['line'] })}.</div>
+                  <div>6. We look forward to spring, when our exciting new line will go into ${generateInput({ correct: ['production'] })}.</div>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "14.3 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">14.3</span> Correct the collocation errors.</h3>
+                <div class="space-y-5 text-sm text-gray-700 leading-8">
+                  <div>1. There is increasingly <span class="line-through text-red-500">high</span> ${generateInput({ correct: ['fierce'] })} competition between airline companies.</div>
+                  <div>2. The company's exports to Japan <span class="line-through text-red-500">had</span> ${generateInput({ correct: ['saw', 'showed', 'experienced'] })} considerable growth over the last decade.</div>
+                  <div>3. The sales figures for March show a <span class="line-through text-red-500">little</span> ${generateInput({ correct: ['slight'] })} decrease.</div>
+                  <div>4. Last year sales were three times <span class="line-through text-red-500">larger</span> ${generateInput({ correct: ['greater'] })} in Europe than in Australia.</div>
+                  <div>5. We feel that this proposal <span class="line-through text-red-500">does</span> ${generateInput({ correct: ['makes'] })} considerable business sense.</div>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit15: {
+        title: "Unit 15: Marketing",
+        theory: [
+          {
+            tabLabel: "Market Research",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-magnifying-glass mr-2"></i> Market Research</h3>
+                  <ul class="divide-y divide-gray-100">
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">conduct/carry out market research</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">focus groups</span> <span class="italic text-gray-600 ml-2">(potential customers giving opinions)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">consumer behaviour</span> <span class="italic text-gray-600 ml-2">&</span> <span class="font-semibold text-brand-700">buying habits</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">income bracket</span> <span class="italic text-gray-600 ml-2">(section classified by income)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">demographic profile</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">customer relationship management (CRM)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">market segmentation</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">market share</span></li>
+                  </ul>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Marketing Campaigns",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-bullhorn mr-2"></i> Campaigns & Messaging</h3>
+                  <ul class="divide-y divide-gray-100">
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">target audience</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">product placement</span> <span class="italic text-gray-600 ml-2">(paying for products in films/TV)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">guerrilla marketing</span> <span class="italic text-gray-600 ml-2">(unconventional, low budget)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">in-house marketing team</span> <span class="italic text-gray-600 ml-2">/</span> <span class="font-semibold text-teal-700">advertising agency</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">brand identity</span> <span class="italic text-gray-600 ml-2">(how business wants to be seen)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">build brand awareness</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">went viral</span> <span class="italic text-gray-600 ml-2">(shared everywhere on social media)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">free airtime</span> <span class="italic text-gray-600 ml-2">/</span> <span class="font-semibold text-teal-700">press coverage</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">celebrity endorsement</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-teal-700">engage with our customers</span></li>
+                  </ul>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "15.1 Match",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">15.1</span> Select the right word.</h3>
+                <div class="space-y-5 text-sm text-gray-700 leading-8">
+                  <div>1. I enjoyed the film, but there was a lot of product ${generateSelect({ options: ['behaviour', 'identity', 'placement'], correct: 'placement' })}.</div>
+                  <div>2. We want to build a really strong brand ${generateSelect({ options: ['bracket', 'identity', 'campaign'], correct: 'identity' })}.</div>
+                  <div>3. Our research identified patterns of consumer ${generateSelect({ options: ['behaviour', 'airtime', 'placement'], correct: 'behaviour' })}.</div>
+                  <div>4. This brand is aimed at consumers in the higher income ${generateSelect({ options: ['coverage', 'bracket', 'identity'], correct: 'bracket' })}.</div>
+                  <div>5. Our latest marketing ${generateSelect({ options: ['campaign', 'bracket', 'placement'], correct: 'campaign' })} was very successful.</div>
+                  <div>6. The company got a lot of free press ${generateSelect({ options: ['coverage', 'airtime', 'placement'], correct: 'coverage' })}.</div>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "15.4 Choose",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">15.4</span> Choose the correct collocation.</h3>
+                <div class="space-y-5 text-sm text-gray-700 leading-8">
+                  <div>1. It's been 10 years since Kate set up our ${generateSelect({ options: ['in-office', 'out-of-office', 'in-house'], correct: 'in-house' })} marketing team.</div>
+                  <div>2. We want to increase brand ${generateSelect({ options: ['understanding', 'awareness', 'recognise'], correct: 'awareness' })} among young professionals.</div>
+                  <div>3. Our last campaign went ${generateSelect({ options: ['airtime', 'guerrilla', 'viral'], correct: 'viral' })} and was shared all over the world.</div>
+                  <div>4. One way to measure customer ${generateSelect({ options: ['customer', 'target', 'satisfaction'], correct: 'satisfaction' })} is to put a questionnaire on your website.</div>
+                  <div>5. The ${generateSelect({ options: ['objective', 'customer', 'target'], correct: 'target' })} audience for our new sportswear range is active parents.</div>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit16: {
+        title: "Unit 16: Customer Services",
+        theory: [
+          {
+            tabLabel: "Shopping",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-cart-shopping mr-2"></i> Shopping & Service</h3>
+                  <ul class="divide-y divide-gray-100">
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">carry out surveys</span> <span class="italic text-gray-600 ml-2">(NOT make surveys)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">good value for money</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">fit for purpose</span> <span class="italic text-gray-600 ml-2">(good at doing what it's supposed to do)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">make a complaint</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">place an order</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">regular / satisfied customers</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">healthy competition</span></li>
+                  </ul>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Complaining",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-face-angry mr-2"></i> Complaints & Promises</h3>
+                  <div class="p-4 space-y-2 text-sm text-gray-700">
+                    <p>• <strong class="text-teal-800">prompt service</strong> / <strong class="text-teal-800">next-day delivery</strong></p>
+                    <p>• <strong class="text-teal-800">put me on hold</strong> (on the phone)</p>
+                    <p>• <strong class="text-teal-800">kick up such a fuss</strong> (make a forcible complaint)</p>
+                    <p>• <strong class="text-teal-800">demand a full refund</strong> (NOT strongly demand)</p>
+                    <p>• <strong class="text-teal-800">take my custom elsewhere</strong> (not buy there again)</p>
+                    <p>• <strong class="text-teal-800">grounds for complaint</strong> (reason)</p>
+                    <p>• <strong class="text-teal-800">conform to safety regulations</strong> (obey laws)</p>
+                    <p>• <strong class="text-teal-800">honour all commitments</strong> (do what was promised)</p>
+                    <p>• <strong class="text-teal-800">come up to standard</strong> (reach appropriate standards)</p>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "16.1 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">16.1</span> Correct the errors.</h3>
+                <div class="space-y-5 text-sm text-gray-700 leading-8">
+                  <div>1. Have you ever <span class="line-through text-red-500">made a complain</span> ${generateInput({ correct: ['made a complaint'] })} to management?</div>
+                  <div>2. I hate <span class="line-through text-red-500">making shopping</span> ${generateInput({ correct: ['going shopping'] })} on Saturdays.</div>
+                  <div>3. You can <span class="line-through text-red-500">put your order</span> ${generateInput({ correct: ['place your order', 'place an order'] })} with us online.</div>
+                  <div>4. We <span class="line-through text-red-500">made a large-scale survey</span> ${generateInput({ correct: ['carried out a large-scale survey', 'did a large-scale survey', 'conducted a large-scale survey', 'carried out a survey'] })} before developing it.</div>
+                  <div>5. <span class="line-through text-red-500">On-the-web shopping</span> ${generateInput({ correct: ['Online shopping'] })} is proving increasingly popular.</div>
+                  <div>6. I was surprised by the <span class="line-through text-red-500">weak quality</span> ${generateInput({ correct: ['poor quality'] })} of the acting.</div>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "16.2 Choices",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">16.2</span> Choose the correct collocation.</h3>
+                <div class="space-y-5 text-sm text-gray-700 leading-8">
+                  <div>1. This shop gives very good ${generateSelect({ options: ['worth', 'cost', 'value'], correct: 'value' })} for money.</div>
+                  <div>2. Every business wants ${generateSelect({ options: ['satisfactory', 'satisfied', 'satisfying'], correct: 'satisfied' })} customers.</div>
+                  <div>3. He is an economist who believes in the advantages of ${generateSelect({ options: ['healthy', 'rich', 'fertile'], correct: 'healthy' })} competition.</div>
+                  <div>4. I don't need next-day delivery but service should be reasonably ${generateSelect({ options: ['punctual', 'prompt', 'present'], correct: 'prompt' })}.</div>
+                  <div>5. I hate it when you phone a company and get put on ${generateSelect({ options: ['hole', 'hang', 'hold'], correct: 'hold' })} for ages.</div>
+                  <div>6. Dan kicked up a terrible ${generateSelect({ options: ['fuss', 'foot', 'fever'], correct: 'fuss' })} about the service.</div>
+                  <div>7. We can't sell our old cooker because it doesn't ${generateSelect({ options: ['perform', 'inform', 'conform'], correct: 'conform' })} to modern safety regulations.</div>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit18: {
+        title: "Unit 18: Writing Essays",
+        theory: [
+          {
+            tabLabel: "Research Project",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-flask mr-2"></i> The Process</h3>
+                  <ul class="divide-y divide-gray-100">
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">submit a report</span> <span class="italic text-gray-600 ml-2">/</span> <span class="font-semibold text-brand-700">presenting findings</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">select a research topic</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">formulate a working hypothesis</span> <span class="italic text-gray-600 ml-2">(NOT prove)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">undertaking a study</span> <span class="italic text-gray-600 ml-2">(carrying out)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">research ethics</span> <span class="italic text-gray-600 ml-2">(standards/rules)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">literature review</span> <span class="italic text-gray-600 ml-2">/</span> <span class="font-semibold text-brand-700">in-depth critique</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">provide a rationale</span> <span class="italic text-gray-600 ml-2">(give reasons)</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">back up your conclusions</span></li>
+                    <li class="p-3 hover:bg-gray-50 text-sm"><span class="font-semibold text-brand-700">lay out your results</span></li>
+                  </ul>
+                  <div class="bg-red-50 p-3 border border-red-200 mt-2 text-red-800 text-sm">
+                    <strong><i class="fa-solid fa-triangle-exclamation"></i> Common Mistake:</strong> We say <em>do research</em>, NOT make research.
+                  </div>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Essays & Reports",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-file-pen mr-2"></i> Report Collocations</h3>
+                  <div class="p-4 space-y-2 text-sm text-gray-700">
+                    <p>• <strong class="text-teal-800">vigorous defence</strong> (very strong and forceful)</p>
+                    <p>• <strong class="text-teal-800">makes the case for</strong> / <strong class="text-teal-800">puts the case for</strong></p>
+                    <p>• <strong class="text-teal-800">confronts issues</strong> / <strong class="text-teal-800">tackle the issues</strong></p>
+                    <p>• <strong class="text-teal-800">exhaustive account</strong> (extremely detailed)</p>
+                    <p>• <strong class="text-teal-800">formulate new theories</strong> / <strong class="text-teal-800">test these theories</strong></p>
+                    <p>• <strong class="text-teal-800">covers a lot of ground</strong> / <strong class="text-teal-800">full explanation</strong></p>
+                    <p>• <strong class="text-teal-800">thrust of argument</strong> (the main idea discussed)</p>
+                    <p>• <strong class="text-teal-800">first-hand knowledge</strong> (experienced directly)</p>
+                    <p>• <strong class="text-teal-800">critical analysis</strong></p>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "18.1 Verbs",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">18.1</span> Complete using the correct verb.</h3>
+                <div class="space-y-5 text-sm text-gray-700 leading-8">
+                  <div>1. It is a huge task to ${generateInput({ correct: ['undertake', 'carry out'] })} a study involving hundreds of participants.</div>
+                  <div>2. Fischler ${generateInput({ correct: ['presented'] })} her findings at an international conference.</div>
+                  <div>3. Chapter 2 ${generateInput({ correct: ['reviews'] })} the literature on urban regeneration.</div>
+                  <div>4. I have ${generateInput({ correct: ['provided'] })} a rationale for the study in the introduction.</div>
+                  <div>5. The research ${generateInput({ correct: ['indicates', 'shows'] })} that owning a pet increases life expectancy.</div>
+                  <div>6. The next step was to ${generateInput({ correct: ['test'] })} the theory by carrying out experiments.</div>
+                  <div>7. The essay ${generateInput({ correct: ['covers'] })} a lot of ground.</div>
+                  <div>8. The book ${generateInput({ correct: ['tackles', 'confronts'] })} a number of issues.</div>
+                </div>
+              </div>`
+          }
+        ]
+      }
+    };
+
+    // --- HTML GENERATORS ---
+    
+    function generateInput({ correct, placeholder = "type here" }) {
+      const correctStr = JSON.stringify(correct).replace(/"/g, '&quot;');
+      const firstAnswer = correct[0];
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <input type="text" class="exercise-input border-b-2 outline-none px-2 py-1 transition-all duration-200 w-36 sm:w-48 text-center font-bold text-brand-900 border-gray-300 focus:border-brand-500 focus:bg-brand-50 bg-transparent rounded-t-sm" data-correct="${correctStr}" placeholder="${placeholder}" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <span class="feedback-icon absolute -right-6 top-1.5 text-lg drop-shadow-sm flex items-center justify-center"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${firstAnswer}</div>
+        </div>
+      `;
+    }
+
+    function generateSelect({ options, correct }) {
+      const optionsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <select class="exercise-select border-b-2 outline-none px-2 py-1 appearance-none bg-transparent font-bold text-brand-900 text-center pr-6 cursor-pointer transition-all duration-200 border-gray-300 focus:border-brand-500 focus:bg-brand-50 rounded-t-sm max-w-[200px] text-ellipsis" data-correct="${correct}">
+            <option value="" disabled selected>select...</option>
+            ${optionsHtml}
+          </select>
+          <span class="feedback-icon absolute -right-2 top-1.5 text-lg drop-shadow-sm flex items-center justify-center pointer-events-none"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${correct}</div>
+        </div>
+      `;
+    }
+
+    function generateFlashcard(question, answer) {
+      return `
+        <div class="flashcard p-4 border rounded-xl cursor-pointer transition-all duration-300 bg-white border-gray-200 hover:border-brand-300 hover:shadow-md select-none group relative overflow-hidden">
+          <div class="flex justify-between items-start pointer-events-none relative z-10">
+            <p class="font-medium text-gray-800 leading-snug group-hover:text-brand-900 transition-colors text-sm pr-12">${question}</p>
+            <span class="status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors">Reveal</span>
+          </div>
+          <div class="answer-content hidden mt-3 pt-3 border-t border-brand-200 text-brand-700 font-bold flex items-center gap-2 pointer-events-none relative z-10 text-sm">
+            <i class="fa-solid fa-check-circle text-brand-500"></i> ${answer}
+          </div>
+          <!-- Background highlight element -->
+          <div class="absolute inset-0 bg-brand-50 transform scale-y-0 origin-bottom transition-transform duration-300 ease-out z-0 bg-highlight"></div>
+        </div>
+      `;
+    }
+
+    // --- STATE AND LOGIC ---
+    let currentUnit = 'unit11';
+
+    // Elements
+    const theoryContainer = document.getElementById('theory-container');
+    const theoryTabsContainer = document.getElementById('theory-tabs-container');
+    const exercisesContainer = document.getElementById('exercises-container');
+    const subTabsContainer = document.getElementById('sub-tabs-container');
+    const exerciseTitle = document.getElementById('exercise-title');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const btnReset = document.getElementById('btn-reset');
+
+    function loadUnit(unitId) {
+      currentUnit = unitId;
+      
+      // Update Main Navigation Tabs
+      tabButtons.forEach(btn => {
+        if (btn.dataset.target === unitId) {
+          btn.className = "tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all bg-white text-brand-900 shadow-sm border-b-2 border-brand-500";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+        }
+      });
+
+      // Fetch Unit Data
+      const data = contentData[unitId];
+      exerciseTitle.innerHTML = `<i class="fa-solid fa-pen-nib text-brand-600"></i> ${data.title}`;
+      
+      // Clear containers
+      theoryTabsContainer.innerHTML = '';
+      theoryContainer.innerHTML = '';
+      subTabsContainer.innerHTML = '';
+      exercisesContainer.innerHTML = '';
+
+      // Generate Theory Sub-tabs
+      data.theory.forEach((th, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap";
+        tabBtn.textContent = th.tabLabel;
+        tabBtn.onclick = () => switchTheoryTab(index);
+        theoryTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "theory-tab-content hidden"; 
+        wrapper.innerHTML = th.html;
+        theoryContainer.appendChild(wrapper);
+      });
+
+      // Generate Exercise Sub-tabs and Exercise Blocks
+      data.exercises.forEach((ex, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap flex items-center gap-2";
+        tabBtn.innerHTML = `${ex.tabLabel} <span class="hidden tab-score-badge bg-brand-100 text-brand-700 text-[10px] px-1.5 py-0.5 rounded-full"></span>`;
+        tabBtn.onclick = () => switchSubTab(index);
+        subTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "exercise-tab-content hidden"; 
+        wrapper.innerHTML = ex.html;
+        wrapper.dataset.tabIndex = index;
+        exercisesContainer.appendChild(wrapper);
+      });
+
+      // Inject Per-Exercise Validation Controls
+      const blocks = exercisesContainer.querySelectorAll('.exercise-block');
+      blocks.forEach(block => {
+        if (block.querySelectorAll('.exercise-input, .exercise-select').length > 0) {
+          const controlDiv = document.createElement('div');
+          controlDiv.className = "mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100 pt-4 bg-gray-50/50 -mx-5 -mb-5 px-5 py-4 rounded-b-xl";
+          
+          const scoreDisplay = document.createElement('div');
+          scoreDisplay.className = "score-display font-bold text-lg text-brand-700 opacity-0 transition-opacity flex items-center gap-2";
+          scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text"></span>`;
+
+          const rightControls = document.createElement('div');
+          rightControls.className = "flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto";
+
+          const warningSpan = document.createElement('span');
+          warningSpan.className = "text-red-500 text-sm font-bold hidden flex items-center gap-1 warning-msg drop-shadow-sm";
+          warningSpan.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Fill all blanks!';
+          
+          const checkBtn = document.createElement('button');
+          checkBtn.className = "w-full sm:w-auto flex items-center justify-center gap-2 font-bold px-6 py-2.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-all shadow-md hover:shadow-lg active:scale-95";
+          checkBtn.innerHTML = '<i class="fa-solid fa-clipboard-check"></i> Check Answers';
+          checkBtn.onclick = () => validateExerciseBlock(block, warningSpan, scoreDisplay);
+          
+          rightControls.appendChild(warningSpan);
+          rightControls.appendChild(checkBtn);
+          
+          controlDiv.appendChild(scoreDisplay);
+          controlDiv.appendChild(rightControls);
+          block.appendChild(controlDiv);
+        }
+      });
+
+      setupFlashcards();
+      
+      if (data.theory.length > 0) switchTheoryTab(0);
+      if (data.exercises.length > 0) switchSubTab(0);
+    }
+
+    function switchTheoryTab(activeIndex) {
+      const btns = document.querySelectorAll('.theory-tab-btn');
+      const contents = document.querySelectorAll('.theory-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap";
+        } else {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function switchSubTab(activeIndex) {
+      const btns = document.querySelectorAll('.sub-tab-btn');
+      const contents = document.querySelectorAll('.exercise-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap flex items-center gap-2";
+        } else {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap flex items-center gap-2";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function setupFlashcards() {
+      const flashcards = exercisesContainer.querySelectorAll('.flashcard');
+      flashcards.forEach(card => {
+        card.addEventListener('click', function() {
+          const content = this.querySelector('.answer-content');
+          const badge = this.querySelector('.status-badge');
+          const bgHighlight = this.querySelector('.bg-highlight');
+          
+          if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            this.classList.replace('border-gray-200', 'border-brand-300');
+            bgHighlight.classList.replace('scale-y-0', 'scale-y-100');
+            badge.textContent = 'Hide';
+            badge.className = "status-badge absolute top-0 right-0 text-[10px] text-brand-700 uppercase tracking-wider font-bold bg-brand-200 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+          } else {
+            content.classList.add('hidden');
+            this.classList.replace('border-brand-300', 'border-gray-200');
+            bgHighlight.classList.replace('scale-y-100', 'scale-y-0');
+            badge.textContent = 'Reveal';
+            badge.className = "status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+          }
+        });
+      });
+    }
+
+    function validateExerciseBlock(block, warningSpan, scoreDisplay) {
+      const inputs = block.querySelectorAll('.exercise-input');
+      const selects = block.querySelectorAll('.exercise-select');
+      const elements = [...inputs, ...selects];
+      
+      if (elements.length === 0) return;
+
+      // 1. Check if all are filled
+      let allFilled = true;
+      elements.forEach(el => {
+        if(el.value.trim() === '') {
+          allFilled = false;
+          el.classList.add('input-empty-error');
+        } else {
+          el.classList.remove('input-empty-error');
+        }
+      });
+
+      if (!allFilled) {
+        warningSpan.classList.remove('hidden', 'shake');
+        void warningSpan.offsetWidth; // trigger browser reflow
+        warningSpan.classList.add('shake');
+        return;
+      }
+
+      // 2. Validate
+      warningSpan.classList.add('hidden');
+      let correctCount = 0;
+
+      const processElement = (el, isSelect) => {
+        const val = el.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const parent = el.closest('.exercise-component');
+        const iconContainer = parent.querySelector('.feedback-icon');
+        const tooltip = parent.querySelector('.answer-tooltip');
+        
+        el.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        iconContainer.innerHTML = '';
+        tooltip.classList.add('hidden');
+
+        let isCorrect = false;
+
+        if (isSelect) {
+          isCorrect = (val === el.dataset.correct.toLowerCase());
+        } else {
+          const correctAnswersArray = JSON.parse(el.dataset.correct.replace(/&quot;/g, '"'));
+          isCorrect = correctAnswersArray.some(ans => ans.toLowerCase() === val);
+        }
+
+        if (isCorrect) {
+          el.classList.add('input-correct');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-check text-brand-500 bg-white rounded-full leading-none"></i>';
+          correctCount++;
+        } else {
+          el.classList.add('input-incorrect');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500 bg-white rounded-full leading-none"></i>';
+          tooltip.classList.remove('hidden'); 
+        }
+      };
+
+      inputs.forEach(el => processElement(el, false));
+      selects.forEach(el => processElement(el, true));
+
+      // Update Score UI
+      const total = elements.length;
+      scoreDisplay.querySelector('.score-text').textContent = `${correctCount} / ${total} Correct`;
+      scoreDisplay.classList.remove('opacity-0');
+      
+      if (correctCount === total) {
+        scoreDisplay.classList.remove('text-brand-700');
+        scoreDisplay.classList.add('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-crown text-amber-500"></i> <span class="score-text text-brand-600">Perfect! ${correctCount}/${total}</span>`;
+      } else {
+        scoreDisplay.classList.add('text-brand-700');
+        scoreDisplay.classList.remove('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text">${correctCount} / ${total} Correct</span>`;
+      }
+
+      // Update Tab Badge
+      const parentTabContent = block.closest('.exercise-tab-content');
+      if (parentTabContent) {
+        const tabIndex = parentTabContent.dataset.tabIndex;
+        const badge = subTabsContainer.querySelectorAll('.tab-score-badge')[tabIndex];
+        if (badge) {
+          badge.textContent = `${correctCount}/${total}`;
+          badge.classList.remove('hidden');
+          if (correctCount === total) {
+             badge.classList.replace('bg-brand-100', 'bg-brand-500');
+             badge.classList.replace('text-brand-700', 'text-white');
+          } else {
+             badge.classList.replace('bg-brand-500', 'bg-brand-100');
+             badge.classList.replace('text-white', 'text-brand-700');
+          }
+        }
+      }
+    }
+
+    function resetAllExercises() {
+      if(confirm("Clear all your progress for this unit?")) {
+        const inputs = exercisesContainer.querySelectorAll('.exercise-input');
+        const selects = exercisesContainer.querySelectorAll('.exercise-select');
+        const components = exercisesContainer.querySelectorAll('.exercise-component');
+        const warnings = exercisesContainer.querySelectorAll('.warning-msg');
+        const scores = exercisesContainer.querySelectorAll('.score-display');
+        const badges = subTabsContainer.querySelectorAll('.tab-score-badge');
+        
+        inputs.forEach(input => {
+          input.value = '';
+          input.disabled = false;
+          input.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+        
+        selects.forEach(select => {
+          select.value = '';
+          select.disabled = false;
+          select.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+
+        components.forEach(parent => {
+          parent.querySelector('.feedback-icon').innerHTML = '';
+          parent.querySelector('.answer-tooltip').classList.add('hidden');
+        });
+
+        warnings.forEach(w => w.classList.add('hidden'));
+        scores.forEach(s => s.classList.add('opacity-0'));
+        badges.forEach(b => {
+          b.classList.add('hidden');
+          b.textContent = '';
+        });
+
+        // Reset Flashcards
+        const flashcards = exercisesContainer.querySelectorAll('.flashcard');
+        flashcards.forEach(card => {
+          const content = card.querySelector('.answer-content');
+          const badge = card.querySelector('.status-badge');
+          const bgHighlight = card.querySelector('.bg-highlight');
+          
+          content.classList.add('hidden');
+          card.classList.replace('border-brand-300', 'border-gray-200');
+          if(bgHighlight) bgHighlight.classList.replace('scale-y-100', 'scale-y-0');
+          badge.textContent = 'Reveal';
+          badge.className = "status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+        });
+      }
+    }
+
+    // --- EVENT LISTENERS ---
+    
+    // Tab switching
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => loadUnit(btn.dataset.target));
+    });
+
+    // Reset Button
+    btnReset.addEventListener('click', resetAllExercises);
+
+    // Remove red borders and tooltips when user edits a field
+    exercisesContainer.addEventListener('input', (e) => {
+      if (e.target.classList.contains('exercise-input') || e.target.classList.contains('exercise-select')) {
+        e.target.classList.remove('input-empty-error', 'input-incorrect');
+        const parent = e.target.closest('.exercise-component');
+        parent.querySelector('.feedback-icon').innerHTML = '';
+        parent.querySelector('.answer-tooltip').classList.add('hidden');
+        
+        const block = e.target.closest('.exercise-block');
+        if (block) {
+          const warning = block.querySelector('.warning-msg');
+          if (warning) warning.classList.add('hidden');
+        }
+      }
+    });
+
+    // Initial Load
+    loadUnit('unit11');
+
+  </script>
+</body>
+</html>

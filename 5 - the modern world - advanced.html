@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Modern World | Collocations Self-Study</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .input-correct { 
+      border-color: #10b981 !important; 
+      background-color: #ecfdf5 !important; 
+      color: #047857 !important; 
+      pointer-events: none;
+      box-shadow: 0 0 0 1px #10b981;
+    }
+    .input-incorrect { 
+      border-color: #ef4444 !important; 
+      background-color: #fef2f2 !important; 
+      color: #991b1b !important; 
+    }
+    .input-empty-error { 
+      border-color: #fca5a5 !important; 
+      background-color: #fff1f2 !important; 
+    }
+    
+    select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.1rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; }
+
+    .answer-tooltip {
+      background-color: #ef4444;
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3), 0 2px 4px -1px rgba(239, 68, 68, 0.2);
+    }
+    .answer-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: transparent transparent #ef4444 transparent;
+    }
+
+    .exercise-tab-content, .theory-tab-content {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans selection:bg-brand-200 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-brand-900 text-white p-4 shadow-md sticky top-0 z-30 flex-shrink-0">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-brand-800 p-2 rounded-lg border border-brand-700 shadow-sm">
+          <i class="fa-solid fa-globe text-xl text-brand-300"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">The Modern World <span class="font-light opacity-80 text-lg hidden sm:inline">| Self-Study</span></h1>
+      </div>
+      <nav class="flex bg-brand-800 rounded-lg p-1 overflow-x-auto w-full md:w-auto shadow-inner custom-scrollbar" id="tab-nav">
+        <!-- Tabs generated here via JS -->
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:py-8 flex-grow w-full flex flex-col">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      
+      <!-- LEFT PANE: Theory -->
+      <section class="lg:w-2/5 flex-shrink-0 flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm h-auto lg:sticky lg:top-24">
+        <div class="bg-gray-100 p-4 border-b border-gray-200 flex items-center justify-between z-10 rounded-t-xl">
+          <h2 class="font-bold text-gray-700 uppercase tracking-wider text-sm flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-brand-600"></i> Reference & Rules
+          </h2>
+        </div>
+
+        <div id="theory-tabs-container" class="flex overflow-x-auto bg-gray-50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar"></div>
+        <div class="p-5 sm:p-6 flex-grow overflow-y-auto max-h-[60vh] lg:max-h-[calc(100vh-16rem)]" id="theory-container"></div>
+      </section>
+
+      <!-- RIGHT PANE: Exercises -->
+      <section class="lg:w-3/5 flex flex-col bg-white rounded-xl shadow-md border border-gray-200 relative w-full">
+        <div class="bg-brand-50 p-4 border-b border-brand-100 flex items-center justify-between flex-shrink-0 shadow-sm rounded-t-xl">
+          <h2 class="font-bold text-brand-900 text-lg flex items-center gap-2" id="exercise-title">
+            <i class="fa-solid fa-pen-nib text-brand-600"></i> Unit 30: Regulations
+          </h2>
+        </div>
+        
+        <div id="sub-tabs-container" class="flex overflow-x-auto bg-brand-50/50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar"></div>
+        <div class="p-4 sm:p-6 lg:p-8 flex-grow" id="exercises-container" style="padding-bottom: 6rem;"></div>
+
+        <!-- Global Exercise Controls -->
+        <div class="absolute bottom-0 w-full bg-white/95 backdrop-blur border-t p-4 flex justify-center items-center gap-4 rounded-b-xl shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)] z-20">
+          <button id="btn-reset" class="flex items-center gap-2 text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 font-medium px-6 py-2 rounded-lg transition-all shadow-sm">
+            <i class="fa-solid fa-rotate-right"></i> Reset All Progress
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // --- CONTENT DATA ---
+    const contentData = {
+      unit30: {
+        title: "Unit 30: Regulations & Authority",
+        theory: [
+          {
+            tabLabel: "Health & Safety",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">passed new laws</strong>: introduced/brought in new laws</p>
+                <p>• <strong class="text-brand-800">introduced regulations</strong>: established rules</p>
+                <p>• <strong class="text-brand-800">standardise procedure</strong>: make standard</p>
+                <p>• <strong class="text-brand-800">adhere to standards</strong>: follow the standards</p>
+                <p>• <strong class="text-brand-800">comply with these new laws</strong>: obey</p>
+                <p>• <strong class="text-brand-800">obligation to carry out a risk assessment</strong>: duty to identify/assess risks</p>
+                <p>• <strong class="text-brand-800">in breach of the law</strong>: (formal) breaking the law</p>
+                <p>• <strong class="text-brand-800">minimise danger</strong>: reduce risk</p>
+                <p>• <strong class="text-brand-800">satisfy the requirements</strong>: meet expectations</p>
+                <div class="bg-brand-50 p-3 rounded-lg border border-brand-200 mt-2 text-brand-800 text-sm">
+                    <strong><i class="fa-solid fa-lightbulb"></i> Note:</strong> We say <em>arrive at an agreement</em> or <em>reach an agreement</em>, NOT <em>get to / find an agreement</em>.
+                  </div>
+              </div>`
+          },
+          {
+            tabLabel: "Permissions",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">absolutely essential</strong>: NOT very essential</p>
+                <p>• <strong class="text-brand-800">seek permission</strong>: (formal) ask for permission</p>
+                <p>• <strong class="text-brand-800">granted permission</strong>: (formal) given permission</p>
+                <p>• <strong class="text-brand-800">obtain permission</strong>: (formal) receive permission</p>
+                <p>• <strong class="text-brand-800">introduced new legislation</strong>: brought in new laws</p>
+                <p>• <strong class="text-brand-800">tightened controls</strong>: made the rules tougher</p>
+                <p>• <strong class="text-brand-800">putting in an application</strong>: applying</p>
+                <p>• <strong class="text-brand-800">infringe the regulations</strong>: (formal) break the rules</p>
+                <p>• <strong class="text-brand-800">faceless bureaucrats</strong>: used as an insult to officials</p>
+                <p>• <strong class="text-brand-800">position of considerable authority</strong>: high rank</p>
+                <p>• <strong class="text-brand-800">exercising authority</strong>: using that authority</p>
+                <p>• <strong class="text-brand-800">cut through the red tape</strong>: deal quickly with bureaucracy</p>
+                <p>• <strong class="text-brand-800">flout the rules</strong>: intentionally break the rules</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "30.1 Match",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete these collocations.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. ${generateSelect({options: ['satisfy','adhere','bring','arrive'], correct: 'satisfy'})} requirements</p>
+                  <p>2. ${generateSelect({options: ['have','pass','carry','bring'], correct: 'have'})} an obligation</p>
+                  <p>3. ${generateSelect({options: ['arrive','pass','bring','carry'], correct: 'arrive'})} at an agreement</p>
+                  <p>4. ${generateSelect({options: ['carry','pass','have','bring'], correct: 'carry'})} out a risk assessment</p>
+                  <p>5. ${generateSelect({options: ['pass','have','arrive','adhere'], correct: 'pass'})} a new law</p>
+                  <p>6. ${generateSelect({options: ['bring','pass','satisfy','adhere'], correct: 'bring'})} in regulations</p>
+                  <p>7. ${generateSelect({options: ['adhere','arrive','have','carry'], correct: 'adhere'})} to standards</p>
+                  <p>8. ${generateSelect({options: ['exercise','arrive','bring','satisfy'], correct: 'exercise'})} authority</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "30.2 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Rewrite the underlined parts to make them more formal.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. You will be punished if you continue to <span class="underline decoration-wavy decoration-brand-400">ignore the rules</span>. <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['flout the rules']})}</p>
+                  <p>2. All our sister organisations <span class="underline decoration-wavy decoration-brand-400">stick to the standards</span> listed. <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['adhere to the standards', 'adhere to standards']})}</p>
+                  <p>3. We <span class="underline decoration-wavy decoration-brand-400">asked for permission</span> to build on a field... <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['sought permission', 'seek permission']})}</p>
+                  <p>4. ...and after some time we were <span class="underline decoration-wavy decoration-brand-400">given that permission</span>. <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['granted that permission', 'granted permission']})}</p>
+                  <p>5. It is important that all citizens should <span class="underline decoration-wavy decoration-brand-400">do what the law says they should do</span>. <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['comply with the law']})}</p>
+                  <p>6. If your business doesn't <span class="underline decoration-wavy decoration-brand-400">meet the legal requirements</span>... <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['satisfy the legal requirements']})}</p>
+                  <p>7. ...you may find yourself prosecuted for <span class="underline decoration-wavy decoration-brand-400">breaking company law</span>. <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['being in breach of the law', 'breaching the law']})}</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "30.3 & 30.4",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete these context sentences.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. When they were elected to positions of ${generateInput({correct: ['authority']})}, they promised to cut through the red ${generateInput({correct: ['tape']})}.</p>
+                  <p>2. Yet all they have done is introduce still more legislation, thus tightening ${generateInput({correct: ['controls']})} over the ordinary family.</p>
+                  <p>3. They have turned out to be no better than faceless ${generateInput({correct: ['bureaucrats']})}.</p>
+                  <p>4. The builders had friends in high places and got away with flouting the ${generateInput({correct: ['rules']})} for years.</p>
+                  <p>5. Extreme sports are risky, but we do all we can to minimise the ${generateInput({correct: ['danger', 'risk']})} to participants.</p>
+                  <p>6. By building a house without permission the builder found himself in ${generateInput({correct: ['breach']})} of the law.</p>
+                  <p>7. It is absolutely ${generateInput({correct: ['essential']})} that we do not put staff at risk.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit31: {
+        title: "Unit 31: The Environment",
+        theory: [
+          {
+            tabLabel: "Damaging the Environment",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">daunting task</strong>: very difficult/intimidating task</p>
+                <p>• <strong class="text-brand-800">dump toxic waste</strong>: dispose of poisonous waste irresponsibly</p>
+                <p>• <strong class="text-brand-800">harmful to the environment</strong>: damaging to nature</p>
+                <p>• <strong class="text-brand-800">long-term solutions</strong>: permanent fixes</p>
+                <p>• <strong class="text-brand-800">environmental catastrophe</strong>: environmental disaster</p>
+                <p>• <strong class="text-brand-800">changing weather patterns</strong>: shifts in climate</p>
+                <p>• <strong class="text-brand-800">absolutely vital</strong>: NOT very vital</p>
+                <p>• <strong class="text-brand-800">change our ways</strong>: alter our behavior</p>
+                <p>• <strong class="text-brand-800">searing heat</strong>: extreme heat</p>
+                <p>• <strong class="text-brand-800">temperatures soar</strong>: temperatures rise greatly</p>
+                <p>• <strong class="text-brand-800">widespread flooding</strong>: floods over a large area</p>
+                <p>• <strong class="text-brand-800">dire consequences</strong>: extremely serious consequences</p>
+              </div>`
+          },
+          {
+            tabLabel: "Climate Change & Action",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">irreversible climate change</strong>: climate change that cannot be undone</p>
+                <p>• <strong class="text-brand-800">reduce our carbon footprint</strong>: lower the CO2 we create</p>
+                <p>• <strong class="text-brand-800">food miles</strong>: distance food travels before consumption</p>
+                <p>• <strong class="text-brand-800">offsetting carbon emissions</strong>: paying to save equivalent CO2 elsewhere</p>
+                <p>• <strong class="text-brand-800">vehicle emissions</strong>: pollution from vehicles</p>
+                <p>• <strong class="text-brand-800">hybrid car</strong>: car running on mixed energy (e.g. petrol/battery)</p>
+                <p>• <strong class="text-brand-800">alternative energy sources</strong>: e.g. solar, wind</p>
+                <p>• <strong class="text-brand-800">offshore wind farms</strong>: wind turbines at sea</p>
+                <p>• <strong class="text-brand-800">run dry</strong>: run out (e.g. oil supplies)</p>
+                <p>• <strong class="text-brand-800">renewable energy</strong>: energy that doesn't run out</p>
+                <p>• <strong class="text-brand-800">green taxes</strong>: taxes relating to environmental protection</p>
+                <p>• <strong class="text-brand-800">eco-friendly design</strong>: environmentally friendly architecture</p>
+                <p>• <strong class="text-brand-800">find a solution</strong>: NOT give a solution</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "31.1 & 31.2",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Fill in the missing words.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. We looked out to sea and spotted some ${generateInput({correct: ['offshore']})} wind farms.</p>
+                  <p>2. Oil supplies are likely to run ${generateInput({correct: ['dry']})} within the next 200 years.</p>
+                  <p>3. It's absolutely ${generateInput({correct: ['vital']})} that we all do something to reduce global warming.</p>
+                  <p>4. As a green organisation we only use architects who specialise in eco-friendly ${generateInput({correct: ['design']})}.</p>
+                  <p>5. Continued use of fossil fuels will have ${generateInput({correct: ['dire']})} consequences in the long term.</p>
+                  <p>6. The airline has a scheme where you can ${generateInput({correct: ['offset']})} your carbon emissions.</p>
+                  <p>7. The desert experiences ${generateInput({correct: ['searing']})} heat during the day but is cold at night.</p>
+                  <p>8. Temperatures ${generateInput({correct: ['soared']})} during the summer months and reached a record high.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "31.3 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Rewrite using a collocation with the word in brackets.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. How far our food travels before we consume it should be a concern. (MILE) <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['food miles']})}</p>
+                  <p>2. Energy which comes from inexhaustible sources is our greatest hope. (RENEW) <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['renewable energy']})}</p>
+                  <p>3. The region has experienced flooding over large areas. (WIDE) <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['widespread flooding']})}</p>
+                  <p>4. We have caused the world's climate to alter in a way that cannot be changed back. (CHANGE) <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['irreversible climate change']})}</p>
+                  <p>5. We must do something to eliminate the problem of toxic waste. (SOLVE) <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['find a solution']})}</p>
+                  <p>6. We should all try to reduce the amount of carbon we emit. (FOOT) <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['reduce our carbon footprint']})}</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "31.4 Multiple Choice",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the collocation errors.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. We must change our ${generateSelect({options: ['way', 'ways', 'habits'], correct: 'ways'})} before it is too late.</p>
+                  <p>2. They now have a ${generateSelect({options: ['sun', 'sunny', 'solar'], correct: 'solar'})} heating system in their house.</p>
+                  <p>3. The weather ${generateSelect({options: ['designs', 'patterns', 'styles'], correct: 'patterns'})} have changed in recent years.</p>
+                  <p>4. He has one of those ${generateSelect({options: ['mixed', 'combo', 'hybrid'], correct: 'hybrid'})} cars which alternates between petrol and battery.</p>
+                  <p>5. The government must present ${generateSelect({options: ['nature', 'green', 'eco'], correct: 'green'})} taxes.</p>
+                  <p>6. Vehicle ${generateSelect({options: ['transmissions', 'emissions', 'fumes'], correct: 'emissions'})} are the main source of pollution in cities.</p>
+                  <p>7. We need to find alternative energy ${generateSelect({options: ['origins', 'sources', 'bases'], correct: 'sources'})} for homes.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit32: {
+        title: "Unit 32: Town & Country",
+        theory: [
+          {
+            tabLabel: "City Life",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">bustling centre</strong>: full of busy activity</p>
+                <p>• <strong class="text-brand-800">urban living</strong>: living in a city</p>
+                <p>• <strong class="text-brand-800">reliable public transport</strong>: dependable transit</p>
+                <p>• <strong class="text-brand-800">long opening hours</strong>: open for a large part of the day</p>
+                <p>• <strong class="text-brand-800">crowded streets</strong>: lots of people</p>
+                <p>• <strong class="text-brand-800">hectic pace of life</strong>: very busy and fast pace</p>
+                <p>• <strong class="text-brand-800">hail a taxi</strong>: call a taxi</p>
+                <p>• <strong class="text-brand-800">urban regeneration</strong>: improving city areas</p>
+                <p>• <strong class="text-brand-800">derelict buildings</strong>: buildings in bad condition</p>
+                <p>• <strong class="text-brand-800">tree-planting scheme</strong>: program to plant trees</p>
+                <p>• <strong class="text-brand-800">leafy suburbs</strong>: green, affluent suburban areas</p>
+                <p>• <strong class="text-brand-800">residential dwellings</strong>: (formal) homes</p>
+                <p>• <strong class="text-brand-800">congested roads</strong>: blocked with traffic</p>
+                <p>• <strong class="text-brand-800">open all hours</strong>: open 24/7 or very late</p>
+              </div>`
+          },
+          {
+            tabLabel: "Country Life",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">rustic charm</strong>: simple, picturesque appeal</p>
+                <p>• <strong class="text-brand-800">in the back of beyond</strong>: extremely isolated</p>
+                <p>• <strong class="text-brand-800">rural idyll</strong>: a perfect, peaceful country setting</p>
+                <p>• <strong class="text-brand-800">quiet backwater</strong>: an isolated, inactive village</p>
+                <p>• <strong class="text-brand-800">in the middle of nowhere</strong>: completely isolated</p>
+                <p>• <strong class="text-brand-800">bored rigid</strong>: (informal) extremely bored</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "32.1 & 32.4",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The village is regarded as a quiet ${generateInput({correct: ['backwater']})} where nothing happens.</p>
+                  <p>2. She lives in a simple cottage in the middle of ${generateInput({correct: ['nowhere']})}.</p>
+                  <p>3. The government plans to subsidise urban ${generateInput({correct: ['regeneration']})} of our cities.</p>
+                  <p>4. The city announced a tree-planting ${generateInput({correct: ['scheme']})}.</p>
+                  <p>5. The south side of the city is an area where many people would like to have a residential ${generateInput({correct: ['dwelling']})}.</p>
+                  <p>6. There is a less ${generateInput({correct: ['hectic']})} pace of life in the country.</p>
+                  <p>7. You are more likely to find ${generateInput({correct: ['congested']})} roads in the city.</p>
+                  <p>8. You are more likely to find ${generateInput({correct: ['rustic']})} charm in the country.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "32.5 Opposites",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Find collocations with the opposite meaning.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. smart, modern buildings: <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['derelict buildings']})}</p>
+                  <p>2. quiet roads: <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['congested roads']})}</p>
+                  <p>3. a quiet city centre: <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['bustling centre']})}</p>
+                  <p>4. urban decay: <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['urban regeneration']})}</p>
+                  <p>5. the urban nightmare: <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['rural idyll']})}</p>
+                  <p>6. restricted opening times: <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['long opening hours', 'open all hours']})}</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit33: {
+        title: "Unit 33: Personal Finance",
+        theory: [
+          {
+            tabLabel: "Managing Finances",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">keeping afloat</strong>: having enough money to pay what you owe</p>
+                <p>• <strong class="text-brand-800">source of income</strong>: where your money comes from</p>
+                <p>• <strong class="text-brand-800">supplement your income</strong>: add something to make it larger</p>
+                <p>• <strong class="text-brand-800">clear your debts</strong>: pay in full</p>
+                <p>• <strong class="text-brand-800">cutting down on luxuries</strong>: economising</p>
+                <p>• <strong class="text-brand-800">running up huge debts</strong>: owing a large amount</p>
+                <p>• <strong class="text-brand-800">make a payment</strong>: pay</p>
+                <p>• <strong class="text-brand-800">exceed your agreed credit limit</strong>: go over the limit</p>
+                <p>• <strong class="text-brand-800">borrow heavily</strong>: borrow a lot</p>
+                <p>• <strong class="text-brand-800">outstanding debts</strong>: not yet paid</p>
+                <p>• <strong class="text-brand-800">pay back loans</strong>: repay</p>
+                <p>• <strong class="text-brand-800">run up an overdraft</strong>: go into negative bank balance</p>
+                <p>• <strong class="text-brand-800">interest-free overdraft</strong>: overdraft with no extra charges</p>
+              </div>`
+          },
+          {
+            tabLabel: "Crimes & Disputes",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">credit-card fraud</strong>: misusing another person's card</p>
+                <p>• <strong class="text-brand-800">identity theft</strong>: stealing personal details to access accounts</p>
+                <p>• <strong class="text-brand-800">put down a deposit</strong>: pay a sum in advance</p>
+                <p>• <strong class="text-brand-800">default on repayments</strong>: fail to pay a debt</p>
+                <p>• <strong class="text-brand-800">call in loans</strong>: demand full repayment of loans</p>
+                <p>• <strong class="text-brand-800">run up a bill</strong>: accumulate a bill</p>
+                <p>• <strong class="text-brand-800">falsified records</strong>: altered documents to deceive</p>
+                <p>• <strong class="text-brand-800">fraudulent claims</strong>: fake claims</p>
+                <p>• <strong class="text-brand-800">written off debts</strong>: accepted that debt won't be paid</p>
+                <p>• <strong class="text-brand-800">cost-cutting measures</strong>: steps to save money</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "33.1 & 33.3",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete and correct the collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. I try to ${generateInput({correct: ['make']})} a payment of €500 every month.</p>
+                  <p>2. I got a job to ${generateInput({correct: ['supplement']})} my income.</p>
+                  <p>3. I used to ${generateInput({correct: ['spend']})} a fortune on books.</p>
+                  <p>4. Small firms find it difficult to stay ${generateInput({correct: ['afloat']})} when costs are high.</p>
+                  <p>5. When I left university I had no <span class="line-through text-red-500">upstanding</span> ${generateInput({correct: ['outstanding']})} debts.</p>
+                  <p>6. The manager <span class="line-through text-red-500">falsified company recordings</span> ${generateInput({correct: ['falsified company records', 'falsified records']})}.</p>
+                  <p>7. I had no <span class="line-through text-red-500">resource</span> ${generateInput({correct: ['source']})} of income, so I had to get a job.</p>
+                  <p>8. We <span class="line-through text-red-500">placed</span> ${generateInput({correct: ['put']})} down a deposit on a new car.</p>
+                  <p>9. She <span class="line-through text-red-500">faulted</span> ${generateInput({correct: ['defaulted']})} on her loan repayment.</p>
+                  <p>10. Many people don't trust online banking due to <span class="line-through text-red-500">identification</span> ${generateInput({correct: ['identity']})} theft.</p>
+                  <p>11. If we don't cut <span class="line-through text-red-500">up</span> ${generateInput({correct: ['down']})} on luxuries, we're in trouble.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "33.5 Flashcards",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center gap-3 border-b pb-3">Complete using the word in brackets.</h3>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                  ${generateFlashcard("1. The accused was found guilty of falsifying company records. (FALSE)", "falsifying")}
+                  ${generateFlashcard("2. The insurance company takes all fraudulent claims very seriously. (FRAUD)", "fraudulent")}
+                  ${generateFlashcard("3. I try to make a payment into my savings account every month. (PAY)", "payment")}
+                  ${generateFlashcard("4. Identity theft is becoming an increasingly common crime. (THIEF)", "theft")}
+                  ${generateFlashcard("5. I was glad the bank offered me an interest-free overdraft. (INTEREST)", "interest-free")}
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit34: {
+        title: "Unit 34: The Economy",
+        theory: [
+          {
+            tabLabel: "The Economy",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">curb inflation</strong>: control inflation</p>
+                <p>• <strong class="text-brand-800">rampant inflation</strong>: very dramatic, uncontrolled inflation</p>
+                <p>• <strong class="text-brand-800">current economic climate</strong>: the present state of the economy</p>
+                <p>• <strong class="text-brand-800">interest rates</strong>: the cost of borrowing money</p>
+                <p>• <strong class="text-brand-800">invest for the long-term</strong>: invest for future benefit</p>
+                <p>• <strong class="text-brand-800">steered the economy</strong>: guided the economy</p>
+                <p>• <strong class="text-brand-800">uninterrupted economic growth</strong>: continuous growth</p>
+                <p>• <strong class="text-brand-800">stimulating growth</strong>: encouraging growth</p>
+                <p>• <strong class="text-brand-800">industry is thriving</strong>: doing very well</p>
+                <p>• <strong class="text-brand-800">safeguard their interests</strong>: protect their interests</p>
+                <p>• <strong class="text-brand-800">increase output</strong>: produce more</p>
+                <p>• <strong class="text-brand-800">plummeting profits</strong>: rapidly falling profits</p>
+                <p>• <strong class="text-brand-800">value for money</strong>: well worth the money spent</p>
+                <p>• <strong class="text-brand-800">public spending</strong>: money spent by the state</p>
+                <p>• <strong class="text-brand-800">extend opportunity</strong>: give more chances</p>
+                <p>• <strong class="text-brand-800">tackle social exclusion</strong>: deal with underprivileged issues</p>
+                <p>• <strong class="text-brand-800">levy taxes</strong>: impose or introduce taxes</p>
+                <p>• <strong class="text-brand-800">allocate resources</strong>: distribute funds/resources</p>
+                <p>• <strong class="text-brand-800">black economy</strong>: illegal/undeclared economic activity</p>
+                <p>• <strong class="text-brand-800">left unchecked</strong>: not stopped</p>
+                <p>• <strong class="text-brand-800">undeclared earnings</strong>: income not reported to tax</p>
+                <p>• <strong class="text-brand-800">push up costs</strong>: make costs rise</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "34.1 Match",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The government is finding it very difficult to curb ${generateSelect({options: ['exclusion','inflation','climate','resources','output','thriving','earnings'], correct: 'inflation'})}.</p>
+                  <p>2. The country is suffering because of the current economic ${generateSelect({options: ['exclusion','inflation','climate','resources','output','thriving','earnings'], correct: 'climate'})}.</p>
+                  <p>3. Although heavy industry is in decline, service industries are ${generateSelect({options: ['exclusion','inflation','climate','resources','output','thriving','earnings'], correct: 'thriving'})}.</p>
+                  <p>4. The CEO is anxious to safeguard his company's ${generateSelect({options: ['exclusion','inflation','climate','interests','output','thriving','earnings'], correct: 'interests'})}.</p>
+                  <p>5. New machinery has enabled the factory to increase its ${generateSelect({options: ['exclusion','inflation','climate','resources','output','thriving','earnings'], correct: 'output'})}.</p>
+                  <p>6. The tax authorities plan to tackle the issue of undeclared ${generateSelect({options: ['exclusion','inflation','climate','resources','output','thriving','earnings'], correct: 'earnings'})}.</p>
+                  <p>7. The budget plan explains how we intend to allocate our various ${generateSelect({options: ['exclusion','inflation','climate','resources','output','thriving','earnings'], correct: 'resources'})}.</p>
+                  <p>8. We must tackle and solve the problems caused by social ${generateSelect({options: ['exclusion','inflation','climate','resources','output','thriving','earnings'], correct: 'exclusion'})}.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "34.3 & 34.4",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Provide the opposites to complete the sentences.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The government has more control over ${generateInput({correct: ['public']})} spending than over private spending.</p>
+                  <p>2. Tax inspectors make spot checks to ensure we do not have any ${generateInput({correct: ['undeclared']})} earnings.</p>
+                  <p>3. If you have a steady income, it may be sensible to invest for the ${generateInput({correct: ['long']})} term rather than the short term.</p>
+                  <p>4. ${generateInput({correct: ['Falling']})} unemployment is a sign of a healthy economy.</p>
+                  <p>5. If the government wants to slow down the economy by ${generateInput({correct: ['raising']})} interest rates, a company's costs will be pushed up.</p>
+                  <p>6. A progressive government will want to ${generateInput({correct: ['extend']})} opportunity and to stimulate growth.</p>
+                  <p>7. A political party would be very unlikely to say that it wanted to ${generateInput({correct: ['stunt']})} growth.</p>
+                  <p>8. The government has decided to ${generateInput({correct: ['levy']})} a tax on commercial waste collection to encourage recycling.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit35: {
+        title: "Unit 35: Social Issues",
+        theory: [
+          {
+            tabLabel: "Social Problems",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">address the issues</strong>: deal with the issues</p>
+                <p>• <strong class="text-brand-800">force for good</strong>: a positive influence</p>
+                <p>• <strong class="text-brand-800">novel solution</strong>: new and original solution</p>
+                <p>• <strong class="text-brand-800">provide relief</strong>: give help (e.g. food/money) after a disaster</p>
+                <p>• <strong class="text-brand-800">fresh drive</strong>: new effort</p>
+                <p>• <strong class="text-brand-800">makes a plea</strong>: an urgent or emotional request</p>
+                <p>• <strong class="text-brand-800">break the cycle</strong>: bring a stop to a negative pattern</p>
+                <p>• <strong class="text-brand-800">law and order break down</strong>: stop functioning</p>
+                <p>• <strong class="text-brand-800">riots erupt</strong>: burst out suddenly</p>
+                <p>• <strong class="text-brand-800">public disorder</strong>: expression of dissatisfaction by crowds</p>
+                <p>• <strong class="text-brand-800">social fabric</strong>: social structure</p>
+                <p>• <strong class="text-brand-800">draconian measures</strong>: extremely severe measures</p>
+                <p>• <strong class="text-brand-800">run-down areas</strong>: in a very bad condition</p>
+                <p>• <strong class="text-brand-800">antisocial behaviour</strong>: behavior that harms society</p>
+                <p>• <strong class="text-brand-800">underage drinking</strong>: drinking alcohol below legal age</p>
+                <p>• <strong class="text-brand-800">dysfunctional families</strong>: families not behaving normally</p>
+              </div>`
+          },
+          {
+            tabLabel: "Housing & Communities",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">low-income families</strong>: families with little money</p>
+                <p>• <strong class="text-brand-800">provide shelter</strong>: give a place to live/stay</p>
+                <p>• <strong class="text-brand-800">poor sanitary conditions</strong>: bad hygiene/plumbing conditions</p>
+                <p>• <strong class="text-brand-800">unfit for human habitation</strong>: too bad for people to live in</p>
+                <p>• <strong class="text-brand-800">affordable housing</strong>: housing that is not too expensive</p>
+                <p>• <strong class="text-brand-800">inciting violence</strong>: encouraging others to commit violent acts</p>
+                <p>• <strong class="text-brand-800">neighbourhood watch schemes</strong>: local groups watching out for crime</p>
+                <p>• <strong class="text-brand-800">illegal substance</strong>: (formal) an illegal drug</p>
+                <p>• <strong class="text-brand-800">claim benefits</strong>: ask for financial support from the state</p>
+                <p>• <strong class="text-brand-800">force for change</strong>: a strong influence causing change</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "35.2 & 35.4",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete and correct the collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The house has no roof, and there are rats in it. It is unfit for human ${generateInput({correct: ['habitation']})}.</p>
+                  <p>2. The lack of a mains water supply means that they have very poor sanitary ${generateInput({correct: ['conditions']})}.</p>
+                  <p>3. At night you often see 14-year-olds drinking. The city has a big problem with underage ${generateInput({correct: ['drinking']})}.</p>
+                  <p>4. Many people behave very badly with regard to others. There is a big problem with antisocial ${generateInput({correct: ['behaviour']})}.</p>
+                  <p>5. Hundreds of people protested and things got violent. There was major public ${generateInput({correct: ['disorder']})}.</p>
+                  <p>6. The violence threatened the <span class="line-through text-red-500">sociable</span> ${generateInput({correct: ['social']})} fabric.</p>
+                  <p>7. The minister said it was time for a fresh <span class="line-through text-red-500">driving</span> ${generateInput({correct: ['drive']})} to cut crime.</p>
+                  <p>8. Customs officials found some <span class="line-through text-red-500">illegitimate</span> ${generateInput({correct: ['illegal']})} substances in the luggage.</p>
+                  <p>9. The <span class="line-through text-red-500">run-out</span> ${generateInput({correct: ['run-down']})} areas of the city are dangerous at night.</p>
+                  <p>10. We hope our new organisation will be a force for political <span class="line-through text-red-500">changing</span> ${generateInput({correct: ['change']})}.</p>
+                  <p>11. <span class="line-through text-red-500">Multifunctional</span> ${generateInput({correct: ['Dysfunctional']})} families are a difficult problem for social workers.</p>
+                  <p>12. The union representative <span class="line-through text-red-500">did</span> ${generateInput({correct: ['made']})} a plea for the workers to stand firm.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit36: {
+        title: "Unit 36: Science & Tech",
+        theory: [
+          {
+            tabLabel: "Tech in Business",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">pushing back the frontiers</strong>: extending the limits</p>
+                <p>• <strong class="text-brand-800">publish their findings</strong>: share their results</p>
+                <p>• <strong class="text-brand-800">harnessing technology</strong>: making use of</p>
+                <p>• <strong class="text-brand-800">cutting-edge design</strong>: the most innovative design</p>
+                <p>• <strong class="text-brand-800">run smoothly</strong>: work without problems</p>
+                <p>• <strong class="text-brand-800">installing equipment</strong>: setting up machinery</p>
+                <p>• <strong class="text-brand-800">wear and tear</strong>: damage caused by ordinary use</p>
+                <p>• <strong class="text-brand-800">systems to crash</strong>: systems fail completely</p>
+                <p>• <strong class="text-brand-800">loss of important data</strong>: losing info</p>
+                <p>• <strong class="text-brand-800">power cut</strong>: interruption in electricity supply</p>
+                <p>• <strong class="text-brand-800">production may be halted</strong>: manufacturing stopped</p>
+                <p>• <strong class="text-brand-800">power is restored</strong>: electricity comes back</p>
+                <p>• <strong class="text-brand-800">shut down</strong>: switched off completely</p>
+                <div class="bg-brand-50 p-3 rounded-lg border border-brand-200 mt-2 text-brand-800 text-sm">
+                    <strong><i class="fa-solid fa-lightbulb"></i> Note:</strong> <em>Findings</em> is almost always plural. <em>Research</em> is uncountable.
+                  </div>
+              </div>`
+          },
+          {
+            tabLabel: "Innovations",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">swipe a card</strong>: slide a card through a machine</p>
+                <p>• <strong class="text-brand-800">online banking</strong>: managing money via the internet</p>
+                <p>• <strong class="text-brand-800">downloading new apps</strong>: getting applications on a phone/computer</p>
+                <p>• <strong class="text-brand-800">Wi-Fi hotspots</strong>: public places with wireless internet</p>
+                <p>• <strong class="text-brand-800">remote access</strong>: connecting to a computer from elsewhere</p>
+                <p>• <strong class="text-brand-800">remote control</strong>: device to control TV/appliances from a distance</p>
+                <p>• <strong class="text-brand-800">high-definition TV</strong>: TV with high quality picture</p>
+                <p>• <strong class="text-brand-800">satnav</strong>: satellite navigation (GPS)</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "36.1 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the collocation errors.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. If you switch off your computer without shutting it <span class="line-through text-red-500">properly</span> ${generateInput({correct: ['down']})}, you may lose data.</p>
+                  <p>2. I didn't expect everything to run <span class="line-through text-red-500">gently</span> ${generateInput({correct: ['smoothly']})}.</p>
+                  <p>3. Alex had some technical problems <span class="line-through text-red-500">initiating</span> ${generateInput({correct: ['installing']})} his new computer equipment.</p>
+                  <p>4. The company is famous for its <span class="line-through text-red-500">cutting-side</span> ${generateInput({correct: ['cutting-edge']})} design.</p>
+                  <p>5. If they'd serviced their machines regularly, they wouldn't have had to halt <span class="line-through text-red-500">producing</span> ${generateInput({correct: ['production']})}.</p>
+                  <p>6. Vic dreams of making a discovery to help push <span class="line-through text-red-500">out</span> ${generateInput({correct: ['back']})} the frontiers of science.</p>
+                  <p>7. Scientists usually <span class="line-through text-red-500">publicise</span> ${generateInput({correct: ['publish']})} their findings in academic journals.</p>
+                  <p>8. There was a power <span class="line-through text-red-500">break</span> ${generateInput({correct: ['cut']})} this morning. The power wasn't <span class="line-through text-red-500">restorated</span> ${generateInput({correct: ['restored']})} till midday.</p>
+                  <p>9. His brother is interested in <span class="line-through text-red-500">harassing</span> ${generateInput({correct: ['harnessing']})} new technology for commercial ends.</p>
+                  <p>10. They carried out <span class="line-through text-red-500">researches</span> ${generateInput({correct: ['research']})} and finally published their <span class="line-through text-red-500">finding</span> ${generateInput({correct: ['findings']})}.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "36.3 Actions",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Answer using collocations from the theory.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. What might happen if the computer systems suddenly became overloaded? <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> The systems might ${generateInput({correct: ['crash']})}.</p>
+                  <p>2. Is it always necessary for people to visit the bank personally to do their business? <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> No, they can use ${generateInput({correct: ['online banking']})}.</p>
+                  <p>3. What might you try to find at an airport if you wanted to check your email? <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> You would look for a ${generateInput({correct: ['Wi-Fi hotspot', 'Wi-Fi hotspots']})}.</p>
+                  <p>4. You want to watch TV but a boring programme has come on. What do you do? <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> Use the ${generateInput({correct: ['remote control']})} to change channels.</p>
+                  <p>5. You are tired of performing the same tasks on your phone. What can you do? <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> Try ${generateInput({correct: ['downloading new apps', 'downloading apps']})}.</p>
+                  <p>6. What eventually happens to electrical items that you use a lot? <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> They suffer from ${generateInput({correct: ['wear and tear']})}.</p>
+                  <p>7. How do you pay with a credit card physically at a store? <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> You ${generateInput({correct: ['swipe a card', 'swipe your card']})}.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit37: {
+        title: "Unit 37: Health & Medicine",
+        theory: [
+          {
+            tabLabel: "Health & Treatment",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">build up your strength</strong>: become stronger</p>
+                <p>• <strong class="text-brand-800">gentle exercise</strong>: NOT making exercise / make sport</p>
+                <p>• <strong class="text-brand-800">watch what you eat</strong>: be careful about your diet</p>
+                <p>• <strong class="text-brand-800">build up resistance</strong>: become less likely to catch diseases</p>
+                <p>• <strong class="text-brand-800">serious medical condition</strong>: severe illness</p>
+                <p>• <strong class="text-brand-800">have an operation</strong>: NOT make an operation</p>
+                <p>• <strong class="text-brand-800">course of medication</strong>: a set of medicine</p>
+                <p>• <strong class="text-brand-800">responded well to treatment</strong>: got better with the medicine</p>
+                <p>• <strong class="text-brand-800">made a full recovery</strong>: got completely better</p>
+                <p>• <strong class="text-brand-800">exceed the recommended dose</strong>: take too much medicine</p>
+                <p>• <strong class="text-brand-800">taken an overdose</strong>: taken too much of a drug</p>
+                <p>• <strong class="text-brand-800">side effects</strong>: unwanted secondary effects of a drug</p>
+                <p>• <strong class="text-brand-800">adverse reactions</strong>: negative reactions</p>
+              </div>`
+          },
+          {
+            tabLabel: "Illness",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">streaming cold</strong>: a heavy cold</p>
+                <p>• <strong class="text-brand-800">shake off a cold</strong>: get rid of a cold</p>
+                <p>• <strong class="text-brand-800">in poor health</strong>: not be very well</p>
+                <p>• <strong class="text-brand-800">infectious disease</strong>: disease caught from someone else</p>
+                <p>• <strong class="text-brand-800">rare illness/disease</strong>: illness that seldom occurs</p>
+                <p>• <strong class="text-brand-800">chronic disease</strong>: disease lasting throughout a person's life</p>
+                <p>• <strong class="text-brand-800">critically ill</strong>: extremely/dangerously ill</p>
+                <p>• <strong class="text-brand-800">fight for one's life</strong>: in danger of dying</p>
+                <p>• <strong class="text-brand-800">fall into / come out of a coma</strong>: become unconscious / regain consciousness</p>
+                <p>• <strong class="text-brand-800">massive heart attack</strong>: a very serious heart attack</p>
+                <p>• <strong class="text-brand-800">untimely/premature death</strong>: death at too early an age</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "37.2 & 37.3",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. go on a / a balanced / a sensible ${generateInput({correct: ['diet']})}</p>
+                  <p>2. a rare / an incurable / an infectious ${generateInput({correct: ['disease']})}</p>
+                  <p>3. a streaming / a heavy / a nasty ${generateInput({correct: ['cold']})}</p>
+                  <p>4. What did Tasha's grandfather die of? A massive heart ${generateInput({correct: ['attack']})}.</p>
+                  <p>5. How did Tim's uncle respond to treatment? He made a full ${generateInput({correct: ['recovery']})}.</p>
+                  <p>6. Why did Sam have to stay in hospital? He had to have an ${generateInput({correct: ['operation']})}.</p>
+                  <p>7. What cured Julian's brother? A course of ${generateInput({correct: ['medication', 'antibiotics']})}.</p>
+                  <p>8. Why does Tony look so worried? His friend is critically ${generateInput({correct: ['ill']})}.</p>
+                  <p>9. How does Joe plan to build up his strength? By doing some gentle ${generateInput({correct: ['exercise']})}.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "37.4 Dialogues",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the dialogues.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. Anna: Did the medication help you? <br> Ben: Yes, but it had some rather unpleasant side ${generateInput({correct: ['effects']})}.</p>
+                  <p>2. Clara: Mozart died when he was just 35. <br> Dean: Yes, he had a very premature ${generateInput({correct: ['death']})}.</p>
+                  <p>3. Ellie: Have you still got that cold? <br> Fran: Yes, I just can't shake it ${generateInput({correct: ['off']})}.</p>
+                  <p>4. Grant: Your aunt doesn't look very well. <br> Harry: Yes, I'm afraid she is in rather poor ${generateInput({correct: ['health']})}.</p>
+                  <p>5. Inga: Why do they only sell these tablets in small packets? <br> Joan: To prevent people taking an ${generateInput({correct: ['overdose']})}.</p>
+                  <p>6. Karl: Make sure you don't take more than the doctor told you to. <br> Lotte: Don't worry. I would never exceed the recommended ${generateInput({correct: ['dose']})}.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit38: {
+        title: "Unit 38: Criminal Justice",
+        theory: [
+          {
+            tabLabel: "Crime & Punishment",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">escape punishment</strong>: avoid being punished</p>
+                <p>• <strong class="text-brand-800">custodial sentences</strong>: a sentence served in a prison</p>
+                <p>• <strong class="text-brand-800">minor offences</strong>: small crimes</p>
+                <p>• <strong class="text-brand-800">put on trial</strong>: brought to court</p>
+                <p>• <strong class="text-brand-800">found guilty</strong>: proven to have committed the crime</p>
+                <p>• <strong class="text-brand-800">serve out their sentence</strong>: serve the full amount of time</p>
+                <p>• <strong class="text-brand-800">good behaviour</strong>: behaving well in prison</p>
+                <p>• <strong class="text-brand-800">miscarriages of justice</strong>: innocent people found guilty</p>
+                <p>• <strong class="text-brand-800">unreliable evidence</strong>: evidence that cannot be trusted</p>
+                <p>• <strong class="text-brand-800">trumped-up charges</strong>: invented/false accusations</p>
+                <p>• <strong class="text-brand-800">soaring crime rates</strong>: rising very fast</p>
+                <p>• <strong class="text-brand-800">brought to justice</strong>: brought to court for trial</p>
+                <p>• <strong class="text-brand-800">extenuating circumstances</strong>: mitigating circumstances/lessens blame</p>
+                <p>• <strong class="text-brand-800">stand trial</strong>: go to court</p>
+              </div>`
+          },
+          {
+            tabLabel: "Courts & Trials",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">gave evidence</strong>: testified</p>
+                <p>• <strong class="text-brand-800">trial was adjourned</strong>: suspended till a later time/date</p>
+                <p>• <strong class="text-brand-800">remanded in custody</strong>: sent to prison until trial continues</p>
+                <p>• <strong class="text-brand-800">deny all knowledge</strong>: say you know nothing</p>
+                <p>• <strong class="text-brand-800">unreliable witness</strong>: witness who cannot be trusted</p>
+                <p>• <strong class="text-brand-800">dismiss the case</strong>: decide the case isn't worth considering</p>
+                <p>• <strong class="text-brand-800">awarded damages</strong>: ordered to pay money as compensation</p>
+                <p>• <strong class="text-brand-800">unanimous verdict</strong>: verdict all decision-makers agree to</p>
+                <p>• <strong class="text-brand-800">found not guilty</strong>: acquitted</p>
+                <p>• <strong class="text-brand-800">prove beyond reasonable doubt</strong>: no doubt remains</p>
+                <p>• <strong class="text-brand-800">contested the verdict</strong>: disagreed and tried to change it</p>
+                <p>• <strong class="text-brand-800">overturned the verdict</strong>: changed the verdict</p>
+                <p>• <strong class="text-brand-800">appear in court</strong>: be present in court</p>
+                <p>• <strong class="text-brand-800">justice had been served</strong>: fair punishment given</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "38.1 & 38.3",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Rewrite using newspaper collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. An increasing number of crimes... <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> ${generateInput({correct: ['soaring crime rates']})}</p>
+                  <p>2. The lawyers disagreed with the court's decision. <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> The lawyers ${generateInput({correct: ['contested the verdict']})}</p>
+                  <p>3. The judge threw out the case. <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> The judge ${generateInput({correct: ['dismissed the case']})}</p>
+                  <p>4. John Jones said he didn't know anything about the robbery. <br><i class="fa-solid fa-arrow-right text-brand-300 mx-2"></i> John Jones ${generateInput({correct: ['denied all knowledge']})} of the robbery.</p>
+                  <p>5. He was put <span class="line-through text-red-500">in</span> ${generateInput({correct: ['on']})} trial for murder.</p>
+                  <p>6. He was later remanded <span class="line-through text-red-500">on</span> ${generateInput({correct: ['in']})} custody.</p>
+                  <p>7. The witness appeared <span class="line-through text-red-500">on</span> ${generateInput({correct: ['in']})} court for the first time today.</p>
+                  <p>8. The murderer was soon brought <span class="line-through text-red-500">into</span> ${generateInput({correct: ['to']})} justice.</p>
+                  <p>9. The case was proved <span class="line-through text-red-500">over</span> ${generateInput({correct: ['beyond']})} reasonable doubt.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "38.2 & 38.4",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. If you get a ${generateSelect({options: ['good', 'custodial', 'soaring'], correct: 'custodial'})} sentence, you go to prison.</p>
+                  <p>2. If you are remanded in ${generateSelect({options: ['court', 'custody', 'prison'], correct: 'custody'})}, you are kept in prison until your trial.</p>
+                  <p>3. If charges are ${generateSelect({options: ['accurate', 'invented', 'trumped-up'], correct: 'trumped-up'})}, they are invented.</p>
+                  <p>4. Unfortunately, there have been a number of ${generateInput({correct: ['miscarriages']})} of justice recently.</p>
+                  <p>5. The lawyer claimed that there were some ${generateInput({correct: ['extenuating', 'mitigating']})} circumstances.</p>
+                  <p>6. The jury was quick to reach a ${generateInput({correct: ['unanimous']})} verdict, finding the accused guilty.</p>
+                  <p>7. Charles Weiss was ${generateInput({correct: ['awarded']})} damages for the injury he had suffered.</p>
+                  <p>8. The newspaper said ${generateInput({correct: ['justice']})} had been served by the conviction of Joe Lee.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit39: {
+        title: "Unit 39: War & Peace",
+        theory: [
+          {
+            tabLabel: "War & Conflict",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">stockpiling weapons</strong>: building up large quantities of weapons</p>
+                <p>• <strong class="text-brand-800">creating instability</strong>: making the area unsafe</p>
+                <p>• <strong class="text-brand-800">deploy troops</strong>: send soldiers</p>
+                <p>• <strong class="text-brand-800">unprovoked attack</strong>: attack without reason</p>
+                <p>• <strong class="text-brand-800">violence erupts</strong>: violence starts</p>
+                <p>• <strong class="text-brand-800">violence escalates</strong>: violence increases dramatically</p>
+                <p>• <strong class="text-brand-800">spate of attacks</strong>: a large number of attacks</p>
+                <p>• <strong class="text-brand-800">caught in the crossfire</strong>: shot by accident</p>
+                <p>• <strong class="text-brand-800">go on the offensive</strong>: start attacking</p>
+                <p>• <strong class="text-brand-800">pre-emptive strike</strong>: attack to prevent enemy from attacking first</p>
+                <p>• <strong class="text-brand-800">collateral damage</strong>: unintentional killing of civilians (euphemism)</p>
+                <p>• <strong class="text-brand-800">surgical strikes</strong>: short and narrowly targeted military attacks</p>
+                <p>• <strong class="text-brand-800">seize power</strong>: take control</p>
+                <p>• <strong class="text-brand-800">suffer casualties</strong>: people killed/injured</p>
+                <p>• <strong class="text-brand-800">call for a ceasefire</strong>: agreement to stop fighting</p>
+              </div>`
+          },
+          {
+            tabLabel: "Peace & Truce",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">uneasy truce</strong>: a truce that could easily be broken</p>
+                <p>• <strong class="text-brand-800">fragile peace</strong>: a peace that could easily be destroyed</p>
+                <p>• <strong class="text-brand-800">ceasefire comes into effect</strong>: agreement to stop fighting starts</p>
+                <p>• <strong class="text-brand-800">restore peace</strong>: stop the fighting</p>
+                <p>• <strong class="text-brand-800">bring stability</strong>: make the region feel safe</p>
+                <p>• <strong class="text-brand-800">disband an army</strong>: send soldiers home</p>
+                <p>• <strong class="text-brand-800">lift a blockade</strong>: stop preventing goods from entering</p>
+                <p>• <strong class="text-brand-800">withdraw troops</strong>: take their soldiers out</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "39.1 Headlines",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the collocations in these headlines.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. BORDER AREA HIT BY ${generateInput({correct: ['spate']})} OF ATTACKS</p>
+                  <p>2. ${generateInput({correct: ['violence']})} ERUPTS AFTER ELECTIONS</p>
+                  <p>3. PRE-EMPTIVE ${generateInput({correct: ['strike']})} LAUNCHED LAST NIGHT</p>
+                  <p>4. JOURNALISTS ${generateInput({correct: ['caught']})} IN THE CROSSFIRE</p>
+                  <p>5. ARMY SEIZES ${generateInput({correct: ['power']})} IN NIGHT-TIME COUP</p>
+                  <p>6. CIVIL SOCIETY CALLS FOR A ${generateInput({correct: ['ceasefire']})}</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "39.3 Fill-in",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete using collocations from the box.</h3>
+                <div class="flex gap-3 justify-center mb-6 flex-wrap">
+                  ${['fragile peace', 'go on the offensive', 'lift the blockade', 'suffer casualties', 'create instability', 'collateral damage'].map(v => `<span class="bg-gray-100 border border-gray-200 px-3 py-1 rounded-md text-xs font-bold text-gray-600">${v}</span>`).join('')}
+                </div>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The enemy have agreed to ${generateInput({correct: ['lift the blockade']})} on our ports.</p>
+                  <p>2. There are hopes that the ${generateInput({correct: ['fragile peace']})} will develop into something more lasting.</p>
+                  <p>3. It is believed that the aim of the invading army is to ${generateInput({correct: ['create instability']})} in the region.</p>
+                  <p>4. He mentioned ${generateInput({correct: ['collateral damage']})} but didn't say exactly how many civilians died.</p>
+                  <p>5. Our army is certain to ${generateInput({correct: ['suffer casualties']})} given the strength of the opposition.</p>
+                  <p>6. It was their decision to ${generateInput({correct: ['go on the offensive']})} first.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "39.4 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the collocation errors.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. The ceasefire <span class="line-through text-red-500">makes</span> ${generateInput({correct: ['comes']})} into effect today and all hope it will bring <span class="line-through text-red-500">stable</span> ${generateInput({correct: ['stability']})} to the area again.</p>
+                  <p>2. The government has promised to <span class="line-through text-red-500">retreat</span> ${generateInput({correct: ['withdraw']})} its troops next year.</p>
+                  <p>3. There is an <span class="line-through text-red-500">uncomfortable</span> ${generateInput({correct: ['uneasy']})} truce between the two sides at the moment.</p>
+                  <p>4. When peace is <span class="line-through text-red-500">replaced</span> ${generateInput({correct: ['restored']})}, we shall be able to <span class="line-through text-red-500">deform</span> ${generateInput({correct: ['disband']})} the army.</p>
+                  <p>5. They <span class="line-through text-red-500">employed</span> ${generateInput({correct: ['deployed']})} large numbers of troops to the area.</p>
+                  <p>6. They accused us of <span class="line-through text-red-500">piling</span> ${generateInput({correct: ['stockpiling']})} weapons and of preparing to launch a <span class="line-through text-red-500">provoked</span> ${generateInput({correct: ['unprovoked']})} attack.</p>
+                  <p>7. Some argue that the nuclear deterrent has prevented violence from <span class="line-through text-red-500">excavating</span> ${generateInput({correct: ['escalating']})}.</p>
+                </div>
+              </div>`
+          }
+        ]
+      }
+    };
+
+    // --- HTML GENERATORS ---
+    
+    function generateInput({ correct, placeholder = "type here" }) {
+      const correctStr = JSON.stringify(correct).replace(/"/g, '&quot;');
+      const firstAnswer = correct[0];
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <input type="text" class="exercise-input border-b-2 outline-none px-2 py-1 transition-all duration-200 w-36 sm:w-48 text-center font-bold text-brand-900 border-gray-300 focus:border-brand-500 focus:bg-brand-50 bg-transparent rounded-t-sm" data-correct="${correctStr}" placeholder="${placeholder}" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <span class="feedback-icon absolute -right-6 top-1.5 text-lg drop-shadow-sm flex items-center justify-center"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${firstAnswer}</div>
+        </div>
+      `;
+    }
+
+    function generateSelect({ options, correct }) {
+      const optionsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <select class="exercise-select border-b-2 outline-none px-2 py-1 appearance-none bg-transparent font-bold text-brand-900 text-center pr-6 cursor-pointer transition-all duration-200 border-gray-300 focus:border-brand-500 focus:bg-brand-50 rounded-t-sm max-w-[200px] text-ellipsis" data-correct="${correct}">
+            <option value="" disabled selected>select...</option>
+            ${optionsHtml}
+          </select>
+          <span class="feedback-icon absolute -right-2 top-1.5 text-lg drop-shadow-sm flex items-center justify-center pointer-events-none"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${correct}</div>
+        </div>
+      `;
+    }
+
+    function generateFlashcard(question, answer) {
+      return `
+        <div class="flashcard p-4 border rounded-xl cursor-pointer transition-all duration-300 bg-white border-gray-200 hover:border-brand-300 hover:shadow-md select-none group relative overflow-hidden">
+          <div class="flex justify-between items-start pointer-events-none relative z-10">
+            <p class="font-medium text-gray-800 leading-snug group-hover:text-brand-900 transition-colors text-sm pr-12">${question}</p>
+            <span class="status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors">Reveal</span>
+          </div>
+          <div class="answer-content hidden mt-3 pt-3 border-t border-brand-200 text-brand-700 font-bold flex items-center gap-2 pointer-events-none relative z-10 text-sm">
+            <i class="fa-solid fa-check-circle text-brand-500"></i> ${answer}
+          </div>
+          <div class="absolute inset-0 bg-brand-50 transform scale-y-0 origin-bottom transition-transform duration-300 ease-out z-0 bg-highlight"></div>
+        </div>
+      `;
+    }
+
+    // --- STATE AND LOGIC ---
+    let currentUnit = 'unit30';
+
+    // Elements
+    const tabNav = document.getElementById('tab-nav');
+    const theoryContainer = document.getElementById('theory-container');
+    const theoryTabsContainer = document.getElementById('theory-tabs-container');
+    const exercisesContainer = document.getElementById('exercises-container');
+    const subTabsContainer = document.getElementById('sub-tabs-container');
+    const exerciseTitle = document.getElementById('exercise-title');
+    const btnReset = document.getElementById('btn-reset');
+
+    // Generate Main Tabs dynamically
+    Object.keys(contentData).forEach(unitId => {
+      const btn = document.createElement('button');
+      btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+      btn.dataset.target = unitId;
+      btn.textContent = `Unit ${unitId.replace('unit', '')}`;
+      tabNav.appendChild(btn);
+    });
+    
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    function loadUnit(unitId) {
+      currentUnit = unitId;
+      
+      tabButtons.forEach(btn => {
+        if (btn.dataset.target === unitId) {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all bg-white text-brand-900 shadow border-b-2 border-brand-500";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+        }
+      });
+
+      const data = contentData[unitId];
+      exerciseTitle.innerHTML = `<i class="fa-solid fa-pen-nib text-brand-600"></i> ${data.title}`;
+      
+      theoryTabsContainer.innerHTML = '';
+      theoryContainer.innerHTML = '';
+      subTabsContainer.innerHTML = '';
+      exercisesContainer.innerHTML = '';
+
+      data.theory.forEach((th, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap";
+        tabBtn.textContent = th.tabLabel;
+        tabBtn.onclick = () => switchTheoryTab(index);
+        theoryTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "theory-tab-content hidden"; 
+        wrapper.innerHTML = th.html;
+        theoryContainer.appendChild(wrapper);
+      });
+
+      data.exercises.forEach((ex, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap flex items-center gap-2";
+        tabBtn.innerHTML = `${ex.tabLabel} <span class="hidden tab-score-badge bg-brand-100 text-brand-700 text-[10px] px-1.5 py-0.5 rounded-full"></span>`;
+        tabBtn.onclick = () => switchSubTab(index);
+        subTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "exercise-tab-content hidden"; 
+        wrapper.innerHTML = ex.html;
+        wrapper.dataset.tabIndex = index;
+        exercisesContainer.appendChild(wrapper);
+      });
+
+      const blocks = exercisesContainer.querySelectorAll('.exercise-block');
+      blocks.forEach(block => {
+        if (block.querySelectorAll('.exercise-input, .exercise-select').length > 0) {
+          const controlDiv = document.createElement('div');
+          controlDiv.className = "mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100 pt-4 bg-gray-50/50 -mx-5 -mb-5 px-5 py-4 rounded-b-xl";
+          
+          const scoreDisplay = document.createElement('div');
+          scoreDisplay.className = "score-display font-bold text-lg text-brand-700 opacity-0 transition-opacity flex items-center gap-2";
+          scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text"></span>`;
+
+          const rightControls = document.createElement('div');
+          rightControls.className = "flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto";
+
+          const warningSpan = document.createElement('span');
+          warningSpan.className = "text-red-500 text-sm font-bold hidden flex items-center gap-1 warning-msg drop-shadow-sm";
+          warningSpan.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Fill all blanks!';
+          
+          const checkBtn = document.createElement('button');
+          checkBtn.className = "w-full sm:w-auto flex items-center justify-center gap-2 font-bold px-6 py-2.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-all shadow-md hover:shadow-lg active:scale-95";
+          checkBtn.innerHTML = '<i class="fa-solid fa-clipboard-check"></i> Check Answers';
+          checkBtn.onclick = () => validateExerciseBlock(block, warningSpan, scoreDisplay);
+          
+          rightControls.appendChild(warningSpan);
+          rightControls.appendChild(checkBtn);
+          
+          controlDiv.appendChild(scoreDisplay);
+          controlDiv.appendChild(rightControls);
+          block.appendChild(controlDiv);
+        }
+      });
+
+      setupFlashcards();
+
+      if (data.theory.length > 0) switchTheoryTab(0);
+      if (data.exercises.length > 0) switchSubTab(0);
+    }
+
+    function switchTheoryTab(activeIndex) {
+      const btns = document.querySelectorAll('.theory-tab-btn');
+      const contents = document.querySelectorAll('.theory-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap";
+        } else {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function switchSubTab(activeIndex) {
+      const btns = document.querySelectorAll('.sub-tab-btn');
+      const contents = document.querySelectorAll('.exercise-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap flex items-center gap-2";
+        } else {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap flex items-center gap-2";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function validateExerciseBlock(block, warningSpan, scoreDisplay) {
+      const inputs = block.querySelectorAll('.exercise-input');
+      const selects = block.querySelectorAll('.exercise-select');
+      const elements = [...inputs, ...selects];
+      
+      if (elements.length === 0) return;
+
+      let allFilled = true;
+      elements.forEach(el => {
+        if(el.value.trim() === '') {
+          allFilled = false;
+          el.classList.add('input-empty-error');
+        } else {
+          el.classList.remove('input-empty-error');
+        }
+      });
+
+      if (!allFilled) {
+        warningSpan.classList.remove('hidden', 'shake');
+        void warningSpan.offsetWidth;
+        warningSpan.classList.add('shake');
+        return;
+      }
+
+      warningSpan.classList.add('hidden');
+      let correctCount = 0;
+
+      const processElement = (el, isSelect) => {
+        const val = el.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const parent = el.closest('.exercise-component');
+        const iconContainer = parent.querySelector('.feedback-icon');
+        const tooltip = parent.querySelector('.answer-tooltip');
+        
+        el.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        iconContainer.innerHTML = '';
+        tooltip.classList.add('hidden');
+
+        let isCorrect = false;
+
+        if (isSelect) {
+          isCorrect = (val === el.dataset.correct.toLowerCase());
+        } else {
+          const correctAnswersArray = JSON.parse(el.dataset.correct.replace(/&quot;/g, '"'));
+          isCorrect = correctAnswersArray.some(ans => ans.toLowerCase() === val);
+        }
+
+        if (isCorrect) {
+          el.classList.add('input-correct');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-check text-brand-500 bg-white rounded-full leading-none"></i>';
+          correctCount++;
+        } else {
+          el.classList.add('input-incorrect');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500 bg-white rounded-full leading-none"></i>';
+          tooltip.classList.remove('hidden'); 
+        }
+      };
+
+      inputs.forEach(el => processElement(el, false));
+      selects.forEach(el => processElement(el, true));
+
+      const total = elements.length;
+      scoreDisplay.querySelector('.score-text').textContent = `${correctCount} / ${total} Correct`;
+      scoreDisplay.classList.remove('opacity-0');
+      
+      if (correctCount === total) {
+        scoreDisplay.classList.remove('text-brand-700');
+        scoreDisplay.classList.add('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-crown text-amber-500"></i> <span class="score-text text-brand-600">Perfect! ${correctCount}/${total}</span>`;
+      } else {
+        scoreDisplay.classList.add('text-brand-700');
+        scoreDisplay.classList.remove('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text">${correctCount} / ${total} Correct</span>`;
+      }
+
+      const parentTabContent = block.closest('.exercise-tab-content');
+      if (parentTabContent) {
+        const tabIndex = parentTabContent.dataset.tabIndex;
+        const badge = subTabsContainer.querySelectorAll('.tab-score-badge')[tabIndex];
+        if (badge) {
+          badge.textContent = `${correctCount}/${total}`;
+          badge.classList.remove('hidden');
+          if (correctCount === total) {
+             badge.classList.replace('bg-brand-100', 'bg-brand-500');
+             badge.classList.replace('text-brand-700', 'text-white');
+          } else {
+             badge.classList.replace('bg-brand-500', 'bg-brand-100');
+             badge.classList.replace('text-white', 'text-brand-700');
+          }
+        }
+      }
+    }
+
+    function setupFlashcards() {
+      const flashcards = exercisesContainer.querySelectorAll('.flashcard');
+      flashcards.forEach(card => {
+        card.addEventListener('click', function() {
+          const content = this.querySelector('.answer-content');
+          const badge = this.querySelector('.status-badge');
+          const bgHighlight = this.querySelector('.bg-highlight');
+          
+          if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            this.classList.replace('border-gray-200', 'border-brand-300');
+            bgHighlight.classList.replace('scale-y-0', 'scale-y-100');
+            badge.textContent = 'Hide';
+            badge.className = "status-badge absolute top-0 right-0 text-[10px] text-brand-700 uppercase tracking-wider font-bold bg-brand-200 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+          } else {
+            content.classList.add('hidden');
+            this.classList.replace('border-brand-300', 'border-gray-200');
+            bgHighlight.classList.replace('scale-y-100', 'scale-y-0');
+            badge.textContent = 'Reveal';
+            badge.className = "status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+          }
+        });
+      });
+    }
+
+    function resetAllExercises() {
+      if(confirm("Clear all your progress for this unit?")) {
+        const inputs = exercisesContainer.querySelectorAll('.exercise-input');
+        const selects = exercisesContainer.querySelectorAll('.exercise-select');
+        const components = exercisesContainer.querySelectorAll('.exercise-component');
+        const warnings = exercisesContainer.querySelectorAll('.warning-msg');
+        const scores = exercisesContainer.querySelectorAll('.score-display');
+        const badges = subTabsContainer.querySelectorAll('.tab-score-badge');
+        
+        inputs.forEach(input => {
+          input.value = '';
+          input.disabled = false;
+          input.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+        
+        selects.forEach(select => {
+          select.value = '';
+          select.disabled = false;
+          select.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+
+        components.forEach(parent => {
+          parent.querySelector('.feedback-icon').innerHTML = '';
+          parent.querySelector('.answer-tooltip').classList.add('hidden');
+        });
+
+        warnings.forEach(w => w.classList.add('hidden'));
+        scores.forEach(s => s.classList.add('opacity-0'));
+        badges.forEach(b => {
+          b.classList.add('hidden');
+          b.textContent = '';
+        });
+
+        const flashcards = exercisesContainer.querySelectorAll('.flashcard');
+        flashcards.forEach(card => {
+          const content = card.querySelector('.answer-content');
+          const badge = card.querySelector('.status-badge');
+          const bgHighlight = card.querySelector('.bg-highlight');
+          
+          content.classList.add('hidden');
+          card.classList.replace('border-brand-300', 'border-gray-200');
+          if(bgHighlight) bgHighlight.classList.replace('scale-y-100', 'scale-y-0');
+          badge.textContent = 'Reveal';
+          badge.className = "status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+        });
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => loadUnit(btn.dataset.target));
+    });
+
+    btnReset.addEventListener('click', resetAllExercises);
+
+    exercisesContainer.addEventListener('input', (e) => {
+      if (e.target.classList.contains('exercise-input') || e.target.classList.contains('exercise-select')) {
+        e.target.classList.remove('input-empty-error', 'input-incorrect');
+        const parent = e.target.closest('.exercise-component');
+        parent.querySelector('.feedback-icon').innerHTML = '';
+        parent.querySelector('.answer-tooltip').classList.add('hidden');
+        
+        const block = e.target.closest('.exercise-block');
+        if (block) {
+          const warning = block.querySelector('.warning-msg');
+          if (warning) warning.classList.add('hidden');
+        }
+      }
+    });
+
+    loadUnit('unit30');
+  </script>
+</body>
+</html>

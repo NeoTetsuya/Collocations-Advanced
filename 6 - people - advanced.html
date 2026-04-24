@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>People Collocations | Self-Study</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .input-correct { 
+      border-color: #10b981 !important; 
+      background-color: #ecfdf5 !important; 
+      color: #047857 !important; 
+      pointer-events: none;
+      box-shadow: 0 0 0 1px #10b981;
+    }
+    .input-incorrect { 
+      border-color: #ef4444 !important; 
+      background-color: #fef2f2 !important; 
+      color: #991b1b !important; 
+    }
+    .input-empty-error { 
+      border-color: #fca5a5 !important; 
+      background-color: #fff1f2 !important; 
+    }
+    
+    select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.1rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; }
+
+    .answer-tooltip {
+      background-color: #ef4444;
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3), 0 2px 4px -1px rgba(239, 68, 68, 0.2);
+    }
+    .answer-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: transparent transparent #ef4444 transparent;
+    }
+
+    .exercise-tab-content, .theory-tab-content {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans selection:bg-brand-200 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-brand-900 text-white p-4 shadow-md sticky top-0 z-30 flex-shrink-0">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-brand-800 p-2 rounded-lg border border-brand-700 shadow-sm">
+          <i class="fa-solid fa-users text-xl text-brand-300"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">People & Relationships <span class="font-light opacity-80 text-lg hidden sm:inline">| Self-Study</span></h1>
+      </div>
+      <nav class="flex bg-brand-800 rounded-lg p-1 overflow-x-auto w-full md:w-auto shadow-inner custom-scrollbar" id="tab-nav">
+        <!-- Tabs generated here via JS -->
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:py-8 flex-grow w-full flex flex-col">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      
+      <!-- LEFT PANE: Theory -->
+      <section class="lg:w-2/5 flex-shrink-0 flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm h-auto lg:sticky lg:top-24">
+        <div class="bg-gray-100 p-4 border-b border-gray-200 flex items-center justify-between z-10 rounded-t-xl">
+          <h2 class="font-bold text-gray-700 uppercase tracking-wider text-sm flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-brand-600"></i> Reference & Rules
+          </h2>
+        </div>
+
+        <div id="theory-tabs-container" class="flex overflow-x-auto bg-gray-50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar"></div>
+        <div class="p-5 sm:p-6 flex-grow overflow-y-auto max-h-[60vh] lg:max-h-[calc(100vh-16rem)]" id="theory-container"></div>
+      </section>
+
+      <!-- RIGHT PANE: Exercises -->
+      <section class="lg:w-3/5 flex flex-col bg-white rounded-xl shadow-md border border-gray-200 relative w-full">
+        <div class="bg-brand-50 p-4 border-b border-brand-100 flex items-center justify-between flex-shrink-0 shadow-sm rounded-t-xl">
+          <h2 class="font-bold text-brand-900 text-lg flex items-center gap-2" id="exercise-title">
+            <i class="fa-solid fa-pen-nib text-brand-600"></i> Unit 40: Friendship
+          </h2>
+        </div>
+        
+        <div id="sub-tabs-container" class="flex overflow-x-auto bg-brand-50/50 border-b border-gray-200 px-4 pt-3 gap-1 flex-shrink-0 custom-scrollbar"></div>
+        <div class="p-4 sm:p-6 lg:p-8 flex-grow" id="exercises-container" style="padding-bottom: 6rem;"></div>
+
+        <!-- Global Exercise Controls -->
+        <div class="absolute bottom-0 w-full bg-white/95 backdrop-blur border-t p-4 flex justify-center items-center gap-4 rounded-b-xl shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)] z-20">
+          <button id="btn-reset" class="flex items-center gap-2 text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 font-medium px-6 py-2 rounded-lg transition-all shadow-sm">
+            <i class="fa-solid fa-rotate-right"></i> Reset All Progress
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // --- CONTENT DATA ---
+    const contentData = {
+      unit40: {
+        title: "Unit 40: Friendship",
+        theory: [
+          {
+            tabLabel: "Friendship Over a Lifetime",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">close friends</strong>: very good friends</p>
+                <p>• <strong class="text-brand-800">lifelong friends</strong>: friends for your whole life</p>
+                <p>• <strong class="text-brand-800">childhood friends</strong>: friends from when you were young</p>
+                <p>• <strong class="text-brand-800">friend for life</strong>: a friend you will never lose</p>
+                <p>• <strong class="text-brand-800">large circle of friends</strong>: many friends</p>
+                <p>• <strong class="text-brand-800">long-term relationship</strong>: a relationship lasting many years</p>
+                <p>• <strong class="text-brand-800">platonic relationships</strong>: relationships which are not romantic or sexual</p>
+                <p>• <strong class="text-brand-800">firm friends</strong>: very good and loyal friends</p>
+                <p>• <strong class="text-brand-800">casual acquaintances</strong>: people you know slightly</p>
+              </div>`
+          },
+          {
+            tabLabel: "Making & Losing Friends",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">on bad terms</strong>: having a bad relationship</p>
+                <p>• <strong class="text-brand-800">took the wrong way</strong>: misunderstood and was offended by</p>
+                <p>• <strong class="text-brand-800">heal the rift</strong>: end a serious disagreement</p>
+                <p>• <strong class="text-brand-800">heart-to-heart chat</strong>: an intimate and deeply honest conversation</p>
+                <p>• <strong class="text-brand-800">relationship breaks down</strong>: relationship fails/ends</p>
+                <p>• <strong class="text-brand-800">put some distance between</strong>: intentionally become less close</p>
+                <p>• <strong class="text-brand-800">cool off</strong>: become calmer</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "40.1 Complete",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Fill in the blanks with collocations.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. They have been ${generateInput({correct: ['firm']})} friends since they met at school.</p>
+                  <p>2. We've always had a purely ${generateInput({correct: ['platonic']})} relationship.</p>
+                  <p>3. I don't know her well; she's just a casual ${generateInput({correct: ['acquaintance']})}.</p>
+                  <p>4. They had a massive argument and are now on bad ${generateInput({correct: ['terms']})}.</p>
+                  <p>5. If you want to ${generateInput({correct: ['heal']})} the rift, you need to apologize.</p>
+                  <p>6. I didn't mean to insult you. I think you took it the wrong ${generateInput({correct: ['way']})}.</p>
+                  <p>7. If we don't fix this, the relationship will break ${generateInput({correct: ['down']})}.</p>
+                  <p>8. You should sit down and have a heart-to-heart ${generateInput({correct: ['chat', 'talk']})} with him.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "40.2 Flashcards",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center gap-3 border-b pb-3">Test your knowledge of relationship vocabulary.</h3>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                  ${generateFlashcard("1. A group of friends is often called a ____ of friends.", "circle")}
+                  ${generateFlashcard("2. If you meet someone and instantly know you will be friends forever, you've made a friend for ____.", "life")}
+                  ${generateFlashcard("3. To calm down after an argument is to let someone cool ____.", "off")}
+                  ${generateFlashcard("4. If a relationship lasts many years, it's called a long-____ relationship.", "term")}
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit41: {
+        title: "Unit 41: Youth and Age",
+        theory: [
+          {
+            tabLabel: "Childhood & Youth",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">newborn baby</strong>: baby that has just been born</p>
+                <p>• <strong class="text-brand-800">child prodigy</strong>: child who is extremely talented</p>
+                <p>• <strong class="text-brand-800">pander to his every whim</strong>: do every little thing he wants</p>
+                <p>• <strong class="text-brand-800">spoilt brat</strong>: badly behaved child who gets everything</p>
+                <p>• <strong class="text-brand-800">disaffected youth</strong>: young people who are unhappy with society</p>
+                <p>• <strong class="text-brand-800">juvenile delinquent</strong>: young person who commits crimes</p>
+                <p>• <strong class="text-brand-800">see the error of his ways</strong>: understand his mistakes</p>
+              </div>`
+          },
+          {
+            tabLabel: "Growing Up & Aging",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">stable environment</strong>: safe and secure environment</p>
+                <p>• <strong class="text-brand-800">take for granted</strong>: not appreciate someone/something</p>
+                <p>• <strong class="text-brand-800">leave home</strong>: move out of parents' house</p>
+                <p>• <strong class="text-brand-800">go through a midlife crisis</strong>: period of dissatisfaction in middle age</p>
+                <p>• <strong class="text-brand-800">senior citizen</strong>: polite term for an older person</p>
+                <p>• <strong class="text-brand-800">live to a ripe old age</strong>: live to be very old</p>
+                <p>• <strong class="text-brand-800">fall into the pattern of</strong>: naturally start doing something regularly</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "41.1 Match",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the collocations.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. The young criminal was sent to an institution for juvenile ${generateSelect({options: ['youth', 'delinquents', 'brats'], correct: 'delinquents'})}.</p>
+                  <p>2. He's behaving like a spoilt ${generateSelect({options: ['prodigy', 'whim', 'brat'], correct: 'brat'})}.</p>
+                  <p>3. It's important to provide a stable ${generateSelect({options: ['crisis', 'citizen', 'environment'], correct: 'environment'})} for a child.</p>
+                  <p>4. Many teenagers feel misunderstood and become disaffected ${generateSelect({options: ['youth', 'delinquents', 'brats'], correct: 'youth'})}.</p>
+                  <p>5. My father bought a sports car. I think he's going through a midlife ${generateSelect({options: ['crisis', 'age', 'whim'], correct: 'crisis'})}.</p>
+                  <p>6. It's a mistake to pander to a child's every ${generateSelect({options: ['whim', 'error', 'brat'], correct: 'whim'})}.</p>
+                  <p>7. Hopefully, he will eventually see the error of his ${generateSelect({options: ['ways', 'crimes', 'youth'], correct: 'ways'})}.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "41.2 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the collocation errors.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. She gave birth to a <span class="line-through text-red-500">freshborn</span> ${generateInput({correct: ['newborn']})} baby.</p>
+                  <p>2. Mozart was a child <span class="line-through text-red-500">genius</span> ${generateInput({correct: ['prodigy']})}.</p>
+                  <p>3. He expects to live to a <span class="line-through text-red-500">fruitful</span> ${generateInput({correct: ['ripe']})} old age.</p>
+                  <p>4. Don't take your parents for <span class="line-through text-red-500">sure</span> ${generateInput({correct: ['granted']})}.</p>
+                  <p>5. They offer discounts for <span class="line-through text-red-500">elder</span> ${generateInput({correct: ['senior']})} citizens.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit42: {
+        title: "Unit 42: Celebrities and Heroes",
+        theory: [
+          {
+            tabLabel: "Fame & Success",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">shoot to fame</strong>: become famous very quickly</p>
+                <p>• <strong class="text-brand-800">highly successful</strong>: very successful</p>
+                <p>• <strong class="text-brand-800">devoted following</strong>: very loyal fans</p>
+                <p>• <strong class="text-brand-800">make a guest appearance</strong>: make a short appearance in a show/event</p>
+                <p>• <strong class="text-brand-800">go on tour</strong>: travel around performing</p>
+                <p>• <strong class="text-brand-800">globally recognised</strong>: known all over the world</p>
+              </div>`
+          },
+          {
+            tabLabel: "Media & Attention",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">in the public eye</strong>: famous and written about in newspapers</p>
+                <p>• <strong class="text-brand-800">media attention</strong>: attention from newspapers, TV, etc.</p>
+                <p>• <strong class="text-brand-800">tabloid press</strong>: newspapers with small pages and lots of gossip</p>
+                <p>• <strong class="text-brand-800">hit the headlines</strong>: become front page news</p>
+                <p>• <strong class="text-brand-800">glowing tributes</strong>: highly praising words</p>
+                <p>• <strong class="text-brand-800">receive a standing ovation</strong>: audience stands and claps</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "42.1 Fill-in",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete the text with the correct words.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>After his viral video, the young singer managed to ${generateInput({correct: ['shoot']})} to fame almost overnight. He soon became a highly ${generateInput({correct: ['successful']})} recording artist with a ${generateInput({correct: ['devoted']})} following. Being constantly in the public ${generateInput({correct: ['eye']})} means dealing with a lot of media ${generateInput({correct: ['attention']})}, especially from the ${generateInput({correct: ['tabloid']})} press. Next week, he's scheduled to make a ${generateInput({correct: ['guest']})} appearance on a late-night talk show before he goes on ${generateInput({correct: ['tour']})} across Europe.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "42.2 Match",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Choose the correct collocation.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. The band ${generateSelect({options: ['knocked', 'hit', 'punched'], correct: 'hit'})} the headlines after their controversial interview.</p>
+                  <p>2. At the end of the play, the actors received a ${generateSelect({options: ['standing', 'glowing', 'devoted'], correct: 'standing'})} ovation.</p>
+                  <p>3. Following the director's death, many actors paid ${generateSelect({options: ['glowing', 'shining', 'bright'], correct: 'glowing'})} tributes to his work.</p>
+                  <p>4. The logo of that brand is ${generateSelect({options: ['globally', 'highly', 'devotedly'], correct: 'globally'})} recognised.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit43: {
+        title: "Unit 43: Criticising People",
+        theory: [
+          {
+            tabLabel: "Negative Attitudes",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">bone idle</strong>: extremely lazy</p>
+                <p>• <strong class="text-brand-800">attitude problem</strong>: a negative and uncooperative attitude</p>
+                <p>• <strong class="text-brand-800">slippery customer</strong>: someone who cannot be trusted</p>
+                <p>• <strong class="text-brand-800">mindless violence</strong>: violence with no purpose</p>
+                <p>• <strong class="text-brand-800">pick a fight</strong>: start a fight purposely</p>
+                <p>• <strong class="text-brand-800">have no respect for</strong>: lack of respect</p>
+              </div>`
+          },
+          {
+            tabLabel: "Causing Trouble",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">disruptive influence</strong>: someone who causes trouble and disrupts</p>
+                <p>• <strong class="text-brand-800">poison the atmosphere</strong>: create a negative or hostile mood</p>
+                <p>• <strong class="text-brand-800">take the flak</strong>: take the blame or criticism</p>
+                <p>• <strong class="text-brand-800">blame someone squarely</strong>: clearly and directly blame someone</p>
+                <p>• <strong class="text-brand-800">hold in contempt</strong>: despise someone</p>
+                <p>• <strong class="text-brand-800">shirk responsibilities</strong>: avoid doing what you should do</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "43.1 Fix Errors",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Correct the collocation errors.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. He is <span class="line-through text-red-500">stone</span> ${generateInput({correct: ['bone']})} idle and never does any work.</p>
+                  <p>2. Don't trust him; he's a very <span class="line-through text-red-500">sliding</span> ${generateInput({correct: ['slippery']})} customer.</p>
+                  <p>3. She has a real <span class="line-through text-red-500">behavior</span> ${generateInput({correct: ['attitude']})} problem.</p>
+                  <p>4. I will not accept the blame. I refuse to take the <span class="line-through text-red-500">fire</span> ${generateInput({correct: ['flak']})}.</p>
+                  <p>5. He is a <span class="line-through text-red-500">disturbing</span> ${generateInput({correct: ['disruptive']})} influence in the classroom.</p>
+                  <p>6. They committed acts of <span class="line-through text-red-500">brainless</span> ${generateInput({correct: ['mindless']})} violence.</p>
+                  <p>7. He's always trying to <span class="line-through text-red-500">choose</span> ${generateInput({correct: ['pick']})} a fight.</p>
+                  <p>8. His constant complaining manages to <span class="line-through text-red-500">pollute</span> ${generateInput({correct: ['poison']})} the atmosphere.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit44: {
+        title: "Unit 44: Personal Qualities",
+        theory: [
+          {
+            tabLabel: "Strong Qualities",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">fiercely independent</strong>: very independent</p>
+                <p>• <strong class="text-brand-800">supremely confident</strong>: extremely confident</p>
+                <p>• <strong class="text-brand-800">strictly honest</strong>: completely honest</p>
+                <p>• <strong class="text-brand-800">painfully shy</strong>: so shy it causes discomfort</p>
+                <p>• <strong class="text-brand-800">deeply committed</strong>: very dedicated</p>
+              </div>`
+          },
+          {
+            tabLabel: "Actions & Views",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">put others first</strong>: prioritize other people's needs</p>
+                <p>• <strong class="text-brand-800">hold strong views</strong>: have firm opinions</p>
+                <p>• <strong class="text-brand-800">take responsibilities seriously</strong>: be very responsible</p>
+                <p>• <strong class="text-brand-800">strong sense of duty</strong>: feeling of obligation</p>
+                <p>• <strong class="text-brand-800">keep your word</strong>: do what you promised</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "44.1 Choices",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Choose the correct intensifier or verb.</h3>
+                <div class="space-y-3 text-sm leading-8">
+                  <p>1. Even as a child, she was ${generateSelect({options: ['strongly', 'fiercely', 'heavily'], correct: 'fiercely'})} independent.</p>
+                  <p>2. He is ${generateSelect({options: ['painfully', 'badly', 'deeply'], correct: 'painfully'})} shy and hates speaking in public.</p>
+                  <p>3. A good nurse must be ${generateSelect({options: ['strictly', 'deeply', 'supremely'], correct: 'deeply'})} committed to their patients.</p>
+                  <p>4. It's important to ${generateSelect({options: ['make', 'keep', 'do'], correct: 'keep'})} your word once you make a promise.</p>
+                  <p>5. She always ${generateSelect({options: ['takes', 'puts', 'makes'], correct: 'puts'})} others first.</p>
+                  <p>6. Despite his young age, he is ${generateSelect({options: ['supremely', 'strictly', 'painfully'], correct: 'supremely'})} confident.</p>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit45: {
+        title: "Unit 45: Character & Behaviour",
+        theory: [
+          {
+            tabLabel: "Personality Traits",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">bear a striking resemblance to</strong>: look very much like</p>
+                <p>• <strong class="text-brand-800">boost your confidence</strong>: make you feel more confident</p>
+                <p>• <strong class="text-brand-800">burst with energy</strong>: be very energetic</p>
+                <p>• <strong class="text-brand-800">forthright manner</strong>: saying what you think directly</p>
+                <p>• <strong class="text-brand-800">have a lot of admirable qualities</strong>: have lots of good points</p>
+                <p>• <strong class="text-brand-800">strong points</strong>: best characteristics</p>
+              </div>`
+          },
+          {
+            tabLabel: "Behaviour",
+            html: `
+              <div class="space-y-3 text-sm text-gray-700">
+                <p>• <strong class="text-brand-800">perfectly friendly</strong>: very friendly</p>
+                <p>• <strong class="text-brand-800">open hostility</strong>: obvious hatred or anger</p>
+                <p>• <strong class="text-brand-800">unacceptable behaviour</strong>: behaviour that cannot be tolerated</p>
+                <p>• <strong class="text-brand-800">attractive qualities</strong>: nice traits in a person</p>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "45.3 Dialogue",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete this conversation so that Ola always agrees with Zoë.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. Zoë: Tom looks a bit like Brad Pitt, doesn't he?<br>
+                     Ola: Yes, he does. He ${generateInput({correct: ['bears a striking resemblance to', 'bears a striking resemblance']})} him.</p>
+                  
+                  <p>2. Zoë: And he's very good at making you feel more confident, isn't he?<br>
+                     Ola: Yes, he's great at ${generateInput({correct: ['boosting your confidence']})}.</p>
+                  
+                  <p>3. Zoë: Though of course he does say what he thinks directly to you.<br>
+                     Ola: Yes, he sometimes has a rather ${generateInput({correct: ['forthright manner']})}.</p>
+                  
+                  <p>4. Zoë: Me too. In fact, I think that it might be one of his best characteristics.<br>
+                     Ola: Yes, you could say it is one of his ${generateInput({correct: ['strong points']})}.</p>
+                  
+                  <p>5. Zoë: Well, he has a lot of good points.<br>
+                     Ola: Yes, I'd certainly agree that he ${generateInput({correct: ['has a lot of admirable qualities']})}.</p>
+                  
+                  <p>6. Zoë: He's very energetic, for example.<br>
+                     Ola: Yes, I love the way he's always ${generateInput({correct: ['bursting with energy']})}. It's very attractive.</p>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "45.4 Form words",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 border-b pb-3">Complete each sentence using the word in brackets in the appropriate form.</h3>
+                <div class="space-y-4 text-sm leading-8">
+                  <p>1. I don't find Emily unfriendly at all. She is always ${generateInput({correct: ['perfectly']})} friendly towards me. (PERFECT)</p>
+                  <p>2. Can you see how Holly is looking at him with open ${generateInput({correct: ['hostility']})}? (HOSTILE)</p>
+                  <p>3. I refuse to put up with such ${generateInput({correct: ['unacceptable']})} behaviour. (ACCEPT)</p>
+                  <p>4. He displays a lot more ${generateInput({correct: ['attractive']})} qualities than his brother does. (ATTRACT)</p>
+                </div>
+              </div>`
+          }
+        ]
+      }
+    };
+
+    // --- HTML GENERATORS ---
+    
+    function generateInput({ correct, placeholder = "type here" }) {
+      const correctStr = JSON.stringify(correct).replace(/"/g, '&quot;');
+      const firstAnswer = correct[0];
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <input type="text" class="exercise-input border-b-2 outline-none px-2 py-1 transition-all duration-200 w-36 sm:w-48 text-center font-bold text-brand-900 border-gray-300 focus:border-brand-500 focus:bg-brand-50 bg-transparent rounded-t-sm" data-correct="${correctStr}" placeholder="${placeholder}" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <span class="feedback-icon absolute -right-6 top-1.5 text-lg drop-shadow-sm flex items-center justify-center"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${firstAnswer}</div>
+        </div>
+      `;
+    }
+
+    function generateSelect({ options, correct }) {
+      const optionsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+      return `
+        <div class="inline-block relative m-1 exercise-component align-middle">
+          <select class="exercise-select border-b-2 outline-none px-2 py-1 appearance-none bg-transparent font-bold text-brand-900 text-center pr-6 cursor-pointer transition-all duration-200 border-gray-300 focus:border-brand-500 focus:bg-brand-50 rounded-t-sm max-w-[200px] text-ellipsis" data-correct="${correct}">
+            <option value="" disabled selected>select...</option>
+            ${optionsHtml}
+          </select>
+          <span class="feedback-icon absolute -right-2 top-1.5 text-lg drop-shadow-sm flex items-center justify-center pointer-events-none"></span>
+          <div class="answer-tooltip absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded whitespace-nowrap z-30 hidden transition-opacity duration-200 text-xs">${correct}</div>
+        </div>
+      `;
+    }
+
+    function generateFlashcard(question, answer) {
+      return `
+        <div class="flashcard p-4 border rounded-xl cursor-pointer transition-all duration-300 bg-white border-gray-200 hover:border-brand-300 hover:shadow-md select-none group relative overflow-hidden">
+          <div class="flex justify-between items-start pointer-events-none relative z-10">
+            <p class="font-medium text-gray-800 leading-snug group-hover:text-brand-900 transition-colors text-sm pr-12">${question}</p>
+            <span class="status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors">Reveal</span>
+          </div>
+          <div class="answer-content hidden mt-3 pt-3 border-t border-brand-200 text-brand-700 font-bold flex items-center gap-2 pointer-events-none relative z-10 text-sm">
+            <i class="fa-solid fa-check-circle text-brand-500"></i> ${answer}
+          </div>
+          <div class="absolute inset-0 bg-brand-50 transform scale-y-0 origin-bottom transition-transform duration-300 ease-out z-0 bg-highlight"></div>
+        </div>
+      `;
+    }
+
+    // --- STATE AND LOGIC ---
+    let currentUnit = 'unit40';
+
+    // Elements
+    const tabNav = document.getElementById('tab-nav');
+    const theoryContainer = document.getElementById('theory-container');
+    const theoryTabsContainer = document.getElementById('theory-tabs-container');
+    const exercisesContainer = document.getElementById('exercises-container');
+    const subTabsContainer = document.getElementById('sub-tabs-container');
+    const exerciseTitle = document.getElementById('exercise-title');
+    const btnReset = document.getElementById('btn-reset');
+
+    // Generate Main Tabs dynamically
+    Object.keys(contentData).forEach(unitId => {
+      const btn = document.createElement('button');
+      btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+      btn.dataset.target = unitId;
+      btn.textContent = `Unit ${unitId.replace('unit', '')}`;
+      tabNav.appendChild(btn);
+    });
+    
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    function loadUnit(unitId) {
+      currentUnit = unitId;
+      
+      tabButtons.forEach(btn => {
+        if (btn.dataset.target === unitId) {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all bg-white text-brand-900 shadow border-b-2 border-brand-500";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+        }
+      });
+
+      const data = contentData[unitId];
+      exerciseTitle.innerHTML = `<i class="fa-solid fa-pen-nib text-brand-600"></i> ${data.title}`;
+      
+      theoryTabsContainer.innerHTML = '';
+      theoryContainer.innerHTML = '';
+      subTabsContainer.innerHTML = '';
+      exercisesContainer.innerHTML = '';
+
+      data.theory.forEach((th, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap";
+        tabBtn.textContent = th.tabLabel;
+        tabBtn.onclick = () => switchTheoryTab(index);
+        theoryTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "theory-tab-content hidden"; 
+        wrapper.innerHTML = th.html;
+        theoryContainer.appendChild(wrapper);
+      });
+
+      data.exercises.forEach((ex, index) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 whitespace-nowrap flex items-center gap-2";
+        tabBtn.innerHTML = `${ex.tabLabel} <span class="hidden tab-score-badge bg-brand-100 text-brand-700 text-[10px] px-1.5 py-0.5 rounded-full"></span>`;
+        tabBtn.onclick = () => switchSubTab(index);
+        subTabsContainer.appendChild(tabBtn);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "exercise-tab-content hidden"; 
+        wrapper.innerHTML = ex.html;
+        wrapper.dataset.tabIndex = index;
+        exercisesContainer.appendChild(wrapper);
+      });
+
+      const blocks = exercisesContainer.querySelectorAll('.exercise-block');
+      blocks.forEach(block => {
+        if (block.querySelectorAll('.exercise-input, .exercise-select').length > 0) {
+          const controlDiv = document.createElement('div');
+          controlDiv.className = "mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100 pt-4 bg-gray-50/50 -mx-5 -mb-5 px-5 py-4 rounded-b-xl";
+          
+          const scoreDisplay = document.createElement('div');
+          scoreDisplay.className = "score-display font-bold text-lg text-brand-700 opacity-0 transition-opacity flex items-center gap-2";
+          scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text"></span>`;
+
+          const rightControls = document.createElement('div');
+          rightControls.className = "flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto";
+
+          const warningSpan = document.createElement('span');
+          warningSpan.className = "text-red-500 text-sm font-bold hidden flex items-center gap-1 warning-msg drop-shadow-sm";
+          warningSpan.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Fill all blanks!';
+          
+          const checkBtn = document.createElement('button');
+          checkBtn.className = "w-full sm:w-auto flex items-center justify-center gap-2 font-bold px-6 py-2.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-all shadow-md hover:shadow-lg active:scale-95";
+          checkBtn.innerHTML = '<i class="fa-solid fa-clipboard-check"></i> Check Answers';
+          checkBtn.onclick = () => validateExerciseBlock(block, warningSpan, scoreDisplay);
+          
+          rightControls.appendChild(warningSpan);
+          rightControls.appendChild(checkBtn);
+          
+          controlDiv.appendChild(scoreDisplay);
+          controlDiv.appendChild(rightControls);
+          block.appendChild(controlDiv);
+        }
+      });
+
+      setupFlashcards();
+
+      if (data.theory.length > 0) switchTheoryTab(0);
+      if (data.exercises.length > 0) switchSubTab(0);
+    }
+
+    function switchTheoryTab(activeIndex) {
+      const btns = document.querySelectorAll('.theory-tab-btn');
+      const contents = document.querySelectorAll('.theory-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap";
+        } else {
+          btn.className = "theory-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function switchSubTab(activeIndex) {
+      const btns = document.querySelectorAll('.sub-tab-btn');
+      const contents = document.querySelectorAll('.exercise-tab-content');
+
+      btns.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-white text-brand-700 border-gray-200 shadow-[0_-2px_4px_rgba(0,0,0,0.02)] relative top-[1px] z-10 cursor-default whitespace-nowrap flex items-center gap-2";
+        } else {
+          btn.className = "sub-tab-btn px-4 py-2 text-sm font-bold rounded-t-lg transition-colors border border-b-0 bg-transparent text-gray-500 border-transparent hover:bg-gray-100 hover:text-gray-700 cursor-pointer whitespace-nowrap flex items-center gap-2";
+        }
+      });
+
+      contents.forEach((content, idx) => {
+        if (idx === activeIndex) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function validateExerciseBlock(block, warningSpan, scoreDisplay) {
+      const inputs = block.querySelectorAll('.exercise-input');
+      const selects = block.querySelectorAll('.exercise-select');
+      const elements = [...inputs, ...selects];
+      
+      if (elements.length === 0) return;
+
+      let allFilled = true;
+      elements.forEach(el => {
+        if(el.value.trim() === '') {
+          allFilled = false;
+          el.classList.add('input-empty-error');
+        } else {
+          el.classList.remove('input-empty-error');
+        }
+      });
+
+      if (!allFilled) {
+        warningSpan.classList.remove('hidden', 'shake');
+        void warningSpan.offsetWidth;
+        warningSpan.classList.add('shake');
+        return;
+      }
+
+      warningSpan.classList.add('hidden');
+      let correctCount = 0;
+
+      const processElement = (el, isSelect) => {
+        const val = el.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const parent = el.closest('.exercise-component');
+        const iconContainer = parent.querySelector('.feedback-icon');
+        const tooltip = parent.querySelector('.answer-tooltip');
+        
+        el.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        iconContainer.innerHTML = '';
+        tooltip.classList.add('hidden');
+
+        let isCorrect = false;
+
+        if (isSelect) {
+          isCorrect = (val === el.dataset.correct.toLowerCase());
+        } else {
+          const correctAnswersArray = JSON.parse(el.dataset.correct.replace(/&quot;/g, '"'));
+          isCorrect = correctAnswersArray.some(ans => ans.toLowerCase() === val);
+        }
+
+        if (isCorrect) {
+          el.classList.add('input-correct');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-check text-brand-500 bg-white rounded-full leading-none"></i>';
+          correctCount++;
+        } else {
+          el.classList.add('input-incorrect');
+          iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500 bg-white rounded-full leading-none"></i>';
+          tooltip.classList.remove('hidden'); 
+        }
+      };
+
+      inputs.forEach(el => processElement(el, false));
+      selects.forEach(el => processElement(el, true));
+
+      const total = elements.length;
+      scoreDisplay.querySelector('.score-text').textContent = `${correctCount} / ${total} Correct`;
+      scoreDisplay.classList.remove('opacity-0');
+      
+      if (correctCount === total) {
+        scoreDisplay.classList.remove('text-brand-700');
+        scoreDisplay.classList.add('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-crown text-amber-500"></i> <span class="score-text text-brand-600">Perfect! ${correctCount}/${total}</span>`;
+      } else {
+        scoreDisplay.classList.add('text-brand-700');
+        scoreDisplay.classList.remove('text-brand-600', 'scale-105');
+        scoreDisplay.innerHTML = `<i class="fa-solid fa-ranking-star"></i> <span class="score-text">${correctCount} / ${total} Correct</span>`;
+      }
+
+      const parentTabContent = block.closest('.exercise-tab-content');
+      if (parentTabContent) {
+        const tabIndex = parentTabContent.dataset.tabIndex;
+        const badge = subTabsContainer.querySelectorAll('.tab-score-badge')[tabIndex];
+        if (badge) {
+          badge.textContent = `${correctCount}/${total}`;
+          badge.classList.remove('hidden');
+          if (correctCount === total) {
+             badge.classList.replace('bg-brand-100', 'bg-brand-500');
+             badge.classList.replace('text-brand-700', 'text-white');
+          } else {
+             badge.classList.replace('bg-brand-500', 'bg-brand-100');
+             badge.classList.replace('text-white', 'text-brand-700');
+          }
+        }
+      }
+    }
+
+    function setupFlashcards() {
+      const flashcards = exercisesContainer.querySelectorAll('.flashcard');
+      flashcards.forEach(card => {
+        card.addEventListener('click', function() {
+          const content = this.querySelector('.answer-content');
+          const badge = this.querySelector('.status-badge');
+          const bgHighlight = this.querySelector('.bg-highlight');
+          
+          if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            this.classList.replace('border-gray-200', 'border-brand-300');
+            bgHighlight.classList.replace('scale-y-0', 'scale-y-100');
+            badge.textContent = 'Hide';
+            badge.className = "status-badge absolute top-0 right-0 text-[10px] text-brand-700 uppercase tracking-wider font-bold bg-brand-200 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+          } else {
+            content.classList.add('hidden');
+            this.classList.replace('border-brand-300', 'border-gray-200');
+            bgHighlight.classList.replace('scale-y-100', 'scale-y-0');
+            badge.textContent = 'Reveal';
+            badge.className = "status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+          }
+        });
+      });
+    }
+
+    function resetAllExercises() {
+      if(confirm("Clear all your progress for this unit?")) {
+        const inputs = exercisesContainer.querySelectorAll('.exercise-input');
+        const selects = exercisesContainer.querySelectorAll('.exercise-select');
+        const components = exercisesContainer.querySelectorAll('.exercise-component');
+        const warnings = exercisesContainer.querySelectorAll('.warning-msg');
+        const scores = exercisesContainer.querySelectorAll('.score-display');
+        const badges = subTabsContainer.querySelectorAll('.tab-score-badge');
+        
+        inputs.forEach(input => {
+          input.value = '';
+          input.disabled = false;
+          input.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+        
+        selects.forEach(select => {
+          select.value = '';
+          select.disabled = false;
+          select.classList.remove('input-correct', 'input-incorrect', 'input-empty-error');
+        });
+
+        components.forEach(parent => {
+          parent.querySelector('.feedback-icon').innerHTML = '';
+          parent.querySelector('.answer-tooltip').classList.add('hidden');
+        });
+
+        warnings.forEach(w => w.classList.add('hidden'));
+        scores.forEach(s => s.classList.add('opacity-0'));
+        badges.forEach(b => {
+          b.classList.add('hidden');
+          b.textContent = '';
+        });
+
+        const flashcards = exercisesContainer.querySelectorAll('.flashcard');
+        flashcards.forEach(card => {
+          const content = card.querySelector('.answer-content');
+          const badge = card.querySelector('.status-badge');
+          const bgHighlight = card.querySelector('.bg-highlight');
+          
+          content.classList.add('hidden');
+          card.classList.replace('border-brand-300', 'border-gray-200');
+          if(bgHighlight) bgHighlight.classList.replace('scale-y-100', 'scale-y-0');
+          badge.textContent = 'Reveal';
+          badge.className = "status-badge absolute top-0 right-0 text-[10px] text-gray-500 uppercase tracking-wider font-bold bg-gray-100 px-2 py-1 rounded ml-2 shrink-0 transition-colors";
+        });
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => loadUnit(btn.dataset.target));
+    });
+
+    btnReset.addEventListener('click', resetAllExercises);
+
+    exercisesContainer.addEventListener('input', (e) => {
+      if (e.target.classList.contains('exercise-input') || e.target.classList.contains('exercise-select')) {
+        e.target.classList.remove('input-empty-error', 'input-incorrect');
+        const parent = e.target.closest('.exercise-component');
+        parent.querySelector('.feedback-icon').innerHTML = '';
+        parent.querySelector('.answer-tooltip').classList.add('hidden');
+        
+        const block = e.target.closest('.exercise-block');
+        if (block) {
+          const warning = block.querySelector('.warning-msg');
+          if (warning) warning.classList.add('hidden');
+        }
+      }
+    });
+
+    loadUnit('unit40');
+  </script>
+</body>
+</html>
