@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Collocations | Master English Word Combinations</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Hero animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-subtitle {
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+
+    .hero-btn {
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    /* Feature cards hover effect */
+    .feature-card {
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.1);
+    }
+
+    /* Lesson card animation */
+    .lesson-card {
+      transition: all 0.3s ease;
+    }
+
+    .lesson-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.15);
+    }
+
+    /* Stats counter animation */
+    @keyframes countUp {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .stat-item {
+      animation: countUp 0.6s ease-out;
+    }
+
+    /* Pulse animation */
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+      }
+    }
+
+    .pulse-glow {
+      animation: pulse-glow 2s infinite;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Section divider */
+    .section-divider {
+      background: linear-gradient(90deg, transparent, #10b981, transparent);
+      height: 2px;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans selection:bg-brand-200">
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-3">
+          <div class="bg-brand-500 p-2 rounded-lg text-white">
+            <i class="fa-solid fa-layer-group text-xl"></i>
+          </div>
+          <span class="font-bold text-xl gradient-text">Advanced Collocations</span>
+        </div>
+        <a href="#lessons" class="bg-brand-600 text-white px-6 py-2 rounded-lg hover:bg-brand-700 transition-colors font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-book"></i> Start Learning
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white py-20 sm:py-32 relative overflow-hidden">
+    <!-- Background decorative elements -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute top-10 left-10 w-72 h-72 bg-brand-300 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-400 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center space-y-8">
+        <h1 class="hero-title text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
+          Master Advanced <span class="text-brand-300">Collocations</span>
+        </h1>
+        
+        <p class="hero-subtitle text-xl sm:text-2xl text-brand-100 max-w-3xl mx-auto leading-relaxed">
+          Learn how native speakers combine words naturally. Improve your English fluency through interactive, self-paced lessons covering essential collocations.
+        </p>
+
+        <div class="hero-btn flex flex-col sm:flex-row gap-4 justify-center pt-6">
+          <a href="#lessons" class="bg-white text-brand-900 px-8 py-4 rounded-lg hover:bg-brand-50 transition-all font-bold text-lg shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-play"></i> Begin Your Journey
+          </a>
+          <a href="#about" class="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-brand-800 transition-all font-bold text-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-circle-info"></i> Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="bg-white py-16 border-b border-brand-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div class="stat-item text-center">
+          <div class="text-5xl font-bold gradient-text mb-3">8</div>
+          <p class="text-gray-600 text-lg">Comprehensive Units</p>
+          <p class="text-sm text-gray-500 mt-1">From basics to advanced concepts</p>
+        </div>
+        <div class="stat-item text-center">
+          <div class="text-5xl font-bold gradient-text mb-3">100+</div>
+          <p class="text-gray-600 text-lg">Interactive Exercises</p>
+          <p class="text-sm text-gray-500 mt-1">Match, correct, and master</p>
+        </div>
+        <div class="stat-item text-center">
+          <div class="text-5xl font-bold gradient-text mb-3">∞</div>
+          <p class="text-gray-600 text-lg">Self-Paced Learning</p>
+          <p class="text-sm text-gray-500 mt-1">Learn at your own pace</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 sm:py-32">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl sm:text-5xl font-bold mb-4">What are Collocations?</h2>
+        <div class="section-divider mx-auto w-24 mb-6"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Collocations are words that are frequently used together in natural English. They're essential for sounding native-like and avoiding awkward phrases.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <div class="feature-card bg-white p-6 rounded-xl border-2 border-brand-100 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="bg-brand-100 p-3 rounded-lg">
+                <i class="fa-solid fa-check-circle text-brand-600 text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Sound More Natural</h3>
+                <p class="text-gray-600">Native speakers use specific word combinations. Learn them to speak fluently and naturally.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-card bg-white p-6 rounded-xl border-2 border-brand-100 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="bg-brand-100 p-3 rounded-lg">
+                <i class="fa-solid fa-lightbulb text-brand-600 text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Expand Your Vocabulary</h3>
+                <p class="text-gray-600">Learn synonyms and alternatives instead of repeating basic words like "very" or "good".</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-card bg-white p-6 rounded-xl border-2 border-brand-100 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="bg-brand-100 p-3 rounded-lg">
+                <i class="fa-solid fa-graduation-cap text-brand-600 text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Excel in Exams</h3>
+                <p class="text-gray-600">Advanced collocation knowledge significantly boosts exam scores in IELTS, TOEFL, and other standardized tests.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-100 to-brand-50 p-8 rounded-2xl border-2 border-brand-200">
+          <h3 class="font-bold text-2xl mb-6 text-brand-900">Examples of Collocations</h3>
+          <div class="space-y-4">
+            <div class="bg-white p-4 rounded-lg border-l-4 border-brand-500">
+              <p class="text-sm text-gray-500 mb-1">Instead of saying:</p>
+              <p class="font-semibold text-gray-600">❌ "do a mistake"</p>
+              <p class="text-sm text-gray-500 mt-2 mb-1">Say:</p>
+              <p class="font-bold text-brand-700">✓ "make a mistake"</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg border-l-4 border-brand-500">
+              <p class="text-sm text-gray-500 mb-1">Instead of:</p>
+              <p class="font-semibold text-gray-600">❌ "very good"</p>
+              <p class="text-sm text-gray-500 mt-2 mb-1">Say:</p>
+              <p class="font-bold text-brand-700">✓ "of great importance"</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg border-l-4 border-brand-500">
+              <p class="text-sm text-gray-500 mb-1">Instead of:</p>
+              <p class="font-semibold text-gray-600">❌ "yellow hair"</p>
+              <p class="text-sm text-gray-500 mt-2 mb-1">Say:</p>
+              <p class="font-bold text-brand-700">✓ "blond hair"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lessons Section -->
+  <section id="lessons" class="py-20 sm:py-32 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl sm:text-5xl font-bold mb-4">Available Lessons</h2>
+        <div class="section-divider mx-auto w-24 mb-6"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Each lesson includes theory sections, interactive exercises, and self-checking. Click on any lesson to start learning!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Lesson 1 -->
+        <a href="1%20-%20learning%20about%20collocations%20-%20advanced.html" class="lesson-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border-2 border-transparent hover:border-brand-300">
+          <div class="bg-gradient-to-r from-brand-500 to-brand-600 h-24 flex items-center justify-center text-white">
+            <i class="fa-solid fa-book-bookmark text-5xl opacity-30"></i>
+          </div>
+          <div class="p-6">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">Unit 1</div>
+            <h3 class="font-bold text-xl text-gray-900 mb-2">Learning About Collocations</h3>
+            <p class="text-gray-600 mb-4">Discover what collocations are, why they matter, and explore different types with real examples.</p>
+            <div class="flex items-center gap-2 text-brand-600 font-semibold">
+              <span>Start Learning</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lesson 2 -->
+        <a href="2%20-%20varieties%20of%20collocations%20-%20advanced.html" class="lesson-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border-2 border-transparent hover:border-brand-300">
+          <div class="bg-gradient-to-r from-brand-500 to-brand-600 h-24 flex items-center justify-center text-white">
+            <i class="fa-solid fa-layer-group text-5xl opacity-30"></i>
+          </div>
+          <div class="p-6">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">Unit 2</div>
+            <h3 class="font-bold text-xl text-gray-900 mb-2">Varieties of Collocations</h3>
+            <p class="text-gray-600 mb-4">Understand strong, fixed, and weak collocations. Master flashcards and rewrite exercises.</p>
+            <div class="flex items-center gap-2 text-brand-600 font-semibold">
+              <span>Start Learning</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lesson 3 -->
+        <a href="3%20-%20work%20%26%20study%20-%20advanced.html" class="lesson-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border-2 border-transparent hover:border-brand-300">
+          <div class="bg-gradient-to-r from-brand-500 to-brand-600 h-24 flex items-center justify-center text-white">
+            <i class="fa-solid fa-briefcase text-5xl opacity-30"></i>
+          </div>
+          <div class="p-6">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">Unit 3</div>
+            <h3 class="font-bold text-xl text-gray-900 mb-2">Work & Study</h3>
+            <p class="text-gray-600 mb-4">Learn essential collocations related to professional and academic contexts.</p>
+            <div class="flex items-center gap-2 text-brand-600 font-semibold">
+              <span>Start Learning</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lesson 4 -->
+        <a href="4%20-%20leisure%20%26%20lifestyle%20-%20advanced.html" class="lesson-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border-2 border-transparent hover:border-brand-300">
+          <div class="bg-gradient-to-r from-brand-500 to-brand-600 h-24 flex items-center justify-center text-white">
+            <i class="fa-solid fa-heart text-5xl opacity-30"></i>
+          </div>
+          <div class="p-6">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">Unit 4</div>
+            <h3 class="font-bold text-xl text-gray-900 mb-2">Leisure & Lifestyle</h3>
+            <p class="text-gray-600 mb-4">Master collocations for hobbies, entertainment, health, and daily activities.</p>
+            <div class="flex items-center gap-2 text-brand-600 font-semibold">
+              <span>Start Learning</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lesson 5 -->
+        <a href="5%20-%20the%20modern%20world%20-%20advanced.html" class="lesson-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border-2 border-transparent hover:border-brand-300">
+          <div class="bg-gradient-to-r from-brand-500 to-brand-600 h-24 flex items-center justify-center text-white">
+            <i class="fa-solid fa-globe text-5xl opacity-30"></i>
+          </div>
+          <div class="p-6">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">Unit 5</div>
+            <h3 class="font-bold text-xl text-gray-900 mb-2">The Modern World</h3>
+            <p class="text-gray-600 mb-4">Explore contemporary collocations for technology, society, and global topics.</p>
+            <div class="flex items-center gap-2 text-brand-600 font-semibold">
+              <span>Start Learning</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lesson 6 -->
+        <a href="6%20-%20people%20-%20advanced.html" class="lesson-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border-2 border-transparent hover:border-brand-300">
+          <div class="bg-gradient-to-r from-brand-500 to-brand-600 h-24 flex items-center justify-center text-white">
+            <i class="fa-solid fa-people-group text-5xl opacity-30"></i>
+          </div>
+          <div class="p-6">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">Unit 6</div>
+            <h3 class="font-bold text-xl text-gray-900 mb-2">People</h3>
+            <p class="text-gray-600 mb-4">Learn collocations for describing people, relationships, and human interactions.</p>
+            <div class="flex items-center gap-2 text-brand-600 font-semibold">
+              <span>Start Learning</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lesson 7 -->
+        <a href="7%20-%20basic%20concepts%20-%20advanced.html" class="lesson-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border-2 border-transparent hover:border-brand-300">
+          <div class="bg-gradient-to-r from-brand-500 to-brand-600 h-24 flex items-center justify-center text-white">
+            <i class="fa-solid fa-lightbulb text-5xl opacity-30"></i>
+          </div>
+          <div class="p-6">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">Unit 7</div>
+            <h3 class="font-bold text-xl text-gray-900 mb-2">Basic Concepts</h3>
+            <p class="text-gray-600 mb-4">Strengthen your foundation with essential concepts and their common collocations.</p>
+            <div class="flex items-center gap-2 text-brand-600 font-semibold">
+              <span>Start Learning</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lesson 8 -->
+        <a href="8%20-%20functions%20-%20advanced.html" class="lesson-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border-2 border-transparent hover:border-brand-300">
+          <div class="bg-gradient-to-r from-brand-500 to-brand-600 h-24 flex items-center justify-center text-white">
+            <i class="fa-solid fa-cogs text-5xl opacity-30"></i>
+          </div>
+          <div class="p-6">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">Unit 8</div>
+            <h3 class="font-bold text-xl text-gray-900 mb-2">Functions</h3>
+            <p class="text-gray-600 mb-4">Master collocations related to actions, purposes, and practical language functions.</p>
+            <div class="flex items-center gap-2 text-brand-600 font-semibold">
+              <span>Start Learning</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 sm:py-32">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl sm:text-5xl font-bold mb-4">Why Choose This Course?</h2>
+        <div class="section-divider mx-auto w-24 mb-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="feature-card bg-white p-8 rounded-xl border-2 border-brand-100 shadow-sm text-center">
+          <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-laptop text-brand-600 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-xl text-gray-900 mb-3">Interactive Learning</h3>
+          <p class="text-gray-600">Engage with matching exercises, error corrections, and flashcards. Get immediate feedback on your answers.</p>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl border-2 border-brand-100 shadow-sm text-center">
+          <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-chart-line text-brand-600 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-xl text-gray-900 mb-3">Track Progress</h3>
+          <p class="text-gray-600">See your performance with scoring badges and progress indicators. Monitor your improvement across all units.</p>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl border-2 border-brand-100 shadow-sm text-center">
+          <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-mobile-screen text-brand-600 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-xl text-gray-900 mb-3">Mobile Friendly</h3>
+          <p class="text-gray-600">Learn on any device—desktop, tablet, or phone. Access your lessons anytime, anywhere.</p>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl border-2 border-brand-100 shadow-sm text-center">
+          <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-infinity text-brand-600 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-xl text-gray-900 mb-3">Self-Paced</h3>
+          <p class="text-gray-600">No deadlines or pressure. Learn at your own pace, review concepts as many times as you need.</p>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl border-2 border-brand-100 shadow-sm text-center">
+          <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-book text-brand-600 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-xl text-gray-900 mb-3">Comprehensive Content</h3>
+          <p class="text-gray-600">From fundamentals to advanced topics, covering real-world usage and exam preparation needs.</p>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl border-2 border-brand-100 shadow-sm text-center">
+          <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-star text-brand-600 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-xl text-gray-900 mb-3">Expert Curated</h3>
+          <p class="text-gray-600">Content designed by English language specialists to match international standards and real usage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="bg-gradient-to-r from-brand-600 to-brand-700 text-white py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl sm:text-5xl font-bold mb-6">Ready to Master Collocations?</h2>
+      <p class="text-xl text-brand-100 mb-8 max-w-2xl mx-auto">
+        Start your journey today and transform the way you speak and write English. All lessons are free and available now!
+      </p>
+      <a href="#lessons" class="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-4 rounded-lg hover:bg-brand-50 transition-all font-bold text-lg shadow-lg hover:shadow-xl">
+        <i class="fa-solid fa-play"></i> Begin Learning Now
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="bg-brand-500 p-2 rounded-lg text-white">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span class="font-bold text-white">Advanced Collocations</span>
+          </div>
+          <p class="text-sm">Master English word combinations with interactive lessons and exercises.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">Lessons</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="1%20-%20learning%20about%20collocations%20-%20advanced.html" class="hover:text-brand-400 transition">Unit 1: Intro</a></li>
+            <li><a href="2%20-%20varieties%20of%20collocations%20-%20advanced.html" class="hover:text-brand-400 transition">Unit 2: Varieties</a></li>
+            <li><a href="3%20-%20work%20%26%20study%20-%20advanced.html" class="hover:text-brand-400 transition">Unit 3: Work & Study</a></li>
+            <li><a href="4%20-%20leisure%20%26%20lifestyle%20-%20advanced.html" class="hover:text-brand-400 transition">Unit 4: Leisure</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">More</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="5%20-%20the%20modern%20world%20-%20advanced.html" class="hover:text-brand-400 transition">Unit 5: Modern World</a></li>
+            <li><a href="6%20-%20people%20-%20advanced.html" class="hover:text-brand-400 transition">Unit 6: People</a></li>
+            <li><a href="7%20-%20basic%20concepts%20-%20advanced.html" class="hover:text-brand-400 transition">Unit 7: Concepts</a></li>
+            <li><a href="8%20-%20functions%20-%20advanced.html" class="hover:text-brand-400 transition">Unit 8: Functions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">Connect</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://github.com/NeoTetsuya/Collocations-Advanced" class="hover:text-brand-400 transition flex items-center gap-2"><i class="fa-brands fa-github"></i> GitHub Repository</a></li>
+            <li class="text-gray-500">Open-source educational content</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        <p>&copy; 2026 Advanced Collocations. Free and open-source English learning resource.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
