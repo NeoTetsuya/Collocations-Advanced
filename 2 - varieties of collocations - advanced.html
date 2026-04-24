@@ -129,9 +129,7 @@
         <h1 class="text-2xl font-bold tracking-tight">Varieties of Collocations <span class="font-light opacity-80 text-lg hidden sm:inline">| Self-Study</span></h1>
       </div>
       <nav class="flex bg-brand-800 rounded-lg p-1 overflow-x-auto w-full md:w-auto shadow-inner custom-scrollbar" id="tab-nav">
-        <button data-target="unit6" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all bg-white text-brand-900 shadow border-b-2 border-brand-500">Unit 6: Metaphor</button>
-        <button data-target="unit7" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 7: Adverbs</button>
-        <button data-target="unit10" class="tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent">Unit 10: Phrasal Verbs</button>
+        <!-- Tabs dynamically injected here to keep HTML tidy -->
       </nav>
     </div>
   </header>
@@ -162,7 +160,7 @@
       <section class="lg:w-3/5 flex flex-col bg-white rounded-xl shadow-md border border-gray-200 relative w-full">
         <div class="bg-brand-50 p-4 border-b border-brand-100 flex items-center justify-between flex-shrink-0 shadow-sm rounded-t-xl">
           <h2 class="font-bold text-brand-900 text-lg flex items-center gap-2" id="exercise-title">
-            <i class="fa-solid fa-pen-nib text-brand-600"></i> Unit 6: Metaphor
+            <i class="fa-solid fa-pen-nib text-brand-600"></i> Unit 4: Register
           </h2>
         </div>
         
@@ -189,6 +187,92 @@
   <script>
     // --- CONTENT DATA ---
     const contentData = {
+      unit4: {
+        title: "Unit 4: Register",
+        theory: [
+          {
+            tabLabel: "Formal vs Informal",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-scale-balanced mr-2"></i> Register</h3>
+                  <div class="p-4 text-sm text-gray-700">
+                    <p class="mb-3">Collocations often depend on whether the context is formal or informal. Using the correct register is essential for natural English.</p>
+                    <ul class="space-y-3 list-disc list-inside bg-brand-50 p-4 rounded">
+                      <li><span class="font-semibold text-brand-800">strictly forbidden</span> (formal) <i class="fa-solid fa-arrow-right mx-1 text-brand-400"></i> <span class="text-gray-600">not allowed (informal)</span></li>
+                      <li><span class="font-semibold text-brand-800">conduct an investigation</span> (formal) <i class="fa-solid fa-arrow-right mx-1 text-brand-400"></i> <span class="text-gray-600">look into (informal)</span></li>
+                      <li><span class="font-semibold text-brand-800">submit a report</span> (formal) <i class="fa-solid fa-arrow-right mx-1 text-brand-400"></i> <span class="text-gray-600">hand in a report (informal)</span></li>
+                      <li><span class="font-semibold text-brand-800">bear in mind</span> (formal) <i class="fa-solid fa-arrow-right mx-1 text-brand-400"></i> <span class="text-gray-600">keep in mind (informal)</span></li>
+                      <li><span class="font-semibold text-brand-800">draw your attention to</span> (formal) <i class="fa-solid fa-arrow-right mx-1 text-brand-400"></i> <span class="text-gray-600">point out (informal)</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "4.1 Match Register",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">4.1</span> Choose the appropriate formal collocation.</h3>
+                <div class="space-y-4 text-sm text-gray-700 leading-8">
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    1. Visitors are reminded that smoking is ${generateSelect({ options: ['not allowed', 'strictly forbidden', 'totally banned'], correct: 'strictly forbidden' })} on the premises.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    2. The committee will ${generateSelect({ options: ['conduct an investigation', 'look into the matter', 'check out'], correct: 'conduct an investigation' })} into the recent complaints.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    3. Please ensure that you ${generateSelect({ options: ['hand in', 'submit a report', 'give us'], correct: 'submit a report' })} by Friday afternoon.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    4. I would like to ${generateSelect({ options: ['point out', 'draw your attention to', 'show you'], correct: 'draw your attention to' })} the second paragraph of the document.
+                  </div>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit5: {
+        title: "Unit 5: Idioms and Fixed Expressions",
+        theory: [
+          {
+            tabLabel: "Common Idioms",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-puzzle-piece mr-2"></i> Idiomatic Collocations</h3>
+                  <div class="p-4 text-sm text-gray-700">
+                    <ul class="space-y-3 list-disc list-inside bg-teal-50 p-4 rounded">
+                      <li><span class="font-semibold text-teal-800">a blessing in disguise</span>: something that seems bad at first but turns out well</li>
+                      <li><span class="font-semibold text-teal-800">a drop in the ocean</span>: a very small amount compared to what is needed</li>
+                      <li><span class="font-semibold text-teal-800">a stone's throw</span>: a very short distance away</li>
+                      <li><span class="font-semibold text-teal-800">a rule of thumb</span>: a general, practical rule or guideline</li>
+                      <li><span class="font-semibold text-teal-800">a piece of cake</span>: something that is very easy to do</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "5.1 Flashcards",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">5.1</span> Idiom Meanings</h3>
+                <p class="text-sm text-gray-500 mb-4 italic">Self-check mode: Think of the meaning, then click to reveal.</p>
+                <div class="grid grid-cols-1 gap-4">
+                  ${generateFlashcard("1. a blessing in disguise", "Something that seems bad at first but turns out to be good.")}
+                  ${generateFlashcard("2. a stone's throw", "A very short distance away.")}
+                  ${generateFlashcard("3. a rule of thumb", "A general, practical rule or guideline.")}
+                  ${generateFlashcard("4. a drop in the ocean", "A very small amount compared to what is actually needed.")}
+                </div>
+              </div>`
+          }
+        ]
+      },
       unit6: {
         title: "Unit 6: Metaphor",
         theory: [
@@ -484,6 +568,136 @@
           }
         ]
       },
+      unit8: {
+        title: "Unit 8: Everyday Verbs 1",
+        theory: [
+          {
+            tabLabel: "Make & Do",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-hammer mr-2"></i> Make vs Do</h3>
+                  <div class="p-4 text-sm text-gray-700">
+                    <p class="mb-3"><strong class="text-brand-800">Make</strong> often expresses creating, producing, or forcing something.</p>
+                    <ul class="space-y-2 list-disc list-inside bg-brand-50 p-4 rounded mb-4">
+                      <li><span class="font-semibold text-brand-700">make a mistake</span>: do something incorrectly</li>
+                      <li><span class="font-semibold text-brand-700">make a contribution</span>: add value to something</li>
+                      <li><span class="font-semibold text-brand-700">make a habit of</span>: start doing something regularly</li>
+                    </ul>
+                    <p class="mb-3"><strong class="text-brand-800">Do</strong> often expresses performing an action or activity.</p>
+                    <ul class="space-y-2 list-disc list-inside bg-brand-50 p-4 rounded">
+                      <li><span class="font-semibold text-brand-700">do damage</span>: cause harm</li>
+                      <li><span class="font-semibold text-brand-700">do wonders</span>: have a very positive effect</li>
+                      <li><span class="font-semibold text-brand-700">do someone a favour</span>: help someone out</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Have & Take",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-hand-holding-hand mr-2"></i> Have vs Take</h3>
+                  <div class="p-4 text-sm text-gray-700">
+                    <ul class="space-y-3 list-disc list-inside bg-teal-50 p-4 rounded">
+                      <li><span class="font-semibold text-teal-800">have a chat</span>: converse informally</li>
+                      <li><span class="font-semibold text-teal-800">have an impact</span>: produce a significant effect</li>
+                      <li><span class="font-semibold text-teal-800">take responsibility</span>: assume control or blame</li>
+                      <li><span class="font-semibold text-teal-800">take offence</span>: become upset or insulted</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "8.1 Verb Choices",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">8.1</span> Choose Make, Do, Have, or Take.</h3>
+                <div class="space-y-4 text-sm text-gray-700 leading-8">
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    1. The storm managed to ${generateSelect({ options: ['make', 'do', 'have', 'take'], correct: 'do' })} a lot of damage to the local area.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    2. She was quick to ${generateSelect({ options: ['make', 'do', 'have', 'take'], correct: 'take' })} offence at his careless comment.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    3. I need to ${generateSelect({ options: ['make', 'do', 'have', 'take'], correct: 'have' })} a chat with the manager before the meeting.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    4. He decided to ${generateSelect({ options: ['make', 'do', 'have', 'take'], correct: 'make' })} a generous contribution to the charity.
+                  </div>
+                </div>
+              </div>`
+          }
+        ]
+      },
+      unit9: {
+        title: "Unit 9: Everyday Verbs 2",
+        theory: [
+          {
+            tabLabel: "Give & Keep",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-brand-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-gift mr-2"></i> Give & Keep</h3>
+                  <div class="p-4 text-sm text-gray-700">
+                    <ul class="space-y-3 list-disc list-inside bg-brand-50 p-4 rounded">
+                      <li><span class="font-semibold text-brand-800">give an account of</span>: describe what happened</li>
+                      <li><span class="font-semibold text-brand-800">give way to</span>: yield or be replaced by</li>
+                      <li><span class="font-semibold text-brand-800">keep a promise</span>: do what you said you would do</li>
+                      <li><span class="font-semibold text-brand-800">keep an eye on</span>: watch carefully and look after</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>`
+          },
+          {
+            tabLabel: "Catch & Go",
+            html: `
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                  <h3 class="bg-teal-600 text-white font-bold p-3 text-sm tracking-wide uppercase"><i class="fa-solid fa-hand-sparkles mr-2"></i> Catch & Go</h3>
+                  <div class="p-4 text-sm text-gray-700">
+                    <ul class="space-y-3 list-disc list-inside bg-teal-50 p-4 rounded">
+                      <li><span class="font-semibold text-teal-800">catch a glimpse of</span>: see briefly</li>
+                      <li><span class="font-semibold text-teal-800">catch someone's eye</span>: attract someone's attention</li>
+                      <li><span class="font-semibold text-teal-800">go astray</span>: get lost or wander off the correct path</li>
+                      <li><span class="font-semibold text-teal-800">go unnoticed</span>: happen without being seen or recognized</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>`
+          }
+        ],
+        exercises: [
+          {
+            tabLabel: "9.1 Fill-in",
+            html: `
+              <div class="exercise-block bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 flex items-center gap-3 border-b pb-3"><span class="bg-brand-100 text-brand-800 px-3 py-1 rounded text-sm shadow-sm">9.1</span> Type the correct verb.</h3>
+                <div class="space-y-4 text-sm text-gray-700 leading-8">
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    1. The important letter must have ${generateInput({ correct: ['gone'], placeholder: '...' })} astray in the mail.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    2. I managed to ${generateInput({ correct: ['catch'], placeholder: '...' })} a glimpse of the president as he drove past.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    3. It's absolutely crucial that you ${generateInput({ correct: ['keep'], placeholder: '...' })} your promise to the team.
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    4. He was asked to ${generateInput({ correct: ['give'], placeholder: '...' })} a full account of his actions on that night.
+                  </div>
+                </div>
+              </div>`
+          }
+        ]
+      },
       unit10: {
         title: "Unit 10: Phrasal Verbs",
         theory: [
@@ -663,16 +877,27 @@
     }
 
     // --- STATE AND LOGIC ---
-    let currentUnit = 'unit6';
+    let currentUnit = 'unit4';
 
     // Elements
+    const tabNav = document.getElementById('tab-nav');
     const theoryContainer = document.getElementById('theory-container');
     const theoryTabsContainer = document.getElementById('theory-tabs-container');
     const exercisesContainer = document.getElementById('exercises-container');
     const subTabsContainer = document.getElementById('sub-tabs-container');
     const exerciseTitle = document.getElementById('exercise-title');
-    const tabButtons = document.querySelectorAll('.tab-btn');
     const btnReset = document.getElementById('btn-reset');
+
+    // Generate Main Tabs dynamically
+    Object.keys(contentData).forEach(unitId => {
+      const btn = document.createElement('button');
+      btn.className = "tab-btn whitespace-nowrap px-4 py-2 rounded-md text-sm font-semibold transition-all text-brand-100 hover:bg-brand-700 border-b-2 border-transparent";
+      btn.dataset.target = unitId;
+      btn.textContent = `Unit ${unitId.replace('unit', '')}`;
+      tabNav.appendChild(btn);
+    });
+    
+    const tabButtons = document.querySelectorAll('.tab-btn');
 
     function loadUnit(unitId) {
       currentUnit = unitId;
@@ -1002,7 +1227,7 @@
     });
 
     // Initial Load
-    loadUnit('unit6');
+    loadUnit('unit4');
 
   </script>
 </body>
